@@ -25,10 +25,12 @@ definePermission('table_orders.admin.qr', {
 export const tableOrdersRouter = Router()
 
 tableOrdersRouter.get('/qr/:token.svg', ah(tableOrdersApi.qrSvg))
+tableOrdersRouter.get('/qr/:token/download', ah(tableOrdersApi.downloadQr))
 
 tableOrdersRouter.get('/admin/active', requireAuth, requirePermission('table_orders.admin.view'), ah(tableOrdersApi.listActive))
 tableOrdersRouter.get('/admin/revenue', requireAuth, requirePermission('table_orders.admin.revenue'), ah(tableOrdersApi.revenue))
 tableOrdersRouter.get('/admin/tables', requireAuth, requirePermission('table_orders.admin.qr'), ah(tableOrdersApi.listTables))
+tableOrdersRouter.get('/admin/qr-download.zip', requireAuth, requirePermission('table_orders.admin.qr'), ah(tableOrdersApi.downloadAllQr))
 tableOrdersRouter.post('/admin/:id/complete', requireAuth, requirePermission('table_orders.admin.complete'), ah(tableOrdersApi.complete))
 
 tableOrdersRouter.get('/t/:token', ah(tableOrdersApi.open))

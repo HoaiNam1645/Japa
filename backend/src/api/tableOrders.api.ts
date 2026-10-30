@@ -1,5 +1,6 @@
 import type { Request, Response } from 'express'
 import { randomBytes } from 'crypto'
+import archiver from 'archiver'
 import { Prisma, TableSessionStatus } from '@prisma/client'
 import { z } from 'zod'
 import { prisma } from '@/lib/prisma'
@@ -37,6 +38,25 @@ const completeSchema = z.object({
 function makeSessionCode(tableNumber: number) {
   const suffix = randomBytes(3).toString('hex').toUpperCase()
   return `TB${String(tableNumber).padStart(3, '0')}-${suffix}`
+}
+
+type QrRenderer = {
+  toString: (value: string, options: Record<string, unknown>) => Promise<string>
+}
+
+function qrRenderer(): QrRenderer {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  return require('qrcode') as QrRenderer
+}
+
+function renderTableQr(token: string) {
+  return qrRenderer().toString(`${env.PUBLIC_APP_URL}/table/${token}`, {
+    type: 'svg',
+    width: 480,
+    margin: 2,
+    errorCorrectionLevel: 'H',
+    color: { dark: '#170b07', light: '#fffaf0' },
+  })
 }
 
 function shapeSession(session: Prisma.TableOrderSessionGetPayload<{ include: { table: true; items: true } }>) {
@@ -312,6 +332,7 @@ export async function listTables(_req: Request, res: Response) {
       active: table.isActive,
       orderUrl: `${env.PUBLIC_APP_URL}/table/${table.qrToken}`,
       qrImageUrl: `${env.PUBLIC_APP_URL}/api/table-orders/qr/${table.qrToken}.svg`,
+      downloadUrl: `${env.PUBLIC_APP_URL}/api/table-orders/qr/${table.qrToken}/download`,
     })),
   })
 }
@@ -319,17 +340,37 @@ export async function listTables(_req: Request, res: Response) {
 export async function qrSvg(req: Request, res: Response) {
   const token = tokenSchema.parse(req.params.token)
   const table = await loadTable(token)
-  // Loaded lazily so the rest of the API can boot even before dependencies are installed.
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const QRCode = require('qrcode') as { toString: (value: string, options: Record<string, unknown>) => Promise<string> }
-  const svg = await QRCode.toString(`${env.PUBLIC_APP_URL}/table/${table.qrToken}`, {
-    type: 'svg',
-    width: 480,
-    margin: 2,
-    errorCorrectionLevel: 'H',
-    color: { dark: '#170b07', light: '#fffaf0' },
-  })
+  const svg = await renderTableQr(table.qrToken)
   res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8')
   res.setHeader('Cache-Control', 'public, max-age=86400')
   return res.send(svg)
+}
+
+export async function downloadQr(req: Request, res: Response) {
+  const token = tokenSchema.parse(req.params.token)
+  const table = await loadTable(token)
+  const svg = await renderTableQr(table.qrToken)
+  const filename = `japa-ban-${String(table.tableNumber).padStart(3, '0')}.svg`
+  res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8')
+  res.setHeader('Content-Disposition', `attachment; filename="${filename}"`)
+  return res.send(svg)
+}
+
+export async function downloadAllQr(_req: Request, res: Response) {
+  const tables = await prisma.restaurantTable.findMany({
+    where: { isActive: true },
+    orderBy: { tableNumber: 'asc' },
+  })
+  const files = await Promise.all(tables.map(async table => ({
+    name: `japa-ban-${String(table.tableNumber).padStart(3, '0')}.svg`,
+    content: await renderTableQr(table.qrToken),
+  })))
+
+  res.setHeader('Content-Type', 'application/zip')
+  res.setHeader('Content-Disposition', 'attachment; filename="japa-200-ma-qr-ban.zip"')
+  const archive = archiver('zip', { zlib: { level: 9 } })
+  archive.on('error', error => res.destroy(error))
+  archive.pipe(res)
+  for (const file of files) archive.append(file.content, { name: file.name })
+  await archive.finalize()
 }

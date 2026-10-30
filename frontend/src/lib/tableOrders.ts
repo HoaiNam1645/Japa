@@ -40,6 +40,7 @@ export interface TableQrRecord {
   active: boolean
   orderUrl: string
   qrImageUrl: string
+  downloadUrl: string
 }
 
 export interface TableRevenue {
