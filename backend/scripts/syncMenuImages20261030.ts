@@ -54,7 +54,7 @@ const images: Record<string, string | null> = {
   'japa-pdf-cuon-chien-38a-3': latest('menu-13_20'),
   'japa-pdf-cuon-chien-39a-4': null,
 
-  'japa-pdf-cuon-inside-38b-1': latest('menu-10_3'),
+  'japa-pdf-cuon-inside-38b-1': latest('menu-10_10'),
   'japa-pdf-cuon-inside-39b-2': latest('menu-10_8'),
   'japa-pdf-cuon-inside-40-3': latest('menu-10_4'),
   'japa-pdf-cuon-inside-41-4': latest('menu-10_5'),
@@ -94,7 +94,7 @@ const images: Record<string, string | null> = {
   'japa-pdf-xien-nuong-86-3': latest('menu-18_10'),
   'japa-pdf-xien-nuong-87-4': latest('menu-18_9'),
   'japa-pdf-xien-nuong-88-5': latest('menu-18_7'),
-  'japa-pdf-xien-nuong-89-6': latest('menu-18_25'),
+  'japa-pdf-xien-nuong-89-6': latest('menu-18_2'),
   'japa-pdf-xien-nuong-90-7': latest('menu-18_5'),
   'japa-pdf-xien-nuong-91-8': latest('menu-18_6'),
   'japa-pdf-xien-nuong-92-9': latest('menu-18_8'),

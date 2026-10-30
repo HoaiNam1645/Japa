@@ -22,6 +22,8 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
   const isDishPhoto = item.image?.startsWith('/dishes/japa-upload/photos/') ?? false
   const isCutoutImage = (item.image?.startsWith('/dishes/') ?? false) && !isDishPhoto
   const isPdfImage = item.image?.startsWith('/dishes/japa-pdf/')
+  const isStandardizedPdfImage = item.image?.startsWith('/dishes/japa-pdf/latest/')
+    || item.image?.startsWith('/dishes/japa-pdf/new/')
   const addLabel = locale === 'vi' ? 'Thêm món' : t('menu.add_to_cart')
 
   function handleAdd() {
@@ -71,7 +73,7 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
             src={item.image}
             alt={item.name}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            normalize={isCutoutImage}
+            normalize={isCutoutImage && !isStandardizedPdfImage}
             className={`${isCutoutImage ? `object-contain ${isPdfImage ? 'mix-blend-screen saturate-125 contrast-110' : 'drop-shadow-[0_16px_20px_rgba(0,0,0,0.62)]'}` : `object-cover ${isDishPhoto ? 'object-[center_56%]' : ''} group-hover:scale-[1.035]`} transition-transform duration-500 relative z-10`}
           />
         )}
