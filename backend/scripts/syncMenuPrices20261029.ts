@@ -35,6 +35,15 @@ const prices: Record<string, number> = {
   'japa-pdf-bia-138-5': 37_000,
 }
 
+const names: Record<string, string> = {
+  'japa-pdf-set-sashimi-20-2': 'Set Sashimi 1',
+  'japa-pdf-set-sashimi-22-1': 'Set Sashimi 2',
+  'japa-pdf-set-sashimi-26-6': 'Set Sashimi 3',
+  'japa-pdf-set-sashimi-24-4': 'Set Sashimi 4',
+  'japa-pdf-set-sashimi-25-5': 'Set Sashimi 5',
+  'japa-pdf-combo-sushi-27-1': 'Combo 2 người',
+}
+
 async function main() {
   await prisma.$transaction(async tx => {
     for (const [slug, price] of Object.entries(prices)) {
@@ -45,6 +54,13 @@ async function main() {
         data: { price: new Prisma.Decimal(price), currency: 'VND' },
       })
       console.log(`${dish.nameVi}: ${Number(dish.price)} -> ${price} VND`)
+    }
+
+    for (const [slug, nameVi] of Object.entries(names)) {
+      const dish = await tx.dish.findUnique({ where: { slug } })
+      if (!dish) throw new Error(`Dish not found: ${slug}`)
+      await tx.dish.update({ where: { id: dish.id }, data: { nameVi } })
+      console.log(`${dish.nameVi} -> ${nameVi}`)
     }
 
     // The new PDF only lists the 720ml bottle for this sake.
