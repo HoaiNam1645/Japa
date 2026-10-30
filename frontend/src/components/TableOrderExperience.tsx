@@ -139,7 +139,7 @@ export default function TableOrderExperience({ token }: { token: string }) {
   if (!session) return <div className="min-h-screen bg-[#090504] px-6 text-center text-[#f1d3ad] grid place-items-center"><p>{error || 'Không thể mở bàn.'}</p></div>
 
   return (
-    <main className="min-h-screen bg-[#090504] pb-28 text-[#f8e7cc]">
+    <main className="min-h-screen overflow-x-hidden bg-[#090504] pb-28 text-[#f8e7cc]">
       <header className="sticky top-0 z-40 border-b border-[#c88a38]/35 bg-[#120906]/95 px-4 py-3 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
           <Link href="/" className="font-display text-2xl font-bold tracking-[0.16em] text-[#d99a3d]">JAPA</Link>
@@ -155,7 +155,7 @@ export default function TableOrderExperience({ token }: { token: string }) {
         <div className="absolute inset-0 bg-[linear-gradient(90deg,#100806_0%,rgba(16,8,6,.84)_48%,rgba(10,5,4,.5)_100%)]" />
         <div className="relative mx-auto max-w-5xl">
           <div className="text-xs font-bold uppercase tracking-[0.4em] text-[#d99a3d]">Menu tại bàn · {session.code}</div>
-          <h1 className="mt-3 max-w-2xl font-display text-4xl font-bold leading-tight text-[#f6deb6] sm:text-6xl">Chọn món theo cách của bạn</h1>
+          <h1 className="mt-3 max-w-[11ch] break-words font-display text-[38px] font-bold leading-[1.08] text-[#f6deb6] sm:max-w-2xl sm:text-6xl">Chọn món theo cách của bạn</h1>
           <p className="mt-4 max-w-xl text-sm leading-7 text-[#f6e9d7]/68 sm:text-base">Thực đơn JAPA được trình bày theo từng trang như menu tại nhà hàng. Chọn món và gửi trực tiếp đến nhân viên.</p>
           <div className="mt-6 inline-flex border border-[#d99a3d]/45 bg-black/30 px-4 py-2 text-sm text-[#efc47e]">{session.items.length} món đã gửi · {formatCurrency(session.total, currency, locale)}</div>
         </div>
@@ -205,7 +205,7 @@ export default function TableOrderExperience({ token }: { token: string }) {
                     const selectedVariant = item.variants?.[variantIndex]
                     const price = selectedVariant?.price ?? item.price
                     return (
-                      <article key={item.id} className="grid min-h-40 grid-cols-[112px_1fr] overflow-hidden border border-[#d99a3d]/28 bg-[#100806]/82 sm:grid-cols-[138px_1fr]" style={{ borderRadius: '4px' }}>
+                      <article key={item.id} className="grid min-h-40 min-w-0 grid-cols-[96px_minmax(0,1fr)] overflow-hidden border border-[#d99a3d]/28 bg-[#100806]/82 min-[420px]:grid-cols-[112px_minmax(0,1fr)] sm:grid-cols-[138px_minmax(0,1fr)]" style={{ borderRadius: '4px' }}>
                         <div className="relative min-h-40 bg-[radial-gradient(circle,#45200f,#160b07_72%)]">
                           {item.image && <Image src={item.image} alt={item.name} fill sizes="150px" className="object-contain p-2 drop-shadow-[0_12px_14px_rgba(0,0,0,.65)]" />}
                         </div>
@@ -222,13 +222,13 @@ export default function TableOrderExperience({ token }: { token: string }) {
                               {item.variants.map((variant, index) => <option key={variant.label} value={index}>{variant.label}</option>)}
                             </select>
                           )}
-                          <div className="mt-auto flex items-end justify-between gap-2 pt-3">
+                          <div className="mt-auto flex min-w-0 flex-col items-start gap-2 pt-3 min-[460px]:flex-row min-[460px]:items-end min-[460px]:justify-between">
                             <span className="font-bold text-[#e1a34d]">{price ? formatCurrency(price, currency, locale) : '...'}</span>
                             <button
                               type="button"
                               disabled={!item.dishId || locked}
                               onClick={() => addItem(item)}
-                              className="min-h-9 shrink-0 border border-[#d99a3d]/60 px-3 text-xs font-bold text-[#f4d6a5] transition hover:bg-[#d99a3d] hover:text-[#170a05] disabled:opacity-35"
+                              className="min-h-9 w-full border border-[#d99a3d]/60 px-3 text-xs font-bold text-[#f4d6a5] transition hover:bg-[#d99a3d] hover:text-[#170a05] disabled:opacity-35 min-[460px]:w-auto min-[460px]:shrink-0"
                             >
                               + Thêm món
                             </button>
@@ -256,12 +256,12 @@ export default function TableOrderExperience({ token }: { token: string }) {
 
       {!locked && (
         <div className="fixed inset-x-0 bottom-0 z-50 border-t border-[#d99a3d]/35 bg-[#120906]/96 px-4 py-3 backdrop-blur-xl">
-          <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
-            <button type="button" onClick={() => setCartOpen(true)} className="text-left">
+          <div className="mx-auto flex max-w-4xl min-w-0 items-center justify-between gap-3">
+            <button type="button" onClick={() => setCartOpen(true)} className="min-w-0 text-left">
               <div className="text-xs uppercase tracking-[0.18em] text-[#c68b43]">Món đang chọn · {cartCount}</div>
               <div className="font-bold text-[#efc47e]">{formatCurrency(cartTotal, currency, locale)}</div>
             </button>
-            <button type="button" onClick={() => setCartOpen(true)} disabled={cart.length === 0} className="min-h-11 bg-[#d99a3d] px-6 font-bold text-[#180b06] disabled:opacity-35">Xem giỏ & đặt món</button>
+            <button type="button" onClick={() => setCartOpen(true)} disabled={cart.length === 0} className="min-h-11 shrink-0 bg-[#d99a3d] px-4 text-sm font-bold text-[#180b06] disabled:opacity-35 sm:px-6 sm:text-base">Xem giỏ & đặt món</button>
           </div>
         </div>
       )}
