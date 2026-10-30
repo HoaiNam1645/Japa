@@ -42,6 +42,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
         icon: IconOrders,
         children: [
           { labelKey: 'Bàn đang phục vụ', href: '/admin/table-orders' },
+          { labelKey: 'Lịch sử theo bàn', href: '/admin/table-orders/history' },
           { labelKey: '200 mã QR bàn', href: '/admin/table-orders/qr' },
         ],
       },

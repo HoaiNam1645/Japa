@@ -85,6 +85,25 @@ export function listActiveTableOrders() {
   return api<{ sessions: TableOrderSession[] }>('/table-orders/admin/active')
 }
 
+export function listTableOrderHistory(filters: {
+  tableNumber?: number
+  from?: string
+  to?: string
+  page?: number
+  limit?: number
+} = {}) {
+  const params = new URLSearchParams()
+  if (filters.tableNumber) params.set('table_number', String(filters.tableNumber))
+  if (filters.from) params.set('from', filters.from)
+  if (filters.to) params.set('to', filters.to)
+  if (filters.page) params.set('page', String(filters.page))
+  if (filters.limit) params.set('limit', String(filters.limit))
+  return api<{
+    sessions: TableOrderSession[]
+    pagination: { page: number; limit: number; total: number; pages: number }
+  }>(`/table-orders/admin/history?${params}`)
+}
+
 export function completeTableOrder(sessionId: string, paymentMethod: 'cash' | 'card' | 'bank_transfer') {
   return api<{ session: TableOrderSession }>(`/table-orders/admin/${sessionId}/complete`, {
     method: 'POST',

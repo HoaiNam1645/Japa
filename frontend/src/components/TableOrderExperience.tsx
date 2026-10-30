@@ -27,6 +27,7 @@ export default function TableOrderExperience({ token }: { token: string }) {
   const [cart, setCart] = useState<TableCartLine[]>([])
   const [selectedVariants, setSelectedVariants] = useState<Record<string, number>>({})
   const [cartOpen, setCartOpen] = useState(false)
+  const [orderedOpen, setOrderedOpen] = useState(false)
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -157,7 +158,7 @@ export default function TableOrderExperience({ token }: { token: string }) {
           <div className="text-xs font-bold uppercase tracking-[0.4em] text-[#d99a3d]">Menu tại bàn · {session.code}</div>
           <h1 className="mt-3 max-w-[11ch] break-words font-display text-[38px] font-bold leading-[1.08] text-[#f6deb6] sm:max-w-2xl sm:text-6xl">Chọn món theo cách của bạn</h1>
           <p className="mt-4 max-w-xl text-sm leading-7 text-[#f6e9d7]/68 sm:text-base">Thực đơn JAPA được trình bày theo từng trang như menu tại nhà hàng. Chọn món và gửi trực tiếp đến nhân viên.</p>
-          <div className="mt-6 inline-flex border border-[#d99a3d]/45 bg-black/30 px-4 py-2 text-sm text-[#efc47e]">{session.items.length} món đã gửi · {formatCurrency(session.total, currency, locale)}</div>
+          <button type="button" onClick={() => setOrderedOpen(true)} className="mt-6 inline-flex border border-[#d99a3d]/45 bg-black/30 px-4 py-2 text-sm text-[#efc47e] transition hover:border-[#d99a3d]">{session.items.reduce((sum, item) => sum + item.quantity, 0)} món đã đặt · {formatCurrency(session.total, currency, locale)}</button>
         </div>
       </section>
 
@@ -166,24 +167,12 @@ export default function TableOrderExperience({ token }: { token: string }) {
       )}
       {session.status === 'completed' && (
         <div className="border-b border-emerald-700/30 bg-emerald-950 px-4 py-5 text-center">
-          <p className="font-semibold text-emerald-200">Bàn đã thanh toán và hoàn thành.</p>
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-4">
-            <Link href={`/table/${token}/invoice?session=${session.id}`} className="border-b border-emerald-400 text-sm text-emerald-300">Xem và xuất hóa đơn PDF</Link>
-            <button
-              type="button"
-              onClick={() => {
-                window.localStorage.removeItem(`${SESSION_KEY_PREFIX}${token}`)
-                window.location.href = `/table/${token}`
-              }}
-              className="border border-emerald-500/50 px-4 py-2 text-sm font-semibold text-emerald-200"
-            >
-              Mở phiên cho khách tiếp theo
-            </button>
-          </div>
+          <p className="font-semibold text-emerald-200">Cảm ơn quý khách. Phiên gọi món đã hoàn thành.</p>
+          <button type="button" onClick={() => setOrderedOpen(true)} className="mt-3 border-b border-emerald-400 text-sm font-semibold text-emerald-300">Xem danh sách món đã đặt</button>
         </div>
       )}
 
-      <div className="mx-auto max-w-[1500px]">
+      {!locked && <div className="mx-auto max-w-[1500px]">
         {categories.map((category, categoryIndex) => {
           const pageNumber = String((categoryIndex % 23) + 3).padStart(2, '0')
           return (
@@ -242,7 +231,7 @@ export default function TableOrderExperience({ token }: { token: string }) {
             </section>
           )
         })}
-      </div>
+      </div>}
 
       {session.items.length > 0 && session.status === 'submitted' && (
         <section className="mx-auto max-w-4xl px-4 py-12 text-center">
@@ -254,14 +243,32 @@ export default function TableOrderExperience({ token }: { token: string }) {
 
       {error && <div className="fixed bottom-24 left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 border border-red-500/40 bg-red-950/95 px-4 py-3 text-sm text-red-100 shadow-2xl">{error}</div>}
 
-      {!locked && (
+      {(!locked || session.items.length > 0) && (
         <div className="fixed inset-x-0 bottom-0 z-50 border-t border-[#d99a3d]/35 bg-[#120906]/96 px-4 py-3 backdrop-blur-xl">
           <div className="mx-auto flex max-w-4xl min-w-0 items-center justify-between gap-3">
-            <button type="button" onClick={() => setCartOpen(true)} className="min-w-0 text-left">
-              <div className="text-xs uppercase tracking-[0.18em] text-[#c68b43]">Món đang chọn · {cartCount}</div>
-              <div className="font-bold text-[#efc47e]">{formatCurrency(cartTotal, currency, locale)}</div>
-            </button>
-            <button type="button" onClick={() => setCartOpen(true)} disabled={cart.length === 0} className="min-h-11 shrink-0 bg-[#d99a3d] px-4 text-sm font-bold text-[#180b06] disabled:opacity-35 sm:px-6 sm:text-base">Xem giỏ & đặt món</button>
+            {session.items.length > 0 && <button type="button" onClick={() => setOrderedOpen(true)} className="min-h-11 min-w-0 flex-1 border border-[#d99a3d]/45 px-3 text-left"><div className="text-[10px] uppercase tracking-[0.15em] text-[#c68b43]">Món đã đặt</div><div className="truncate text-sm font-bold text-[#efc47e]">{session.items.reduce((sum, item) => sum + item.quantity, 0)} món · {formatCurrency(session.total, currency, locale)}</div></button>}
+            {!locked && <button type="button" onClick={() => setCartOpen(true)} disabled={cart.length === 0} className="min-h-11 shrink-0 bg-[#d99a3d] px-4 text-sm font-bold text-[#180b06] disabled:opacity-35 sm:px-6 sm:text-base">Giỏ chọn ({cartCount})</button>}
+          </div>
+        </div>
+      )}
+
+      {orderedOpen && (
+        <div className="fixed inset-0 z-[70] bg-black/75 p-3 backdrop-blur-sm sm:p-6" onClick={() => setOrderedOpen(false)}>
+          <div className="ml-auto flex h-full w-full max-w-lg flex-col overflow-hidden bg-[#140a07] shadow-2xl" onClick={event => event.stopPropagation()}>
+            <div className="flex items-center justify-between border-b border-[#d99a3d]/25 p-5">
+              <div><div className="text-xs uppercase tracking-[0.25em] text-[#c88a3c]">{session.table.name} · {session.code}</div><h2 className="font-display text-2xl font-bold text-[#f1d1a5]">Món đã đặt</h2></div>
+              <button onClick={() => setOrderedOpen(false)} className="h-10 w-10 border border-[#d99a3d]/30 text-xl text-[#e8c89e]">×</button>
+            </div>
+            <div className="flex-1 space-y-3 overflow-y-auto p-5">
+              {session.items.length === 0 ? <div className="grid h-full place-items-center text-sm text-[#dec4a0]/55">Bạn chưa gửi món nào.</div> : session.items.map(item => (
+                <div key={item.id} className="flex gap-3 border-b border-[#d99a3d]/15 pb-3">
+                  <div className="relative h-16 w-16 shrink-0 bg-[#291309]">{item.image && <Image src={item.image} alt="" fill className="object-contain p-1" />}</div>
+                  <div className="min-w-0 flex-1"><div className="font-semibold text-[#f3dcc0]">{item.name}</div><div className="mt-1 text-xs text-[#dfc5a2]/55">Đã gửi lúc {new Date(item.createdAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</div><div className="mt-1 text-sm font-bold text-[#d99a3d]">{item.quantity} × {formatCurrency(item.unitPrice, session.currency, locale)}</div></div>
+                  <div className="font-semibold text-[#f0d4ae]">{formatCurrency(item.lineTotal, session.currency, locale)}</div>
+                </div>
+              ))}
+            </div>
+            <div className="border-t border-[#d99a3d]/25 p-5"><div className="flex justify-between text-lg font-bold"><span>Tổng đã đặt</span><span className="text-[#e1a34d]">{formatCurrency(session.total, session.currency, locale)}</span></div>{session.status === 'payment_requested' && <p className="mt-3 text-center text-sm text-[#e6bd7d]">Đang chờ nhân viên xác nhận thanh toán.</p>}{session.status === 'completed' && <p className="mt-3 text-center text-sm text-emerald-300">Phiên gọi món đã hoàn thành.</p>}</div>
           </div>
         </div>
       )}

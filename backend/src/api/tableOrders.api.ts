@@ -34,6 +34,13 @@ const paymentRequestSchema = z.object({
 const completeSchema = z.object({
   payment_method: z.enum(['cash', 'card', 'bank_transfer']).default('cash'),
 })
+const historyQuerySchema = z.object({
+  table_number: z.coerce.number().int().min(1).max(200).optional(),
+  from: z.string().datetime().optional(),
+  to: z.string().datetime().optional(),
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(30),
+})
 
 function makeSessionCode(tableNumber: number) {
   const suffix = randomBytes(3).toString('hex').toUpperCase()
@@ -269,6 +276,38 @@ export async function listActive(req: Request, res: Response) {
     orderBy: [{ paymentRequestedAt: 'desc' }, { firstSubmittedAt: 'asc' }],
   })
   return res.json({ sessions: sessions.map(shapeSession) })
+}
+
+export async function history(req: Request, res: Response) {
+  const query = historyQuerySchema.parse(req.query)
+  const completedAt = query.from || query.to ? {
+    ...(query.from ? { gte: new Date(query.from) } : {}),
+    ...(query.to ? { lte: new Date(query.to) } : {}),
+  } : undefined
+  const where: Prisma.TableOrderSessionWhereInput = {
+    status: { in: ['completed', 'cancelled'] },
+    ...(query.table_number ? { table: { tableNumber: query.table_number } } : {}),
+    ...(completedAt ? { completedAt } : {}),
+  }
+  const [sessions, total] = await Promise.all([
+    prisma.tableOrderSession.findMany({
+      where,
+      include: { table: true, items: { orderBy: { createdAt: 'asc' } } },
+      orderBy: [{ completedAt: 'desc' }, { createdAt: 'desc' }],
+      skip: (query.page - 1) * query.limit,
+      take: query.limit,
+    }),
+    prisma.tableOrderSession.count({ where }),
+  ])
+  return res.json({
+    sessions: sessions.map(shapeSession),
+    pagination: {
+      page: query.page,
+      limit: query.limit,
+      total,
+      pages: Math.max(1, Math.ceil(total / query.limit)),
+    },
+  })
 }
 
 export async function complete(req: Request, res: Response) {

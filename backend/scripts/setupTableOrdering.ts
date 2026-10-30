@@ -27,7 +27,7 @@ async function main() {
       data: permissions.flatMap(permission => [
         { roleId: adminRole.id, permissionId: permission.id },
         ...(
-          staffRole && ['table_orders.admin.view', 'table_orders.admin.complete'].includes(permission.key)
+          staffRole && ['table_orders.admin.view', 'table_orders.admin.complete', 'table_orders.admin.history'].includes(permission.key)
             ? [{ roleId: staffRole.id, permissionId: permission.id }]
             : []
         ),
