@@ -72,6 +72,35 @@ body {
   overflow-x: clip;
 }
 
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  .invoice-sheet {
+    width: 100%;
+  }
+
+  body:has(.qr-print-area) * {
+    visibility: hidden;
+  }
+
+  body:has(.qr-print-area) .qr-print-area,
+  body:has(.qr-print-area) .qr-print-area * {
+    visibility: visible;
+  }
+
+  body:has(.qr-print-area) .qr-print-area {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8mm;
+    padding: 8mm;
+  }
+}
+
 *,
 *::before,
 *::after {

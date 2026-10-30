@@ -8,7 +8,7 @@ import { computeStoreStatus } from '@/lib/storeStatus'
 import { ShoppingBagIcon, TruckIcon } from './Icons'
 
 // Prefix các route không phải bán hàng — banner sẽ ẩn ở đây.
-const HIDDEN_PREFIXES = ['/auth', '/admin', '/staff', '/legal']
+const HIDDEN_PREFIXES = ['/auth', '/admin', '/staff', '/legal', '/table']
 
 export default function PromoBanner() {
   const { t } = useI18n()
