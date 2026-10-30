@@ -1,0 +1,455 @@
+@import "tailwindcss";
+@import "../styles/storefront-theme.css";
+
+@theme {
+  /* Fonts */
+  --font-display: var(--font-playfair), 'Georgia', serif;
+  --font-sans: var(--font-nunito), 'Segoe UI', sans-serif;
+  --font-script: var(--font-caveat), 'Brush Script MT', cursive;
+  --font-marker: var(--font-marker), 'Permanent Marker', cursive;
+  --font-outfit: var(--font-outfit), 'Inter', system-ui, sans-serif;
+
+  /* ============ TailAdmin tokens (chỉ dùng trong /admin/*) ============ */
+  /* Brand — indigo blue */
+  --color-brand-25:  #f2f7ff;
+  --color-brand-50:  #ecf3ff;
+  --color-brand-100: #dde9ff;
+  --color-brand-200: #c2d6ff;
+  --color-brand-300: #9cb9ff;
+  --color-brand-400: #7592ff;
+  --color-brand-500: #465fff;
+  --color-brand-600: #3641f5;
+  --color-brand-700: #2a31d8;
+  --color-brand-800: #252dae;
+  --color-brand-900: #262e89;
+
+  /* Neutral grayscale */
+  --color-gray-25:  #fcfcfd;
+  --color-gray-50:  #f9fafb;
+  --color-gray-100: #f2f4f7;
+  --color-gray-200: #e4e7ec;
+  --color-gray-300: #d0d5dd;
+  --color-gray-400: #98a2b3;
+  --color-gray-500: #667085;
+  --color-gray-600: #475467;
+  --color-gray-700: #344054;
+  --color-gray-800: #1d2939;
+  --color-gray-900: #101828;
+
+  /* Semantic — success / warning / error */
+  --color-success-50:  #ecfdf3;
+  --color-success-100: #d1fadf;
+  --color-success-500: #12b76a;
+  --color-success-600: #039855;
+  --color-success-700: #027a48;
+
+  --color-warning-50:  #fffaeb;
+  --color-warning-100: #fef0c7;
+  --color-warning-500: #f79009;
+  --color-warning-600: #dc6803;
+  --color-warning-700: #b54708;
+
+  --color-error-50:  #fef3f2;
+  --color-error-100: #fee4e2;
+  --color-error-500: #f04438;
+  --color-error-600: #d92d20;
+  --color-error-700: #b42318;
+
+  --color-orange-50:  #fff6ed;
+  --color-orange-100: #ffead5;
+  --color-orange-500: #fb6514;
+  --color-orange-600: #ec4a0a;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+img,
+video,
+svg,
+canvas {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+body {
+  background-color: var(--storefront-body-bg, #efd9a8);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Admin shell — override body bg + font cho /admin/* (warm parchment → cool gray) */
+body:has([data-admin-shell]) {
+  background-color: #f9fafb;
+  color: #344054;
+  font-family: var(--font-outfit);
+  /* Chặn scroll ngang trên mobile — sidebar fixed bị translate -100% nằm ngoài
+   * viewport có thể lộ ra nếu body cho phép scroll-x. */
+  overflow-x: hidden;
+}
+
+html:has(body [data-admin-shell]) {
+  overflow-x: hidden;
+}
+
+.menu-page-bg {
+  position: relative;
+  isolation: isolate;
+  background: var(--storefront-page-bg);
+  overflow: hidden;
+}
+
+/* Theme artwork is decorative and kept outside component markup. */
+.menu-page-bg::before,
+.menu-page-bg::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: clamp(190px, 21vw, 320px);
+  height: min(920px, calc(100svh - 42px));
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.92;
+  background-repeat: no-repeat;
+  background-size: contain;
+  /* GPU layer */
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.menu-page-bg::before {
+  left: clamp(-70px, -3vw, -24px);
+  background-image: url('/decorations/japa-left.svg');
+  background-position: left 18px top 22px;
+  width: clamp(220px, 22vw, 350px);
+  opacity: 0.68;
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 66%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 0%, black 66%, transparent 100%);
+}
+
+.menu-page-bg::after {
+  right: clamp(-34px, -1.2vw, -14px);
+  background-image: url('/decorations/japa-right.svg');
+  background-position: right bottom;
+  width: clamp(280px, 18vw, 380px);
+  opacity: 0.66;
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(112deg, transparent 0%, rgba(0, 0, 0, 0.16) 16%, black 43%, black 100%);
+  mask-image: linear-gradient(112deg, transparent 0%, rgba(0, 0, 0, 0.16) 16%, black 43%, black 100%);
+}
+
+@media (max-width: 768px) {
+  .menu-page-bg::before,
+  .menu-page-bg::after {
+    height: 430px;
+  }
+
+  .menu-page-bg::before {
+    left: -84px;
+    width: 245px;
+    opacity: 0.42;
+  }
+
+  .menu-page-bg::after {
+    right: -76px;
+    width: 270px;
+    background-size: auto 430px;
+    opacity: 0.32;
+    -webkit-mask-image: linear-gradient(110deg, transparent 0%, rgba(0, 0, 0, 0.08) 24%, black 58%);
+    mask-image: linear-gradient(110deg, transparent 0%, rgba(0, 0, 0, 0.08) 24%, black 58%);
+  }
+}
+
+/* Mountain landscape: positioned inside Hero, GPU-layered */
+.hero-mountain {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(720px, 60%);
+  aspect-ratio: 8 / 5;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 50% 100%, transparent 42px, var(--storefront-pattern-color) 43px, var(--storefront-pattern-color) 45px, transparent 46px) 0 0 / 88px 44px,
+    linear-gradient(to top, rgba(85, 19, 7, 0.38), transparent 78%);
+  opacity: 0.85;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.storefront-auth-bg {
+  color-scheme: dark;
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--storefront-gold) 17%, transparent), transparent 34%),
+    radial-gradient(circle at 50% 115%, rgba(85, 19, 7, 0.42), transparent 46%),
+    linear-gradient(145deg, #090706 0%, #1b0b08 52%, #090706 100%);
+}
+
+.storefront-auth-bg::before,
+.storefront-auth-bg::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: min(240px, 24vw);
+  pointer-events: none;
+  z-index: 0;
+  color: var(--storefront-pattern-color);
+  background-image:
+    radial-gradient(circle at 50% 100%, transparent 18px, currentColor 19px, currentColor 20px, transparent 21px),
+    radial-gradient(circle at 0 100%, transparent 18px, currentColor 19px, currentColor 20px, transparent 21px),
+    radial-gradient(circle at 100% 100%, transparent 18px, currentColor 19px, currentColor 20px, transparent 21px);
+  background-size: 40px 20px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+
+.storefront-auth-bg::before { left: 0; }
+.storefront-auth-bg::after { right: 0; }
+
+.storefront-auth-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+.storefront-page-shell {
+  color-scheme: dark;
+}
+
+@keyframes wagyu-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wagyu-reveal {
+  animation: wagyu-reveal 780ms cubic-bezier(.2, .75, .2, 1) both;
+}
+
+.wagyu-page {
+  background:
+    radial-gradient(circle at 0 55%, rgba(119, 28, 9, .16), transparent 30%),
+    radial-gradient(circle at 100% 82%, rgba(163, 78, 21, .12), transparent 32%),
+    linear-gradient(180deg, #050403 0%, #080503 50%, #120603 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wagyu-reveal {
+    animation: none;
+  }
+}
+
+.auth-card input:-webkit-autofill,
+.auth-card input:-webkit-autofill:hover,
+.auth-card input:-webkit-autofill:focus,
+.storefront-page-shell input:-webkit-autofill,
+.storefront-page-shell input:-webkit-autofill:hover,
+.storefront-page-shell input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--customer-text) !important;
+  caret-color: var(--customer-text);
+  -webkit-box-shadow: 0 0 0 1000px var(--customer-field) inset !important;
+  box-shadow: 0 0 0 1000px var(--customer-field) inset !important;
+  transition: background-color 9999s ease-out 0s;
+}
+
+.auth-card ::selection,
+.storefront-page-shell ::selection {
+  color: white;
+  background: var(--customer-accent);
+}
+
+@media (max-width: 639px) {
+  .storefront-auth-bg::before,
+  .storefront-auth-bg::after {
+    width: 92px;
+    opacity: 0.42;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-mountain {
+    width: 90%;
+    opacity: 0.45;
+  }
+}
+
+/* Skip rendering off-screen sections until they scroll near viewport */
+main > section:not(:first-of-type) {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 800px;
+}
+
+/* Soft lifted shadow for the menu frame inside hero */
+.menu-frame-shadow {
+  box-shadow: var(--storefront-frame-shadow);
+}
+
+/* Shared spacing for storefront pages below the fixed header. */
+.storefront-page-shell {
+  min-height: 100svh;
+  padding-block: 7rem 4rem;
+  background:
+    radial-gradient(circle at 50% 7rem, rgba(85, 19, 7, 0.32), transparent 28rem),
+    linear-gradient(180deg, #090706 0, var(--customer-canvas) 100%);
+  color: var(--customer-text);
+}
+
+.storefront-page-shell::before,
+.storefront-page-shell::after {
+  opacity: 0.2;
+  mix-blend-mode: screen;
+}
+
+.customer-surface {
+  background: linear-gradient(145deg, var(--customer-panel-raised), var(--customer-panel));
+  border: 1px solid var(--customer-border);
+  box-shadow: var(--customer-shadow);
+}
+
+.customer-field {
+  background: var(--customer-field);
+  color: var(--customer-text);
+  border: 1px solid var(--customer-border-strong);
+}
+
+.blog-article > * + * {
+  margin-top: 1.6rem;
+}
+
+.blog-article > h2 {
+  margin-top: 3.75rem;
+}
+
+.blog-article > h2:first-child {
+  margin-top: 0;
+}
+
+@media (min-width: 640px) {
+  .storefront-page-shell {
+    padding-block: 8rem 6rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 820px) {
+  .home-hero {
+    min-height: auto;
+    padding-top: 5.25rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .home-hero__frame {
+    padding: 1.25rem 1.75rem;
+  }
+
+  .home-hero__grid {
+    gap: 2rem;
+  }
+
+  .home-hero__copy {
+    padding-block: 0;
+  }
+
+  .home-hero__eyebrow {
+    margin-bottom: 0.75rem;
+  }
+
+  .home-hero__title-main {
+    font-size: clamp(4.75rem, 8.2vw, 6.75rem);
+  }
+
+  .home-hero__title-sub {
+    margin-top: 1rem;
+  }
+
+  .home-hero__divider {
+    margin-block: 0.9rem;
+  }
+
+  .home-hero__tagline {
+    font-size: 1.55rem;
+  }
+
+  .home-hero__welcome {
+    margin-top: 0.4rem;
+    line-height: 1.35rem;
+  }
+
+  .home-hero__actions {
+    margin-top: 1rem;
+  }
+
+  .home-hero__cover-panel {
+    max-width: 302px;
+    padding: 0;
+  }
+
+  .home-hero__cover {
+    max-height: 425px;
+  }
+
+  .home-hero__details {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+  }
+}
+
+/* Hide scrollbar for category tabs */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Loading overlay fade-in */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Custom scrollbar for cart */
+.overflow-y-auto::-webkit-scrollbar {
+  width: 4px;
+}
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: transparent;
+}
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--storefront-gold) 27%, transparent);
+  border-radius: 2px;
+}

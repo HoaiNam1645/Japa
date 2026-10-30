@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules
+.next/
+dist/
+*.tsbuildinfo
+
+# Local runtime data and environment
+.env
+.env.*
+!.env.example
+frontend/data/
+backend/data/
+
+# Local tooling and previews
+.codex-*/
+.DS_Store
+*.log
+
+# Uploaded/runtime media is deployed separately
+frontend/public/blog-media/
+frontend/public/uploads/
+frontend/public/banking/
+backend/uploads/

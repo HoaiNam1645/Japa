@@ -1,0 +1,90 @@
+/*
+ * Storefront theme switcher.
+ * Change data-storefront-theme on <body> to swap the complete customer theme.
+ */
+@theme {
+  /* Concrete defaults let Tailwind generate utilities without cross-scope vars. */
+  --color-parchment: #ede0cc;
+  --color-parchment-dark: #d4b896;
+  --color-wood-dark: #3d1f0a;
+  --color-wood: #5c3317;
+  --color-gold: #c9963a;
+  --color-gold-light: #d4a843;
+  --color-amber: #e8650a;
+  --color-ink: #1a0a00;
+  --color-bamboo: #4a5e2a;
+}
+
+[data-storefront-theme="japa"] {
+  --color-parchment: #f7e4cf;
+  --color-parchment-dark: #e4c29f;
+  --color-wood-dark: #090706;
+  --color-wood: #551307;
+  --color-gold: #b67a35;
+  --color-gold-light: #d49a52;
+  --color-amber: #e01818;
+  --color-ink: #160d09;
+  --color-bamboo: #704124;
+  --storefront-parchment: #f7e4cf;
+  --storefront-parchment-dark: #e4c29f;
+  --storefront-wood-dark: #090706;
+  --storefront-wood: #551307;
+  --storefront-gold: #b67a35;
+  --storefront-gold-light: #d49a52;
+  --storefront-accent: #e01818;
+  --storefront-ink: #160d09;
+  --storefront-secondary: #704124;
+  --storefront-body-bg: #120b08;
+  --storefront-frame-bg: #17100d;
+  --storefront-page-bg:
+    radial-gradient(circle at 50% 28%, rgba(85, 19, 7, 0.28), transparent 34rem),
+    linear-gradient(180deg, #090706 0%, #160906 44%, #090706 100%),
+    #090706;
+  --storefront-pattern-color: rgba(182, 122, 53, 0.14);
+  --storefront-header-text: #f7e4cf;
+  --storefront-header-muted: rgba(247, 228, 207, 0.72);
+  --storefront-header-border: rgba(182, 122, 53, 0.34);
+  --storefront-frame-shadow: 0 34px 80px -28px rgba(0, 0, 0, 0.82), 0 10px 30px -12px rgba(85, 19, 7, 0.65);
+  --customer-canvas: #0b0706;
+  --customer-panel: #17100d;
+  --customer-panel-raised: #211612;
+  --customer-field: #0f0a08;
+  --customer-text: #f7e4cf;
+  --customer-muted: #c0ab98;
+  --customer-subtle: #907d6d;
+  --customer-border: rgba(182, 122, 53, 0.2);
+  --customer-border-strong: rgba(182, 122, 53, 0.38);
+  --customer-accent: #e01818;
+  --customer-accent-hover: #f02b24;
+  --customer-shadow: 0 24px 65px -34px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(182, 122, 53, 0.2);
+}
+
+[data-storefront-theme="saigon-wok"] {
+  --color-parchment: #ede0cc;
+  --color-parchment-dark: #d4b896;
+  --color-wood-dark: #3d1f0a;
+  --color-wood: #5c3317;
+  --color-gold: #c9963a;
+  --color-gold-light: #d4a843;
+  --color-amber: #e8650a;
+  --color-ink: #1a0a00;
+  --color-bamboo: #4a5e2a;
+  --storefront-parchment: #ede0cc;
+  --storefront-parchment-dark: #d4b896;
+  --storefront-wood-dark: #3d1f0a;
+  --storefront-wood: #5c3317;
+  --storefront-gold: #c9963a;
+  --storefront-gold-light: #d4a843;
+  --storefront-accent: #e8650a;
+  --storefront-ink: #1a0a00;
+  --storefront-secondary: #4a5e2a;
+  --storefront-body-bg: #efd9a8;
+  --storefront-frame-bg: #ede0cc;
+  --storefront-page-bg: radial-gradient(ellipse 110% 90% at 45% 38%, #fbf1d2 0%, #f0daa5 50%, #dcb87c 100%);
+  --storefront-pattern-color: transparent;
+  --storefront-header-text: #3d1f0a;
+  --storefront-header-muted: rgba(61, 31, 10, 0.8);
+  --storefront-header-border: rgba(61, 31, 10, 0.22);
+  --storefront-frame-shadow: 0 30px 60px -20px rgba(60, 35, 10, 0.45), 0 12px 25px -10px rgba(60, 35, 10, 0.25), 0 2px 4px rgba(60, 35, 10, 0.08);
+}
+
