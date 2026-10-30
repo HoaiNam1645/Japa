@@ -84,7 +84,9 @@ function getPlacement(img: HTMLImageElement): ImagePlacement {
     const contentHeight = (maxY - minY + 1) / height
     const contentCenterX = (minX + maxX + 1) / 2 / width
     const contentCenterY = (minY + maxY + 1) / 2 / height
-    const scale = Math.min(1.58, Math.max(1, Math.min(0.84 / contentWidth, 0.8 / contentHeight)))
+    // Fill the shared 16:10 frame consistently while retaining a small safety
+    // margin for tall dishes. PDF cutouts often contain substantial empty space.
+    const scale = Math.min(1.95, Math.max(1.08, Math.min(0.96 / contentWidth, 0.9 / contentHeight)))
     const placement = {
       scale,
       x: -scale * (contentCenterX - 0.5) * 100,
