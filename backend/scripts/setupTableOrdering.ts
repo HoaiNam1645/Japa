@@ -17,6 +17,24 @@ async function main() {
   }
 
   const count = await prisma.restaurantTable.count()
+  const [adminRole, staffRole, permissions] = await Promise.all([
+    prisma.appRole.findUnique({ where: { key: 'admin' } }),
+    prisma.appRole.findUnique({ where: { key: 'staff' } }),
+    prisma.permission.findMany({ where: { key: { startsWith: 'table_orders.' } } }),
+  ])
+  if (adminRole) {
+    await prisma.rolePermission.createMany({
+      data: permissions.flatMap(permission => [
+        { roleId: adminRole.id, permissionId: permission.id },
+        ...(
+          staffRole && ['table_orders.admin.view', 'table_orders.admin.complete'].includes(permission.key)
+            ? [{ roleId: staffRole.id, permissionId: permission.id }]
+            : []
+        ),
+      ]),
+      skipDuplicates: true,
+    })
+  }
   console.log(`Table ordering ready: ${count} tables.`)
 }
 
