@@ -61,7 +61,9 @@ export default function MenuSection() {
     ? null
     : menuCategories.find(category => category.id === currentActive)
   const activeItems = currentActive === ALL_CATEGORIES
-    ? menuCategories.flatMap(category => category.items)
+    ? menuCategories
+        .flatMap(category => category.items)
+        .sort((left, right) => Number(Boolean(right.image)) - Number(Boolean(left.image)))
     : currentCategory?.items ?? []
   const pageCount = Math.max(1, Math.ceil(activeItems.length / ITEMS_PER_PAGE))
   const safePage = Math.min(currentPage, pageCount)
