@@ -4,6 +4,8 @@ import { prisma } from '@/lib/prisma'
 import { NotFound } from '@/lib/errors'
 import { computeStoreStatus } from '@/lib/storeStatus'
 import { getSePayConfig } from '@/lib/sepay'
+import { env } from '@/config/env'
+import { getPayOSClient } from '@/lib/payos'
 
 function num(v: Prisma.Decimal | null | undefined): number | null {
   if (v == null) return null
@@ -21,6 +23,8 @@ export async function info(_req: Request, res: Response) {
     bankName: s.bankName,
     storeName: s.name,
   })
+  const payosEnabled = Boolean(getPayOSClient())
+  const bankProvider = payosEnabled ? 'payos' : env.BANK_PAYMENT_PROVIDER === 'sepay' && sepay ? 'sepay' : null
 
   res.json({
     name:    s.name,
@@ -55,14 +59,14 @@ export async function info(_req: Request, res: Response) {
       methods: [
         'cash_on_delivery',
         s.paypalEmail || s.paypalMeLink ? 'paypal'        : null,
-        sepay ? 'bank_qr_image' : null,
+        bankProvider ? 'bank_qr_image' : null,
       ].filter(Boolean),
       paypalMeLink:    s.paypalMeLink,
-      provider:        sepay ? 'sepay' : null,
+      provider:        bankProvider,
       bankQrImageUrl:  null,
-      bankAccountName: sepay?.accountName ?? null,
-      bankAccountNo:   sepay?.accountNumber ?? null,
-      bankName:        sepay?.bankName ?? null,
+      bankAccountName: bankProvider === 'sepay' ? sepay?.accountName ?? null : null,
+      bankAccountNo:   bankProvider === 'sepay' ? sepay?.accountNumber ?? null : null,
+      bankName:        bankProvider === 'sepay' ? sepay?.bankName ?? null : null,
     },
     currency: s.defaultCurrency,
   })

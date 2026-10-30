@@ -86,7 +86,7 @@ interface OrderResp {
 
 interface BankInstr {
   method:          'bank_qr_image'
-  provider:        'sepay'
+  provider:        'payos' | 'sepay'
   amount:          number
   currency:        'VND'
   originalAmount:  number
@@ -97,6 +97,8 @@ interface BankInstr {
   bankAccountName: string | null
   bankAccountNo:   string | null
   bankName:        string | null
+  checkoutUrl?:    string
+  paymentLinkId?:  string
 }
 interface PaypalInstr {
   method:       'paypal'
@@ -168,7 +170,7 @@ export default function OrderDetailPage() {
 
   useEffect(() => { void loadOrder() }, [loadOrder])
 
-  // SePay confirms asynchronously. Poll only while this bank order is awaiting payment.
+  // The active bank provider confirms asynchronously through a signed webhook.
   useEffect(() => {
     if (data?.order.status !== 'pending_payment' || data.order.paymentMethod !== 'bank_qr_image') return
     const timer = window.setInterval(() => { void loadOrder(true) }, 3_000)
@@ -267,6 +269,11 @@ export default function OrderDetailPage() {
           {/* Payment instructions */}
           {paymentInstructions && order.status === 'pending_payment' && (
             <PaymentBlock instr={paymentInstructions} isPickup={isPickup} orderCurrency={order.currency} />
+          )}
+          {!paymentInstructions && order.status === 'pending_payment' && order.paymentMethod === 'bank_qr_image' && (
+            <div className="mb-4 rounded-2xl bg-[var(--customer-panel)] p-5 text-center text-[13px] text-[var(--customer-muted)]" style={{ boxShadow: '0 0 0 1px var(--customer-border)' }}>
+              Chưa thể tải mã thanh toán. Vui lòng tải lại trang hoặc liên hệ nhà hàng.
+            </div>
           )}
 
           {/* Items */}
@@ -473,6 +480,7 @@ function PaymentBlock({ instr, isPickup, orderCurrency }: { instr: PaymentInstru
 
   if (instr.method === 'bank_qr_image') {
     const amountVnd = formatCurrency(instr.amount, instr.currency, locale)
+    const providerName = instr.provider === 'payos' ? 'payOS' : 'SePay'
     return (
       <div
         className="rounded-2xl bg-[var(--customer-panel)] p-4 sm:p-6 mb-4"
@@ -485,7 +493,7 @@ function PaymentBlock({ instr, isPickup, orderCurrency }: { instr: PaymentInstru
           <div className="mx-auto w-full max-w-[280px] shrink-0 overflow-hidden rounded-xl bg-white p-2 sm:mx-0">
             <Image
               src={instr.qrImageUrl}
-              alt="SePay VietQR"
+              alt={`${providerName} VietQR`}
               width={560}
               height={700}
               unoptimized
@@ -495,7 +503,7 @@ function PaymentBlock({ instr, isPickup, orderCurrency }: { instr: PaymentInstru
 
           <div className="min-w-0 flex-1">
             <h2 className="font-display text-[var(--customer-text)] text-[20px] font-medium mb-2" style={{ lineHeight: 1.2 }}>
-              SePay · {t('order_detail.payment.bank.title')}
+              {providerName} · {t('order_detail.payment.bank.title')}
             </h2>
             <p className="text-[13px] text-[var(--customer-muted)] mb-4" style={{ lineHeight: 1.5 }}>
               {t('order_detail.payment.bank.scan')}
@@ -503,8 +511,19 @@ function PaymentBlock({ instr, isPickup, orderCurrency }: { instr: PaymentInstru
 
             <div className="mb-4 flex items-center gap-2 rounded-xl bg-[var(--customer-field)] px-3 py-2 text-[12px] text-[var(--customer-muted)]">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--customer-accent)]" />
-              {t('order_detail.payment.bank.waiting')}
+              {t('order_detail.payment.bank.waiting').replace(/SePay|payOS/g, providerName)}
             </div>
+
+            {instr.checkoutUrl && (
+              <a
+                href={instr.checkoutUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mb-4 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[var(--customer-accent)] px-4 text-[13px] font-semibold text-white transition-opacity hover:opacity-90"
+              >
+                Mở trang thanh toán payOS
+              </a>
+            )}
 
             <dl className="space-y-2.5 text-[13px]">
               {instr.bankAccountName && <Item label={t('order_detail.payment.recipient')} value={instr.bankAccountName} copyValue={instr.bankAccountName} />}

@@ -77,7 +77,7 @@ const STATUS_KEY: Record<BackendStatus, TKey> = {
 const PAYMENT_SHORT: Record<PaymentMethod, string> = {
   cash_on_delivery: 'Cash',
   paypal:           'PayPal',
-  bank_qr_image:    'SePay',
+  bank_qr_image:    'VietQR',
 }
 
 // =====================================================================

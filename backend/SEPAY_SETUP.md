@@ -9,6 +9,7 @@ transaction ID, account, order reference and amount before changing the order fr
 ## Environment
 
 ```env
+BANK_PAYMENT_PROVIDER=sepay
 SEPAY_WEBHOOK_API_KEY=replace-with-a-long-random-secret
 # Optional overrides. If omitted, the app uses the bank fields in Admin > Settings.
 SEPAY_BANK_CODE=VCB

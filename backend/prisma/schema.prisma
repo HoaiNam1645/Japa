@@ -356,7 +356,9 @@ model Order {
 
   // Payment
   paymentMethod    PaymentMethod @map("payment_method")
+  paymentProvider  String?       @map("payment_provider") @db.VarChar(32)
   paymentReference String?       @map("payment_reference") @db.VarChar(100)
+  paymentMeta      Json?         @map("payment_meta")
   bankTxId         String?       @map("bank_tx_id") @db.VarChar(100)
   paymentProofUrl  String?       @map("payment_proof_url") @db.VarChar(255)
   paidAt           DateTime?     @map("paid_at")

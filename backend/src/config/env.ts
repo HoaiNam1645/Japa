@@ -37,7 +37,17 @@ const schema = z.object({
   TELEGRAM_BOT_TOKEN: z.string().default(''),
   TELEGRAM_CHAT_ID:   z.string().default(''),
 
-  // ----- SePay / VietQR -----
+  // ----- Bank payment provider -----
+  BANK_PAYMENT_PROVIDER: z.enum(['payos', 'sepay', 'none']).default('sepay'),
+
+  // payOS is the primary option for banks that SePay cannot monitor.
+  PAYOS_CLIENT_ID:          z.string().default(''),
+  PAYOS_API_KEY:            z.string().default(''),
+  PAYOS_CHECKSUM_KEY:       z.string().default(''),
+  PAYOS_WEBHOOK_URL:        z.string().default(''),
+  PAYOS_AMOUNT_TOLERANCE_VND: z.coerce.number().min(0).default(0),
+
+  // ----- SePay / VietQR (kept as a fallback) -----
   SEPAY_WEBHOOK_API_KEY:     z.string().default(''),
   SEPAY_BANK_CODE:           z.string().default(''),
   SEPAY_BANK_NAME:           z.string().default(''),
@@ -98,6 +108,11 @@ if (env.NODE_ENV === 'production') {
   const sepayBankEnvParts = [env.SEPAY_BANK_CODE, env.SEPAY_ACCOUNT_NUMBER, env.SEPAY_ACCOUNT_NAME]
   if (sepayBankEnvParts.some(Boolean) && !sepayBankEnvParts.every(Boolean)) {
     errors.push('When overriding SePay bank settings in env, SEPAY_BANK_CODE, SEPAY_ACCOUNT_NUMBER and SEPAY_ACCOUNT_NAME are required together')
+  }
+
+  const payosParts = [env.PAYOS_CLIENT_ID, env.PAYOS_API_KEY, env.PAYOS_CHECKSUM_KEY]
+  if (env.BANK_PAYMENT_PROVIDER === 'payos' && !payosParts.every(Boolean)) {
+    errors.push('PAYOS_CLIENT_ID, PAYOS_API_KEY and PAYOS_CHECKSUM_KEY are required when BANK_PAYMENT_PROVIDER=payos')
   }
 
   if (errors.length > 0) {

@@ -27,6 +27,7 @@ import { clientIp } from '@/lib/request'
 import { computeStoreStatus } from '@/lib/storeStatus'
 import { DEFAULT_COUNTRY_CODE, ORDER_CODE_PREFIX } from '@/config/restaurant'
 import { buildSePayQrUrl, getSePayConfig, makePaymentReference, paymentAmountVnd } from '@/lib/sepay'
+import { ensurePayOSPayment, getPayOSClient, payOSPaymentReference } from '@/lib/payos'
 
 // =====================================================================
 // Schemas
@@ -229,16 +230,36 @@ function generateCode(): string {
   return `${ORDER_CODE_PREFIX}-${year}-${rand}`
 }
 
-function shapePaymentInstructions(
+async function shapePaymentInstructions(
   method: 'cash_on_delivery' | 'paypal' | 'bank_qr_image',
-  amount: number,
-  currency: string,
-  reference: string,
+  order: {
+    id: bigint
+    code: string
+    total: Prisma.Decimal
+    currency: string
+    contactName: string
+    contactEmail: string
+    contactPhone: string
+    paymentProvider: string | null
+    paymentReference: string | null
+    paymentMeta: Prisma.JsonValue | null
+  },
   store: Awaited<ReturnType<typeof prisma.storeSettings.findUnique>>,
 ) {
   if (!store) return null
+  const amount = Number(order.total)
+  const reference = order.paymentReference ?? order.code
   switch (method) {
-    case 'bank_qr_image':
+    case 'bank_qr_image': {
+      if (getPayOSClient()) {
+        try {
+          return await ensurePayOSPayment(order)
+        } catch (error) {
+          console.error(`[payos] cannot prepare payment for ${order.code}:`, error)
+          return null
+        }
+      }
+      if (env.BANK_PAYMENT_PROVIDER !== 'sepay') return null
       const sepay = getSePayConfig({
         bankAccountNo: store.bankAccountNo,
         bankAccountName: store.bankAccountName,
@@ -246,14 +267,14 @@ function shapePaymentInstructions(
         storeName: store.name,
       })
       if (!sepay) return null
-      const amountVnd = paymentAmountVnd(amount, currency)
+      const amountVnd = paymentAmountVnd(amount, order.currency)
       return {
         method,
         provider: 'sepay',
         amount: amountVnd,
         currency: 'VND',
         originalAmount: amount,
-        originalCurrency: currency,
+        originalCurrency: order.currency,
         reference,
         qrImageUrl: buildSePayQrUrl(sepay, amountVnd, reference),
         bankQrImageUrl: buildSePayQrUrl(sepay, amountVnd, reference),
@@ -261,10 +282,12 @@ function shapePaymentInstructions(
         bankAccountNo: sepay.accountNumber,
         bankName: sepay.bankName,
       }
+    }
     case 'paypal':
       return {
         method,
         amount,
+        currency: order.currency,
         reference,
         paypalEmail:  store.paypalEmail,
         paypalMeLink: store.paypalMeLink,
@@ -627,11 +650,9 @@ export async function create(req: Request, res: Response) {
   if (!order) throw lastErr ?? BadRequest('order.create_failed', 'CREATE_FAILED')
 
   // 8) Payment instructions
-  const paymentInstructions = shapePaymentInstructions(
+  const paymentInstructions = await shapePaymentInstructions(
     body.payment_method,
-    total,
-    order.currency,
-    order.paymentReference ?? order.code,
+    order,
     store,
   )
 
@@ -783,9 +804,15 @@ async function createOrderTx(input: {
         currency:              input.currency,
         status:                'pending_payment',
         paymentMethod:         input.body.payment_method,
+        paymentProvider:       input.body.payment_method === 'bank_qr_image'
+          ? (env.BANK_PAYMENT_PROVIDER === 'none' ? null : env.BANK_PAYMENT_PROVIDER)
+          : null,
         paymentReference:      input.body.payment_method === 'bank_qr_image'
-          ? makePaymentReference(input.code)
+          ? (env.BANK_PAYMENT_PROVIDER === 'payos'
+            ? payOSPaymentReference(input.code)
+            : makePaymentReference(input.code))
           : input.code,
+        paymentMeta:           Prisma.DbNull,
         bankTxId:              null,
         paymentProofUrl:       null,
         customerNote:          input.body.customer_note ?? null,
@@ -871,11 +898,9 @@ export async function getByCode(req: Request, res: Response) {
   if (!allowed) throw Forbidden('order.no_access', 'NO_ACCESS')
 
   const store = await prisma.storeSettings.findUnique({ where: { id: 1 } })
-  const paymentInstructions = shapePaymentInstructions(
+  const paymentInstructions = await shapePaymentInstructions(
     order.paymentMethod,
-    Number(order.total),
-    order.currency,
-    order.paymentReference ?? order.code,
+    order,
     store,
   )
 

@@ -36,7 +36,7 @@ export interface StoreSettings {
   }
   payment: {
     methods:         ApiPaymentMethod[]
-    provider:        'sepay' | null
+    provider:        'payos' | 'sepay' | null
     paypalMeLink:    string | null
     bankQrImageUrl:  string | null
     bankAccountName: string | null

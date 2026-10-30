@@ -409,7 +409,7 @@ export default function CheckoutPage() {
       }
       await clearCart()
       setShowOtp(false)
-      // SePay cần đưa khách thẳng tới QR của đơn vừa tạo.
+      // Đưa khách tới trang đơn để quét QR của provider đang được cấu hình.
       router.push(`/orders/${res.order.code}`)
     } catch (e) {
       setSubmitError(mapErrorToMessage(e))

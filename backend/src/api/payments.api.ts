@@ -10,6 +10,32 @@ import { sendMail } from '@/lib/mailer'
 import { renderPaymentConfirmedEmail, type OrderEmailContext } from '@/lib/emailTemplates'
 import type { Locale } from '@/i18n'
 import { signGuestToken } from '@/lib/jwt'
+import { getPayOSClient } from '@/lib/payos'
+
+const payosWebhookSchema = z.object({
+  code: z.string(),
+  desc: z.string(),
+  success: z.boolean(),
+  data: z.object({
+    orderCode: z.coerce.number().int().positive(),
+    amount: z.coerce.number().positive(),
+    description: z.string(),
+    accountNumber: z.string(),
+    reference: z.string(),
+    transactionDateTime: z.string(),
+    currency: z.string(),
+    paymentLinkId: z.string(),
+    code: z.string(),
+    desc: z.string(),
+    counterAccountBankId: z.string().nullable().optional(),
+    counterAccountBankName: z.string().nullable().optional(),
+    counterAccountName: z.string().nullable().optional(),
+    counterAccountNumber: z.string().nullable().optional(),
+    virtualAccountName: z.string().nullable().optional(),
+    virtualAccountNumber: z.string().nullable().optional(),
+  }),
+  signature: z.string().min(1),
+})
 
 const webhookSchema = z.object({
   id: z.union([z.string(), z.number()]).optional(),
@@ -43,7 +69,138 @@ function ack(res: Response, outcome: WebhookOutcome, orderCode?: string) {
   res.status(200).json({ success: true, outcome, orderCode: orderCode ?? null })
 }
 
+export async function payosWebhook(req: Request, res: Response) {
+  const payos = getPayOSClient()
+  if (!payos) {
+    res.status(503).json({ success: false, error: 'PAYOS_WEBHOOK_DISABLED' })
+    return
+  }
+
+  const webhook = payosWebhookSchema.parse(req.body)
+  let data: Awaited<ReturnType<typeof payos.webhooks.verify>>
+  try {
+    data = await payos.webhooks.verify(webhook)
+  } catch (error) {
+    console.warn('[payos] invalid webhook signature:', error)
+    res.status(401).json({ success: false, error: 'INVALID_PAYOS_SIGNATURE' })
+    return
+  }
+
+  const transactionId = `payos:${data.reference}`
+  const paymentReference = String(data.orderCode)
+  const receivedAmount = Math.round(data.amount)
+  const result = await prisma.$transaction(async tx => {
+    const duplicate = await tx.order.findFirst({ where: { bankTxId: transactionId } })
+    if (duplicate) return { outcome: 'duplicate' as const, order: duplicate }
+
+    const order = await tx.order.findFirst({
+      where: { paymentReference, paymentProvider: 'payos' },
+      include: { items: { orderBy: { id: 'asc' } } },
+    })
+    if (!order) return { outcome: 'ignored_no_order' as const, order: null }
+    if (order.paymentMethod !== 'bank_qr_image') {
+      return { outcome: 'ignored_wrong_payment_method' as const, order }
+    }
+    if (order.status === 'paid' || order.bankTxId) {
+      return { outcome: 'duplicate' as const, order }
+    }
+    if (order.status !== 'pending_payment') {
+      return { outcome: 'ignored_order_status' as const, order }
+    }
+
+    const expectedAmount = paymentAmountVnd(Number(order.total), order.currency)
+    if (receivedAmount + env.PAYOS_AMOUNT_TOLERANCE_VND < expectedAmount) {
+      return { outcome: 'amount_mismatch' as const, order, expectedAmount }
+    }
+
+    const now = new Date()
+    const updated = await tx.order.updateMany({
+      where: { id: order.id, status: 'pending_payment', bankTxId: null },
+      data: { status: 'paid', bankTxId: transactionId, paidAt: now },
+    })
+    if (updated.count === 0) return { outcome: 'duplicate' as const, order }
+
+    await tx.orderStatusHistory.create({
+      data: {
+        orderId: order.id,
+        fromStatus: 'pending_payment',
+        toStatus: 'paid',
+        changedBy: null,
+        source: 'webhook',
+        note: `payOS ${data.reference} - ${receivedAmount} VND`,
+      },
+    })
+    return {
+      outcome: 'settled' as const,
+      order: { ...order, status: 'paid' as const, bankTxId: transactionId, paidAt: now },
+    }
+  }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable })
+
+  if (!result.order) {
+    await createNotification({
+      type: 'system',
+      metadata: {
+        reason: `payos_${result.outcome}`,
+        transactionId,
+        paymentReference,
+        amount: receivedAmount,
+      },
+    }).catch(error => console.warn('[payos] unmatched notification failed:', error))
+    res.status(200).json({ success: true })
+    return
+  }
+
+  if (result.outcome === 'amount_mismatch') {
+    await createNotification({
+      type: 'system',
+      entityType: 'order',
+      entityId: result.order.id,
+      actionUrl: `/admin/orders/${result.order.code}`,
+      metadata: {
+        code: result.order.code,
+        reason: 'payos_amount_mismatch',
+        expectedAmount: result.expectedAmount,
+        receivedAmount,
+        transactionId,
+      },
+    })
+  }
+
+  if (result.outcome === 'settled') {
+    try {
+      emitOrderStatusChanged({
+        code: result.order.code,
+        from: 'pending_payment',
+        to: 'paid',
+        at: result.order.paidAt!.toISOString(),
+      })
+    } catch (error) {
+      console.warn('[payos] socket emit failed:', error)
+    }
+    await createNotification({
+      type: 'payment_received',
+      entityType: 'order',
+      entityId: result.order.id,
+      actionUrl: `/admin/orders/${result.order.code}`,
+      metadata: {
+        code: result.order.code,
+        provider: 'payos',
+        transactionId,
+        receivedAmount,
+        currency: data.currency,
+      },
+    })
+    sendPaymentEmail(result.order)
+  }
+
+  res.status(200).json({ success: true })
+}
+
 export async function sepayWebhook(req: Request, res: Response) {
+  if (env.BANK_PAYMENT_PROVIDER !== 'sepay') {
+    res.status(503).json({ success: false, error: 'SEPAY_WEBHOOK_DISABLED' })
+    return
+  }
   if (!env.SEPAY_WEBHOOK_API_KEY) {
     res.status(503).json({ success: false, error: 'SEPAY_WEBHOOK_DISABLED' })
     return
