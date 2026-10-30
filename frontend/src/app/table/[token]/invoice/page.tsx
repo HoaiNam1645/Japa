@@ -1,5 +1,10 @@
 import TableInvoice from '@/components/TableInvoice'
 
+export const metadata = {
+  title: 'Hóa đơn tại bàn | JAPA',
+  robots: { index: false, follow: false },
+}
+
 export default async function TableInvoicePage({
   params,
   searchParams,
