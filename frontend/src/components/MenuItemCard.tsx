@@ -19,7 +19,8 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
   const activeVariant = hasVariants ? item.variants![selectedVariant] : null
   const displayPrice = activeVariant?.price ?? item.price
   // Mọi ảnh upload vào kho món nội bộ đều đi qua cùng bộ căn chỉnh tự động.
-  const isCutoutImage = item.image?.startsWith('/dishes/')
+  const isDishPhoto = item.image?.startsWith('/dishes/japa-upload/photos/') ?? false
+  const isCutoutImage = (item.image?.startsWith('/dishes/') ?? false) && !isDishPhoto
   const isPdfImage = item.image?.startsWith('/dishes/japa-pdf/')
   const addLabel = locale === 'vi' ? 'Thêm món' : t('menu.add_to_cart')
 
@@ -71,7 +72,7 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
             alt={item.name}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             normalize={isCutoutImage}
-            className={`${isCutoutImage ? `object-contain p-3 sm:p-4 ${isPdfImage ? 'mix-blend-screen saturate-125 contrast-110' : 'drop-shadow-[0_16px_20px_rgba(0,0,0,0.62)]'}` : 'object-cover group-hover:scale-[1.035]'} transition-transform duration-500 relative z-10`}
+            className={`${isCutoutImage ? `object-contain p-3 sm:p-4 ${isPdfImage ? 'mix-blend-screen saturate-125 contrast-110' : 'drop-shadow-[0_16px_20px_rgba(0,0,0,0.62)]'}` : `object-cover ${isDishPhoto ? 'object-[center_56%]' : ''} group-hover:scale-[1.035]`} transition-transform duration-500 relative z-10`}
           />
         )}
 
