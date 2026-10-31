@@ -174,7 +174,7 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
             {locale === 'vi' ? 'Giá món' : 'Price'}
           </span>
           {displayPrice ? (
-            <span className="whitespace-nowrap font-sans text-xl font-bold tabular-nums text-gold">
+            <span className="whitespace-nowrap font-sans text-xl font-bold tabular-nums text-[#c83228]">
               {formatCurrency(displayPrice, store?.currency ?? 'VND', locale)}
             </span>
           ) : <span />}

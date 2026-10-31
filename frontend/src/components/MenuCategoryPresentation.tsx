@@ -96,7 +96,7 @@ function DishOrder({ item, compact = false, categoryView = false }: { item: Menu
       )}
       <div className="flex items-center gap-3">
         {price ? (
-          <span className={`${priceSize} whitespace-nowrap font-display font-semibold text-white`}>
+          <span className={`${priceSize} whitespace-nowrap font-display font-semibold text-[#c83228]`}>
             {formatCurrency(price, store?.currency ?? 'VND', locale)}
           </span>
         ) : <span />}

@@ -102,7 +102,7 @@ export default function PopularDishes() {
                     </p>
                   )}
                   <div className="flex items-center justify-between">
-                    <span className="font-sans text-xl font-bold tabular-nums text-white">
+                    <span className="font-sans text-xl font-bold tabular-nums text-[#c83228]">
                       {t('popular.from')} {formatCurrency(minPrice, store?.currency ?? 'VND', locale)}
                     </span>
                     <span className="inline-flex items-center gap-1 text-xs text-white/75 transition-all group-hover:gap-2 group-hover:text-[#c83228]">
