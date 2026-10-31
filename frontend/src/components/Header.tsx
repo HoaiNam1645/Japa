@@ -41,11 +41,9 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handler)
   }, [])
 
-  const subtitleClass = scrolled ? 'text-parchment/50' : 'text-[var(--storefront-header-muted)]'
-  const navLinkClass = scrolled
-    ? 'text-parchment/80 hover:text-gold'
-    : 'text-[var(--storefront-header-muted)] hover:text-[var(--storefront-header-text)]'
-  const mobileIconClass = scrolled ? 'text-parchment' : 'text-[var(--storefront-header-text)]'
+  const subtitleClass = 'text-white/45'
+  const navLinkClass = 'text-white/80 hover:text-white'
+  const mobileIconClass = 'text-white'
 
   // Dùng anchor tuyệt đối "/#…" thay vì "#…": từ trang khác (vd /orders/lookup)
   // vẫn về trang chủ + cuộn tới section; ở trang chủ trình duyệt chỉ scroll (cùng path).
@@ -63,14 +61,14 @@ export default function Header() {
       style={{ willChange: 'background-color, padding' }}
       className={`fixed left-0 right-0 z-40 [transition:background-color_300ms,box-shadow_300ms,padding_300ms,top_300ms] ${
         scrolled
-          ? 'top-0 border-b border-gold/20 bg-[linear-gradient(90deg,rgba(24,12,9,0.97),rgba(50,16,11,0.96),rgba(24,12,9,0.97))] shadow-[0_10px_32px_rgba(30,8,5,0.3)] backdrop-blur-xl py-2'
-          : 'top-[42px] bg-transparent py-4'
+          ? 'top-0 border-b border-[#c83228]/35 bg-[linear-gradient(90deg,rgba(34,12,11,.98),rgba(58,16,13,.97),rgba(34,12,11,.98))] py-2 shadow-[0_10px_32px_rgba(20,5,4,.3)] backdrop-blur-xl'
+          : 'top-[42px] border-b border-[#c83228]/25 bg-[linear-gradient(90deg,rgba(34,12,11,.96),rgba(58,16,13,.94),rgba(34,12,11,.96))] py-4 backdrop-blur-lg'
       }`}
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 flex min-w-0 items-center justify-between gap-2">
         <Link href="/" className="group min-w-0 shrink">
           <div className="leading-none">
-            <div className="font-display text-gold text-2xl font-bold tracking-wider group-hover:text-gold-light transition-colors">
+            <div className="font-display text-2xl font-bold tracking-wider text-white transition-colors group-hover:text-[#c83228]">
               JAPA
             </div>
             <div className={`${subtitleClass} hidden min-[390px]:block truncate text-[9px] sm:text-[10px] tracking-[0.2em] sm:tracking-[0.3em] uppercase mt-0.5`}>
@@ -87,17 +85,13 @@ export default function Header() {
               className={`${navLinkClass} transition-colors text-sm font-medium tracking-wide relative group`}
             >
               {label}
-              <span className="absolute -bottom-1 left-0 right-0 h-px bg-gold scale-x-0 group-hover:scale-x-100 transition-transform" />
+              <span className="absolute -bottom-1 left-0 right-0 h-px scale-x-0 bg-[#c83228] transition-transform group-hover:scale-x-100" />
             </a>
           ))}
         </nav>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:gap-3">
-          <LanguageSelect compact className={`hidden rounded-full border sm:inline-flex ${
-              scrolled
-                ? 'border-gold/30 text-parchment/80 hover:text-gold hover:border-gold/60'
-                : 'border-[var(--storefront-header-border)] text-[var(--storefront-header-muted)] hover:text-[var(--storefront-header-text)] hover:border-gold/60'
-            }`} />
+          <LanguageSelect compact className="hidden rounded-full border border-[#c83228]/45 text-white/80 transition-colors hover:border-[#c83228] hover:text-white sm:inline-flex" />
 
           {showUser ? (
             /* Logged in → profile menu (Orders + Cart đã gom vào dropdown, ẩn khỏi nav) */
@@ -109,11 +103,11 @@ export default function Header() {
                 onClick={toggleCart}
                 aria-label={t('header.cart_aria')}
                 title={t('header.cart')}
-                className="relative inline-flex items-center justify-center w-10 h-10 bg-gold hover:bg-gold-light text-wood-dark rounded-full transition-all duration-200 hover:scale-105 active:scale-95"
+                className="relative inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#c83228] text-white transition-all duration-200 hover:scale-105 hover:bg-[#a9251e] active:scale-95"
               >
                 <ShoppingBagIcon className="w-[18px] h-[18px]" />
                 {itemCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 bg-amber text-white text-[11px] min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center font-bold ring-2 ring-wood-dark">
+                  <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-white px-1 text-[11px] font-bold text-[#c83228] ring-2 ring-[#260d0b]">
                     {itemCount}
                   </span>
                 )}
@@ -124,11 +118,7 @@ export default function Header() {
                 href="/orders/lookup"
                 aria-label={t('header.track_order')}
                 title={t('header.track_order')}
-                className={`hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border transition-colors ${
-                  scrolled
-                    ? 'border-gold/30 text-parchment/80 hover:text-gold hover:border-gold/60'
-                    : 'border-[var(--storefront-header-border)] text-[var(--storefront-header-muted)] hover:text-[var(--storefront-header-text)] hover:border-gold/60'
-                }`}
+                className="hidden items-center gap-1.5 rounded-full border border-[#c83228]/45 px-3 py-1.5 text-white/80 transition-colors hover:border-[#c83228] hover:text-white xl:inline-flex"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="11" cy="11" r="7" />
@@ -142,11 +132,7 @@ export default function Header() {
                 href="/auth/login"
                 aria-label={t('header.signin')}
                 title={t('header.signin')}
-                className={`hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full transition-colors ${
-                  scrolled
-                    ? 'text-parchment/85 hover:text-gold hover:bg-gold/10'
-                    : 'text-[var(--storefront-header-muted)] hover:text-[var(--storefront-header-text)] hover:bg-gold/10'
-                }`}
+                className="hidden h-9 w-9 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-[#c83228]/15 hover:text-white sm:inline-flex"
               >
                 <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
@@ -168,13 +154,13 @@ export default function Header() {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto bg-wood-dark border-t border-gold/20 px-4 py-4">
+        <div className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-[#c83228]/30 bg-[linear-gradient(160deg,#3a100d_0%,#260d0b_42%,#180706_100%)] px-4 py-4 lg:hidden">
           {navItems.map(({ href, label }) => (
             <a
               key={href}
               href={href}
               onClick={() => setMobileOpen(false)}
-              className="block text-parchment/80 hover:text-gold py-3 border-b border-gold/10 transition-colors"
+              className="block border-b border-[#c83228]/25 py-3 text-white/80 transition-colors hover:text-white"
             >
               {label}
             </a>
@@ -186,7 +172,7 @@ export default function Header() {
               <Link
                 href="/orders"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2 text-parchment/80 hover:text-gold py-3 border-b border-gold/10 transition-colors"
+                className="flex items-center gap-2 border-b border-[#c83228]/25 py-3 text-white/80 transition-colors hover:text-white"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M9 11V6a3 3 0 0 1 6 0v5" />
@@ -197,7 +183,7 @@ export default function Header() {
               <Link
                 href="/account"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2 text-parchment/80 hover:text-gold py-3 border-b border-gold/10 transition-colors"
+                className="flex items-center gap-2 border-b border-[#c83228]/25 py-3 text-white/80 transition-colors hover:text-white"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
@@ -211,7 +197,7 @@ export default function Header() {
               <Link
                 href="/orders/lookup"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2 text-parchment/80 hover:text-gold py-3 border-b border-gold/10 transition-colors"
+                className="flex items-center gap-2 border-b border-[#c83228]/25 py-3 text-white/80 transition-colors hover:text-white"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="11" cy="11" r="7" />
@@ -222,7 +208,7 @@ export default function Header() {
               <Link
                 href="/auth/login"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2 text-parchment/80 hover:text-gold py-3 border-b border-gold/10 transition-colors"
+                className="flex items-center gap-2 border-b border-[#c83228]/25 py-3 text-white/80 transition-colors hover:text-white"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
@@ -234,7 +220,7 @@ export default function Header() {
             </>
           )}
 
-          <LanguageSelect className="mt-4 rounded-full border border-gold/30 text-parchment/80 hover:border-gold/60 hover:text-gold" />
+          <LanguageSelect className="mt-4 rounded-full border border-[#c83228]/45 text-white/80 transition-colors hover:border-[#c83228] hover:text-white" />
         </div>
       )}
     </header>

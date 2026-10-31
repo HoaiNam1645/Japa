@@ -41,7 +41,7 @@ export default function PromoBanner() {
           ? 'store.closed.reason_off_hours'
           : 'store.closed.reason_manual')
     return (
-      <div className="bg-amber text-white text-center py-2.5 text-xs sm:text-sm font-medium relative z-30">
+      <div className="relative z-30 bg-[#c83228] py-2.5 text-center text-xs font-medium text-white sm:text-sm">
         <div className="max-w-7xl mx-auto px-4 flex items-center justify-center gap-2 min-w-0">
           <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="10" />
@@ -57,7 +57,7 @@ export default function PromoBanner() {
   }
 
   return (
-    <div className="bg-amber text-white text-center py-2.5 text-xs sm:text-sm font-medium relative z-30">
+    <div className="relative z-30 bg-[#c83228] py-2.5 text-center text-xs font-medium text-white sm:text-sm">
       <div className="max-w-7xl mx-auto px-4 flex min-w-0 items-center justify-center gap-2">
         {pickupOnly ? <ShoppingBagIcon className="w-4 h-4 shrink-0" /> : <TruckIcon className="w-4 h-4 shrink-0" />}
         <span className="truncate">{t(pickupOnly ? 'promo.banner_pickup' : 'promo.banner')}</span>

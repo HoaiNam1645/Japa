@@ -58,8 +58,8 @@ export default function LanguageSelect({ className = '', compact = false }: Lang
         <div
           role="listbox"
           aria-label={t('lang.label')}
-          className="absolute right-0 top-[calc(100%+8px)] z-[120] min-w-[180px] overflow-hidden rounded-xl border border-[#d8cec2] bg-[#fffaf2] p-1.5 text-[#211c19] shadow-[0_18px_45px_rgba(24,12,9,0.28)]"
-          style={{ colorScheme: 'light', opacity: 1, backdropFilter: 'none' }}
+          className="absolute right-0 top-[calc(100%+8px)] z-[120] min-w-[180px] overflow-hidden rounded-xl border border-[#c83228]/45 bg-[#260d0b] p-1.5 text-white shadow-[0_18px_45px_rgba(10,3,2,.45)]"
+          style={{ colorScheme: 'dark', opacity: 1, backdropFilter: 'none' }}
         >
           {LOCALES.map(item => {
             const selected = item === locale
@@ -70,7 +70,7 @@ export default function LanguageSelect({ className = '', compact = false }: Lang
                 role="option"
                 aria-selected={selected}
                 onClick={() => choose(item)}
-                className={`flex min-h-10 w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-semibold opacity-100 transition-colors ${selected ? 'bg-[#f1dcc4] text-[#6f2118]' : 'bg-transparent text-[#211c19] hover:bg-[#f7eadb]'}`}
+                className={`flex min-h-10 w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-semibold opacity-100 transition-colors ${selected ? 'bg-[#c83228] text-white' : 'bg-transparent text-white/75 hover:bg-white/[.06] hover:text-white'}`}
               >
                 <span className="flex h-4 w-4 shrink-0 items-center justify-center">
                   {selected && <svg className="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m4 10 4 4 8-9" /></svg>}
