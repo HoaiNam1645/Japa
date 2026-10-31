@@ -4,7 +4,6 @@ import { useMenuCategories } from '@/lib/menuApi'
 import { useI18n } from '@/i18n/I18nContext'
 import { formatCurrency } from '@/lib/currency'
 import { useStoreSettings } from '@/lib/storeApi'
-import { getMenuCategoryVisual } from '@/data/menuVisuals'
 import { ArrowRightIcon, FlameIcon } from './Icons'
 import NormalizedDishImage from './NormalizedDishImage'
 
@@ -18,30 +17,37 @@ export default function PopularDishes() {
     .slice(0, 6)
 
   return (
-    <section id="popular" className="py-14 sm:py-18 lg:py-24 relative overflow-hidden border-b border-gold/15" style={{ backgroundColor: '#1a0906', color: 'var(--customer-text)' }}>
+    <section
+      id="popular"
+      className="relative overflow-hidden border-b border-[#c83228]/35 py-14 sm:py-18 lg:py-24"
+      style={{
+        backgroundColor: '#260d0b',
+        backgroundImage: 'radial-gradient(ellipse 70% 36% at 50% 8%, rgba(200,50,40,.16), transparent 72%), linear-gradient(90deg, #220c0b 0%, #3a100d 50%, #220c0b 100%)',
+        color: 'var(--customer-text)',
+      }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-12">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="h-px w-10 bg-gold" />
-              <span className="text-gold text-xs tracking-[0.4em] uppercase font-semibold">
+              <div className="h-px w-10 bg-[#c83228]" />
+              <span className="text-xs font-semibold uppercase tracking-[0.4em] text-white/75">
                 {t('popular.eyebrow')}
               </span>
             </div>
-            <h2 className="font-display text-4xl sm:text-5xl font-bold text-parchment leading-tight">
+            <h2 className="font-display text-4xl font-bold leading-tight text-white sm:text-5xl">
               {t('popular.title_pre')}
-              <span className="text-gold italic"> {t('popular.title_accent')}</span>
+              <span className="italic text-[#c83228]"> {t('popular.title_accent')}</span>
             </h2>
           </div>
-          <p className="text-parchment/60 max-w-md text-base">
+          <p className="max-w-md text-base text-white/65">
             {t('popular.subtitle')}
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {popularItems.map(({ item, categoryId }) => {
+          {popularItems.map(({ item }) => {
             const minPrice = item.price ?? Math.min(...(item.variants?.map((v) => v.price) ?? [0]))
-            const visual = getMenuCategoryVisual(categoryId)
             const isDishAsset = item.image?.startsWith('/dishes/') ?? false
             const isTransparentDishAsset = item.image?.startsWith('/dishes/japa-pdf/normalized/') ?? false
 
@@ -52,15 +58,15 @@ export default function PopularDishes() {
                 className="group relative aspect-[4/5] overflow-hidden border shadow-[0_24px_55px_rgba(0,0,0,.38)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_70px_rgba(0,0,0,.52)]"
                 style={{
                   borderRadius: '12px',
-                  borderColor: `${visual.accent}55`,
-                  backgroundColor: '#120806',
-                  backgroundImage: `radial-gradient(ellipse at 50% 28%, ${visual.accent}22 0%, transparent 43%), linear-gradient(155deg, #42200f 0%, #251108 46%, #0d0604 100%)`,
+                  borderColor: 'rgba(200,50,40,.55)',
+                  backgroundColor: '#2c0d0a',
+                  backgroundImage: 'radial-gradient(ellipse at 50% 25%, rgba(200,50,40,.25) 0%, transparent 46%), linear-gradient(155deg, #5a2118 0%, #35110e 48%, #1b0807 100%)',
                 }}
               >
                 <div
                   className="absolute inset-0 opacity-55"
                   style={{
-                    backgroundImage: 'radial-gradient(circle at 18% 12%, rgba(219,154,61,.08), transparent 30%), radial-gradient(circle at 82% 42%, rgba(255,211,145,.035), transparent 34%)',
+                    backgroundImage: 'radial-gradient(circle at 18% 12%, rgba(255,255,255,.07), transparent 30%), radial-gradient(circle at 82% 42%, rgba(200,50,40,.12), transparent 34%)',
                   }}
                 />
                 <div className="absolute inset-x-[14%] top-[49%] h-[11%] rounded-full bg-black/45 blur-2xl" />
@@ -75,31 +81,31 @@ export default function PopularDishes() {
                   />
                 )}
 
-                <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(7,3,2,.03)_0%,rgba(7,3,2,.08)_43%,rgba(15,6,4,.82)_66%,#0d0503_100%)]" />
-                <div className="absolute inset-x-0 bottom-0 z-10 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
+                <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(18,4,3,.01)_0%,rgba(18,4,3,.05)_43%,rgba(30,8,6,.72)_66%,#190706_100%)]" />
+                <div className="absolute inset-x-0 bottom-0 z-10 h-px bg-gradient-to-r from-transparent via-[#c83228]/70 to-transparent" />
 
                 <div className="absolute left-4 top-4 z-20">
-                  <span className="inline-flex items-center gap-1.5 bg-amber text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#c83228] px-3 py-1.5 text-xs font-bold text-white shadow-lg">
                     <FlameIcon className="w-3 h-3" />
                     {t('tag.popular')}
                   </span>
                 </div>
 
                 <div className="absolute bottom-0 left-0 right-0 z-20 p-5 sm:p-6">
-                  <div className="text-gold text-xs font-mono mb-2">#{item.number}</div>
-                  <h3 className="font-display font-bold text-xl text-parchment leading-tight mb-2">
+                  <div className="mb-2 font-mono text-xs text-white/65">#{item.number}</div>
+                  <h3 className="mb-2 font-display text-xl font-bold leading-tight text-white">
                     {item.name}
                   </h3>
                   {item.description && (
-                    <p className="text-sm text-parchment/70 mb-4 line-clamp-2">
+                    <p className="mb-4 line-clamp-2 text-sm text-white/65">
                       {item.description}
                     </p>
                   )}
                   <div className="flex items-center justify-between">
-                    <span className="text-gold font-sans font-bold text-xl tabular-nums">
+                    <span className="font-sans text-xl font-bold tabular-nums text-white">
                       {t('popular.from')} {formatCurrency(minPrice, store?.currency ?? 'VND', locale)}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-parchment/80 text-xs group-hover:text-gold group-hover:gap-2 transition-all">
+                    <span className="inline-flex items-center gap-1 text-xs text-white/75 transition-all group-hover:gap-2 group-hover:text-[#c83228]">
                       <span>{t('popular.order')}</span>
                       <ArrowRightIcon className="w-3 h-3" />
                     </span>
