@@ -23,16 +23,16 @@ export default function FeaturesBar() {
     ? features.map(f => (f.titleKey === 'features.fast.title' ? pickupFeature : f))
     : features
   return (
-    <section className="border-y border-gold/15 py-9 sm:py-12" style={{ backgroundColor: '#120806', color: 'var(--customer-text)' }}>
+    <section className="border-y border-[#c83228]/25 py-9 sm:py-12" style={{ backgroundColor: '#120806', color: 'var(--customer-text)' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
         {shown.map(({ Icon, titleKey, descKey }) => (
           <div key={titleKey} className="flex min-w-0 items-start gap-4">
-            <div className="flex-shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center text-gold">
+            <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border border-[#c83228]/50 bg-[#c83228]/10 text-[#c83228] sm:h-12 sm:w-12">
               <Icon className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-display font-bold text-parchment text-base mb-1">{t(titleKey)}</h3>
-              <p className="text-parchment/55 text-sm leading-snug">{t(descKey)}</p>
+              <h3 className="mb-1 font-display text-base font-bold text-white">{t(titleKey)}</h3>
+              <p className="text-sm leading-snug text-white/55">{t(descKey)}</p>
             </div>
           </div>
         ))}
