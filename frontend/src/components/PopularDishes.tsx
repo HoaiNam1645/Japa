@@ -43,6 +43,7 @@ export default function PopularDishes() {
             const minPrice = item.price ?? Math.min(...(item.variants?.map((v) => v.price) ?? [0]))
             const visual = getMenuCategoryVisual(categoryId)
             const isDishAsset = item.image?.startsWith('/dishes/') ?? false
+            const isTransparentDishAsset = item.image?.startsWith('/dishes/japa-pdf/normalized/') ?? false
 
             return (
               <a
@@ -69,8 +70,8 @@ export default function PopularDishes() {
                     src={item.image}
                     alt={item.name}
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    normalize={isDishAsset}
-                    className={`${isDishAsset ? 'object-contain px-7 pb-[34%] pt-12 mix-blend-screen saturate-125 contrast-110 drop-shadow-[0_22px_24px_rgba(0,0,0,.65)]' : 'object-cover'} relative z-10 transition-transform duration-700 group-hover:scale-[1.035]`}
+                    normalize={isDishAsset && !isTransparentDishAsset}
+                    className={`${isDishAsset ? `object-contain px-7 pb-[34%] pt-12 ${isTransparentDishAsset ? '' : 'mix-blend-screen saturate-125 contrast-110'} drop-shadow-[0_22px_24px_rgba(0,0,0,.65)]` : 'object-cover'} relative z-10 transition-transform duration-700 group-hover:scale-[1.035]`}
                   />
                 )}
 

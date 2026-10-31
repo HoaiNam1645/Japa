@@ -2,6 +2,7 @@ import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient()
 const latest = (name: string) => `/dishes/japa-pdf/latest/${name}.webp`
+const appetizer = (name: string) => `/dishes/japa-pdf/normalized/appetizers/${name}.webp`
 
 async function main() {
   await prisma.$transaction(async tx => {
@@ -20,7 +21,7 @@ async function main() {
       {
         slug: 'japa-pdf-khai-vi-5-muc-chien-mam', category: 'japa-pdf-khai-vi',
         nameVi: 'Mực chiên mắm', nameEn: 'Fried Squid with Fish Sauce', price: 150_000,
-        imageUrl: latest('menu-3_16'), displayOrder: 5,
+        imageUrl: appetizer('menu-3_16-v2'), displayOrder: 5,
       },
       {
         slug: 'japa-pdf-khai-vi-10-kim-chi', category: 'japa-pdf-khai-vi',

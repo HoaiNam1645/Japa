@@ -24,6 +24,8 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
   const isPdfImage = item.image?.startsWith('/dishes/japa-pdf/')
   const isStandardizedPdfImage = item.image?.startsWith('/dishes/japa-pdf/latest/')
     || item.image?.startsWith('/dishes/japa-pdf/new/')
+    || item.image?.startsWith('/dishes/japa-pdf/normalized/')
+  const isTransparentPdfImage = item.image?.startsWith('/dishes/japa-pdf/normalized/')
   const addLabel = locale === 'vi' ? 'Thêm món' : t('menu.add_to_cart')
 
   function handleAdd() {
@@ -41,16 +43,37 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
 
   return (
     <article
-      className="group overflow-hidden border hover:shadow-2xl hover:shadow-black/55 transition-all duration-300 flex flex-col"
-      style={{ borderRadius: '10px', borderColor: 'rgba(218,154,61,.38)', background: 'linear-gradient(145deg, #1d0e09 0%, #100806 100%)' }}
+      className="group relative flex flex-col overflow-hidden border transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(0,0,0,.58)]"
+      style={{
+        borderRadius: '14px',
+        borderColor: 'rgba(218,154,61,.5)',
+        background: 'linear-gradient(160deg, #201008 0%, #120806 58%, #0d0504 100%)',
+        boxShadow: 'inset 0 1px 0 rgba(255,214,151,.08), 0 14px 35px rgba(0,0,0,.28)',
+      }}
     >
-      {/* Image */}
+      {/* Card header: identity is separated from both the image and the content. */}
+      <div className="flex min-h-11 items-center justify-between border-b border-gold/20 bg-black/15 px-4 sm:px-5">
+        <div className="flex items-center gap-2.5">
+          <span className="h-px w-5 bg-gold/70" />
+          <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-parchment/48">
+            JAPA selection
+          </span>
+        </div>
+        <span className="font-mono text-[11px] font-bold tracking-[0.18em] text-gold">
+          NO. {String(item.number).padStart(2, '0')}
+        </span>
+      </div>
+
+      {/* Recessed image stage */}
       <div
-        className="relative aspect-[16/10] overflow-hidden"
+        className="relative m-3 mb-0 aspect-[16/9] overflow-hidden border sm:m-4 sm:mb-0"
         style={{
+          borderRadius: '9px',
+          borderColor: 'rgba(218,154,61,.22)',
           background: isCutoutImage
-            ? 'radial-gradient(ellipse at 50% 18%, rgba(227,151,69,.2), transparent 40%), linear-gradient(180deg, #4b230f 0%, #321509 58%, #1d0d07 100%)'
+            ? 'radial-gradient(ellipse at 50% 20%, rgba(235,159,75,.22), transparent 43%), linear-gradient(180deg, #512611 0%, #321508 62%, #1b0b06 100%)'
             : '#24120e',
+          boxShadow: 'inset 0 0 38px rgba(7,2,1,.36), 0 8px 22px rgba(0,0,0,.2)',
         }}
       >
         {isCutoutImage && (
@@ -65,7 +88,9 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
               className="absolute inset-0"
               style={{ background: 'linear-gradient(90deg, rgba(20,7,3,.32), transparent 24%, transparent 76%, rgba(20,7,3,.28)), linear-gradient(180deg, rgba(255,188,104,.08), transparent 40%, rgba(10,4,2,.22))' }}
             />
-            <div className="absolute inset-x-[17%] bottom-[5%] h-[16%] rounded-full bg-black/40 blur-xl" />
+            <div className="absolute inset-x-[15%] bottom-[4%] h-[15%] rounded-full bg-black/38 blur-xl" />
+            <div className="absolute left-2 top-2 h-5 w-5 border-l border-t border-gold/30" />
+            <div className="absolute bottom-2 right-2 h-5 w-5 border-b border-r border-gold/30" />
           </>
         )}
         {item.image && (
@@ -74,12 +99,11 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
             alt={item.name}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             normalize={isCutoutImage && !isStandardizedPdfImage}
-            className={`${isCutoutImage ? `object-contain ${isPdfImage ? 'mix-blend-screen saturate-125 contrast-110' : 'drop-shadow-[0_16px_20px_rgba(0,0,0,0.62)]'}` : `object-cover ${isDishPhoto ? 'object-[center_56%]' : ''} group-hover:scale-[1.035]`} transition-transform duration-500 relative z-10`}
+            className={`${isCutoutImage ? `object-contain ${isPdfImage && !isTransparentPdfImage ? 'mix-blend-screen saturate-125 contrast-110' : 'drop-shadow-[0_16px_20px_rgba(0,0,0,0.62)]'}` : `object-cover ${isDishPhoto ? 'object-[center_56%]' : ''} group-hover:scale-[1.035]`} transition-transform duration-500 relative z-10`}
           />
         )}
 
-        {/* Badges */}
-        <div className="absolute top-3 left-3 flex gap-1.5 z-20">
+        <div className="absolute left-3 top-3 z-20 flex gap-1.5">
           {item.isPopular && (
             <span className="inline-flex items-center gap-1 bg-amber text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-lg">
               <FlameIcon className="w-3 h-3" />
@@ -100,17 +124,13 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
           )}
         </div>
 
-        {/* Number badge */}
-        <div className="absolute top-3 right-3 bg-wood-dark/90 text-gold text-xs font-mono font-semibold px-2.5 py-1 rounded-full z-20">
-          #{item.number}
-        </div>
-
       </div>
 
-      {/* Content */}
-      <div className="p-4 sm:p-5 flex-1 flex flex-col min-h-[168px]">
-        <div className="mb-2">
-          <h3 className="font-display font-bold text-parchment text-lg leading-tight">
+      {/* Dish information */}
+      <div className="flex min-h-[116px] flex-1 flex-col px-4 py-4 sm:px-5 sm:py-5">
+        <div className="flex items-start gap-3">
+          <span className="mt-[13px] h-px w-5 shrink-0 bg-gold/65" />
+          <h3 className="font-display text-xl font-semibold leading-tight text-parchment">
             {item.name}
             {item.tag && (
               <span className="ml-2 text-xs font-normal text-parchment/45">· {item.tag}</span>
@@ -119,13 +139,13 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
         </div>
 
         {item.description && (
-          <p className="text-parchment/58 text-sm leading-relaxed mb-4 flex-1 line-clamp-2">
+          <p className="mt-2 line-clamp-2 pl-8 text-sm leading-relaxed text-parchment/55">
             {item.description}
           </p>
         )}
 
         {hasVariants && (
-          <div className="flex flex-wrap gap-1.5 mb-4">
+          <div className="mt-4 flex flex-wrap gap-1.5 pl-8">
             {item.variants!.map((v, i) => (
               <button
                 key={v.label}
@@ -142,23 +162,33 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
           </div>
         )}
 
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-gold/10 pt-4">
+      </div>
+
+      {/* Purchase shelf */}
+      <div
+        className="mt-auto flex min-h-[74px] items-center justify-between gap-3 border-t border-gold/25 px-4 py-3.5 sm:px-5"
+        style={{ background: 'linear-gradient(90deg, rgba(7,3,2,.72), rgba(20,9,5,.88))' }}
+      >
+        <div>
+          <span className="mb-1 block text-[9px] font-bold uppercase tracking-[0.2em] text-parchment/35">
+            {locale === 'vi' ? 'Giá món' : 'Price'}
+          </span>
           {displayPrice ? (
-            <span className="font-sans text-gold font-bold text-xl whitespace-nowrap tabular-nums">
+            <span className="whitespace-nowrap font-sans text-xl font-bold tabular-nums text-gold">
               {formatCurrency(displayPrice, store?.currency ?? 'VND', locale)}
             </span>
           ) : <span />}
+        </div>
           <button
             onClick={handleAdd}
             aria-label={`${item.name} — ${t('menu.add_to_cart_aria_suffix')}`}
-            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-gold/55 px-4 text-sm font-semibold text-parchment transition-all hover:border-gold hover:bg-gold hover:text-wood-dark active:scale-95"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-gold/60 bg-gold/[.06] px-4 text-sm font-semibold text-parchment transition-all hover:border-gold hover:bg-gold hover:text-wood-dark active:scale-95"
           >
             <span>{addLabel}</span>
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold text-wood-dark">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gold text-wood-dark">
               <PlusIcon className="h-3 w-3" strokeWidth={2.5} />
             </span>
           </button>
-        </div>
       </div>
     </article>
   )

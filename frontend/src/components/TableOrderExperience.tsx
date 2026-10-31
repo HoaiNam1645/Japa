@@ -196,7 +196,7 @@ export default function TableOrderExperience({ token }: { token: string }) {
                     return (
                       <article key={item.id} className="grid min-h-40 min-w-0 grid-cols-[96px_minmax(0,1fr)] overflow-hidden border border-[#d99a3d]/28 bg-[#100806]/82 min-[420px]:grid-cols-[112px_minmax(0,1fr)] sm:grid-cols-[138px_minmax(0,1fr)]" style={{ borderRadius: '4px' }}>
                         <div className="relative min-h-40 bg-[radial-gradient(circle,#45200f,#160b07_72%)]">
-                          {item.image && <Image src={item.image} alt={item.name} fill sizes="150px" className={item.image.startsWith('/dishes/japa-upload/photos/') ? 'object-cover object-[center_56%]' : item.image.startsWith('/dishes/japa-pdf/latest/') || item.image.startsWith('/dishes/japa-pdf/new/') ? 'object-contain drop-shadow-[0_12px_14px_rgba(0,0,0,.65)]' : 'object-contain scale-[1.12] drop-shadow-[0_12px_14px_rgba(0,0,0,.65)]'} />}
+                          {item.image && <Image src={item.image} alt={item.name} fill sizes="150px" className={item.image.startsWith('/dishes/japa-upload/photos/') ? 'object-cover object-[center_56%]' : item.image.startsWith('/dishes/japa-pdf/latest/') || item.image.startsWith('/dishes/japa-pdf/new/') || item.image.startsWith('/dishes/japa-pdf/normalized/') ? 'object-contain drop-shadow-[0_12px_14px_rgba(0,0,0,.65)]' : 'object-contain scale-[1.12] drop-shadow-[0_12px_14px_rgba(0,0,0,.65)]'} />}
                         </div>
                         <div className="flex min-w-0 flex-col p-4">
                           <span className="text-[10px] font-bold tracking-[0.2em] text-[#b77b32]">#{item.number}</span>

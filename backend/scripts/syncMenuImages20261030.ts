@@ -2,23 +2,24 @@ import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient()
 const latest = (name: string) => `/dishes/japa-pdf/latest/${name}.webp`
+const appetizer = (name: string) => `/dishes/japa-pdf/normalized/appetizers/${name}.webp`
 
 // The 29 Oct Canva PDF is the source of truth. A null value intentionally
 // removes a legacy image when the new menu presents that item as text only.
 const images: Record<string, string | null> = {
-  'japa-pdf-khai-vi-1-1': latest('menu-3_10'),
+  'japa-pdf-khai-vi-1-1': appetizer('menu-3_10-v2'),
   'japa-pdf-khai-vi-2-2': null,
-  'japa-pdf-khai-vi-3-3': latest('menu-3_6'),
-  'japa-pdf-khai-vi-4-4': latest('menu-3_5'),
-  'japa-pdf-khai-vi-5-5': latest('menu-3_7'),
+  'japa-pdf-khai-vi-3-3': appetizer('menu-3_6-v2'),
+  'japa-pdf-khai-vi-4-4': appetizer('menu-3_5-v2'),
+  'japa-pdf-khai-vi-5-5': appetizer('menu-3_7-v2'),
   'japa-pdf-khai-vi-6-6': null,
   'japa-pdf-khai-vi-7-7': null,
-  'japa-pdf-khai-vi-8-8': latest('menu-3_17'),
+  'japa-pdf-khai-vi-8-8': appetizer('menu-3_17-v2'),
   'japa-pdf-khai-vi-9-9': null,
   'japa-pdf-khai-vi-10-10': null,
   'japa-pdf-khai-vi-11a-11': null,
   'japa-pdf-khai-vi-11b-12': null,
-  'japa-pdf-khai-vi-5-muc-chien-mam': latest('menu-3_16'),
+  'japa-pdf-khai-vi-5-muc-chien-mam': appetizer('menu-3_16-v2'),
   'japa-pdf-khai-vi-10-kim-chi': null,
 
   'japa-pdf-sashimi-12-1': latest('menu-4_6'),
