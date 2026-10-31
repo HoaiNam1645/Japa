@@ -18,17 +18,20 @@ export default function Footer() {
   const phone       = store?.hotline ?? STORE_FALLBACK.phone
 
   return (
-    <footer className="bg-wood-dark border-t border-gold/20 relative">
+    <footer
+      className="relative border-t border-[#c83228]/35"
+      style={{ background: 'linear-gradient(90deg, #180706 0%, #260d0b 50%, #180706 100%)' }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-9 sm:gap-10 mb-10 sm:mb-12">
           <div className="md:col-span-2">
-            <div className="font-display text-gold text-3xl font-bold tracking-wide mb-2">
+            <div className="mb-2 font-display text-3xl font-bold tracking-wide text-white">
               JAPA
             </div>
-            <div className="text-parchment/40 text-[10px] tracking-[0.3em] uppercase mb-5">
+            <div className="mb-5 text-[10px] uppercase tracking-[0.3em] text-white/40">
               Japanese Restaurant · {STORE_FALLBACK.city}
             </div>
-            <p className="text-parchment/60 text-sm leading-relaxed max-w-md mb-6">
+            <p className="mb-6 max-w-md text-sm leading-relaxed text-white/60">
               {t('footer.description')}
             </p>
             <div className="flex items-center gap-3">
@@ -37,7 +40,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-10 h-10 rounded-full border border-gold/25 hover:border-gold hover:bg-gold/10 text-parchment/70 hover:text-gold flex items-center justify-center transition-colors"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#c83228]/45 text-white/70 transition-colors hover:border-[#c83228] hover:bg-[#c83228] hover:text-white"
               >
                 <InstagramIcon className="w-4 h-4" />
               </a>
@@ -46,7 +49,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="w-10 h-10 rounded-full border border-gold/25 hover:border-gold hover:bg-gold/10 text-parchment/70 hover:text-gold flex items-center justify-center transition-colors"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#c83228]/45 text-white/70 transition-colors hover:border-[#c83228] hover:bg-[#c83228] hover:text-white"
               >
                 <FacebookIcon className="w-4 h-4" />
               </a>
@@ -54,17 +57,17 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-display font-bold text-gold mb-5 text-sm tracking-widest uppercase">
+            <h4 className="mb-5 font-display text-sm font-bold uppercase tracking-widest text-[#c83228]">
               {t('footer.menu')}
             </h4>
             <ul className="space-y-2.5">
               <li>
-                <Link href="/blog" className="text-parchment/60 hover:text-gold text-sm transition-colors">
+                <Link href="/blog" className="text-sm text-white/60 transition-colors hover:text-white">
               {({ vi: 'Blog', de: 'Journal', en: 'Journal', ru: 'Журнал', zh: '博客', ja: 'ジャーナル' } as const)[locale]}
                 </Link>
               </li>
               <li>
-                <Link href="/wagyu" className="text-parchment/60 hover:text-gold text-sm transition-colors">
+                <Link href="/wagyu" className="text-sm text-white/60 transition-colors hover:text-white">
                   Wagyu A5
                 </Link>
               </li>
@@ -72,7 +75,7 @@ export default function Footer() {
                 <li key={cat.id}>
                   <a
                     href="/#menu"
-                    className="text-parchment/60 hover:text-gold text-sm transition-colors"
+                    className="text-sm text-white/60 transition-colors hover:text-white"
                   >
                     {tCategory(cat.id, cat.name)}
                   </a>
@@ -82,22 +85,22 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-display font-bold text-gold mb-5 text-sm tracking-widest uppercase">
+            <h4 className="mb-5 font-display text-sm font-bold uppercase tracking-widest text-[#c83228]">
               {t('footer.contact')}
             </h4>
-            <ul className="space-y-3 text-parchment/60 text-sm">
+            <ul className="space-y-3 text-sm text-white/60">
               <li className="flex items-start gap-2.5">
-                <MapPinIcon className="w-4 h-4 text-gold mt-0.5 flex-shrink-0" />
+                <MapPinIcon className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#c83228]" />
                 <span className="whitespace-pre-line">{addressLine}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <PhoneIcon className="w-4 h-4 text-gold mt-0.5 flex-shrink-0" />
-                <a href={telHref(phone)} className="hover:text-gold transition-colors">
+                <PhoneIcon className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#c83228]" />
+                <a href={telHref(phone)} className="transition-colors hover:text-white">
                   {phone}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <ClockIcon className="w-4 h-4 text-gold mt-0.5 flex-shrink-0" />
+                <ClockIcon className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#c83228]" />
                 <span>
                   {t('footer.hours')}<br />
                   {t('footer.closed')}
@@ -107,12 +110,12 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-gold/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-parchment/35 text-xs">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-[#c83228]/25 pt-6 text-xs text-white/35 sm:flex-row">
           <p>© {year} {STORE_FALLBACK.name} · {t('footer.rights')}</p>
           <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
-            <a href="#" className="hover:text-gold transition-colors">{t('footer.imprint')}</a>
-            <a href="#" className="hover:text-gold transition-colors">{t('footer.privacy')}</a>
-            <a href="#" className="hover:text-gold transition-colors">{t('footer.terms')}</a>
+            <a href="#" className="transition-colors hover:text-white">{t('footer.imprint')}</a>
+            <a href="#" className="transition-colors hover:text-white">{t('footer.privacy')}</a>
+            <a href="#" className="transition-colors hover:text-white">{t('footer.terms')}</a>
           </div>
         </div>
       </div>
