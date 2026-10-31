@@ -199,7 +199,7 @@ export default function MenuSection() {
             onClick={() => selectCategory(ALL_CATEGORIES)}
             className="flex min-h-12 flex-shrink-0 items-center gap-2.5 whitespace-nowrap border px-5 font-sans text-[13px] font-semibold uppercase tracking-[0.045em] shadow-sm transition-all hover:-translate-y-px hover:brightness-110 sm:px-6 sm:text-sm"
             style={currentActive === ALL_CATEGORIES ? {
-              borderRadius: '999px', backgroundColor: '#e4aa4f', borderColor: '#e4aa4f', color: '#1a0c07', boxShadow: '0 6px 18px rgba(228,170,79,.18)',
+              borderRadius: '999px', backgroundColor: '#c83228', borderColor: '#c83228', color: '#fff8f2', boxShadow: '0 6px 18px rgba(200,50,40,.25)',
             } : {
               borderRadius: '999px', background: 'rgba(28,13,8,.82)', borderColor: 'rgba(218,154,61,.42)', color: 'rgba(255,244,225,.86)', boxShadow: 'inset 0 1px 0 rgba(255,218,157,.06), 0 5px 14px rgba(0,0,0,.22)',
             }}
@@ -211,7 +211,7 @@ export default function MenuSection() {
           {menuCategories.map((category, categoryIndex) => {
             const categoryClass = 'flex min-h-12 flex-shrink-0 items-center gap-2.5 whitespace-nowrap border px-5 font-sans text-[13px] font-semibold uppercase tracking-[0.045em] shadow-sm transition-all hover:-translate-y-px hover:brightness-110 sm:px-6 sm:text-sm'
             const categoryStyle = currentActive === category.id ? {
-              borderRadius: '999px', backgroundColor: '#e4aa4f', borderColor: '#e4aa4f', color: '#1a0c07', boxShadow: '0 6px 18px rgba(228,170,79,.18)',
+              borderRadius: '999px', backgroundColor: '#c83228', borderColor: '#c83228', color: '#fff8f2', boxShadow: '0 6px 18px rgba(200,50,40,.25)',
             } : {
               borderRadius: '999px', background: 'rgba(28,13,8,.82)', borderColor: 'rgba(218,154,61,.42)', color: 'rgba(255,244,225,.86)', boxShadow: 'inset 0 1px 0 rgba(255,218,157,.06), 0 5px 14px rgba(0,0,0,.22)',
             }
@@ -286,7 +286,7 @@ export default function MenuSection() {
             type="button"
             onClick={() => selectPage(safePage - 1)}
             disabled={safePage === 1}
-            className="inline-flex min-h-11 items-center justify-center border border-gold/35 px-4 text-sm font-semibold text-parchment/80 transition-colors hover:border-gold hover:bg-gold hover:text-wood-dark disabled:cursor-not-allowed disabled:opacity-30"
+            className="inline-flex min-h-11 items-center justify-center border border-gold/35 px-4 text-sm font-semibold text-parchment/80 transition-colors hover:border-[#c83228] hover:bg-[#c83228] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
             style={{ borderRadius: '6px' }}
           >
             <span className="mr-2" aria-hidden="true">←</span>{paginationLabels.previous}
@@ -301,7 +301,7 @@ export default function MenuSection() {
                 aria-label={`${paginationLabels.page} ${item}`}
                 className="inline-flex h-11 min-w-11 items-center justify-center border px-3 text-sm font-bold transition-colors"
                 style={safePage === item ? {
-                  borderRadius: '6px', backgroundColor: '#e4aa4f', borderColor: '#e4aa4f', color: '#1a0c07',
+                  borderRadius: '6px', backgroundColor: '#c83228', borderColor: '#c83228', color: '#fff8f2', boxShadow: '0 5px 16px rgba(200,50,40,.2)',
                 } : {
                   borderRadius: '6px', backgroundColor: 'rgba(16,9,6,.72)', borderColor: 'rgba(218,154,61,.3)', color: 'rgba(255,244,225,.78)',
                 }}
@@ -316,7 +316,7 @@ export default function MenuSection() {
             type="button"
             onClick={() => selectPage(safePage + 1)}
             disabled={safePage === pageCount}
-            className="inline-flex min-h-11 items-center justify-center border border-gold/35 px-4 text-sm font-semibold text-parchment/80 transition-colors hover:border-gold hover:bg-gold hover:text-wood-dark disabled:cursor-not-allowed disabled:opacity-30"
+            className="inline-flex min-h-11 items-center justify-center border border-gold/35 px-4 text-sm font-semibold text-parchment/80 transition-colors hover:border-[#c83228] hover:bg-[#c83228] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
             style={{ borderRadius: '6px' }}
           >
             {paginationLabels.next}<span className="ml-2" aria-hidden="true">→</span>
