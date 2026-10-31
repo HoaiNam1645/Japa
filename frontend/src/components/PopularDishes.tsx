@@ -27,7 +27,7 @@ export default function PopularDishes() {
       }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-12">
+        <div className="mb-8 flex flex-col justify-between gap-5 sm:mb-12 lg:flex-row lg:items-end lg:gap-10">
           <div>
             <div className="flex items-center gap-3 mb-4">
               <div className="h-px w-10 bg-[#c83228]" />
@@ -40,7 +40,7 @@ export default function PopularDishes() {
               <span className="italic text-[#c83228]"> {t('popular.title_accent')}</span>
             </h2>
           </div>
-          <p className="max-w-md text-base text-white/65">
+          <p className="max-w-2xl text-sm leading-7 text-white/65 lg:mb-1 lg:whitespace-nowrap">
             {t('popular.subtitle')}
           </p>
         </div>
