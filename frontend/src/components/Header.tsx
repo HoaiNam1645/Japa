@@ -61,8 +61,8 @@ export default function Header() {
       style={{ willChange: 'background-color, padding' }}
       className={`fixed left-0 right-0 z-40 [transition:background-color_300ms,box-shadow_300ms,padding_300ms,top_300ms] ${
         scrolled
-          ? 'top-0 border-b border-[#c83228]/35 bg-[linear-gradient(90deg,rgba(34,12,11,.98),rgba(58,16,13,.97),rgba(34,12,11,.98))] py-2 shadow-[0_10px_32px_rgba(20,5,4,.3)] backdrop-blur-xl'
-          : 'top-[42px] border-b border-[#c83228]/25 bg-[linear-gradient(90deg,rgba(34,12,11,.96),rgba(58,16,13,.94),rgba(34,12,11,.96))] py-4 backdrop-blur-lg'
+          ? 'top-0 border-b border-[#c83228]/30 bg-[linear-gradient(90deg,rgba(24,12,9,.97),rgba(50,16,11,.96),rgba(24,12,9,.97))] py-2 shadow-[0_10px_32px_rgba(30,8,5,.3)] backdrop-blur-xl'
+          : 'top-[42px] bg-transparent py-4'
       }`}
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 flex min-w-0 items-center justify-between gap-2">
