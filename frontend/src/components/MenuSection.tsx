@@ -120,7 +120,7 @@ export default function MenuSection() {
         color: 'var(--customer-text)',
       }}
     >
-      <div className="relative min-h-[470px] overflow-hidden border-y border-gold/25 sm:min-h-[520px] lg:min-h-[570px]">
+      <div className="relative min-h-[470px] overflow-hidden border-y border-[#c83228]/40 sm:min-h-[520px] lg:min-h-[570px]">
         <div className="absolute inset-y-0 left-0 hidden w-[50%] sm:block lg:w-[44%]">
           <Image
             src="/menu/hero/cherry-zen-still-life.webp"
@@ -170,29 +170,29 @@ export default function MenuSection() {
         <div className="relative mx-auto flex min-h-[470px] max-w-[1920px] items-center px-5 py-16 sm:min-h-[520px] sm:px-10 lg:min-h-[570px] lg:px-20 xl:px-28">
           <div className="relative z-10 w-full min-w-0 max-w-[590px] sm:pl-12 lg:pl-24">
             <div className="mb-6 flex items-center gap-4">
-              <span className="h-px w-12 bg-gold" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.42em] text-gold sm:text-xs">{t('menu.eyebrow')}</span>
+              <span className="h-px w-12 bg-[#c83228]" />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.42em] text-white/80 sm:text-xs">{t('menu.eyebrow')}</span>
             </div>
             <h2 className="max-w-[10ch] font-display text-[43px] font-semibold leading-[1.04] text-white sm:text-6xl lg:text-7xl xl:text-[82px]">
               {t('menu.title')}
             </h2>
-            <p className="mt-6 max-w-lg text-sm leading-7 text-parchment/70 sm:text-base sm:leading-8">
+            <p className="mt-6 max-w-lg text-sm leading-7 text-white/70 sm:text-base sm:leading-8">
               {t('menu.subtitle')}
             </p>
-            <a href="#menu-list" className="group mt-7 inline-flex items-center gap-3 border-b border-gold/70 pb-2 text-sm font-semibold text-parchment transition-colors hover:text-gold sm:mt-9">
+            <a href="#menu-list" className="group mt-7 inline-flex items-center gap-3 border-b border-[#c83228] pb-2 text-sm font-semibold text-white transition-colors hover:text-white/75 sm:mt-9">
               {exploreLabel}
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-gold/55 text-gold transition-transform group-hover:translate-x-1">→</span>
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#c83228] text-white transition-transform group-hover:translate-x-1">→</span>
             </a>
           </div>
 
-          <div className="pointer-events-none absolute left-5 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-3 text-gold/70 xl:flex">
+          <div className="pointer-events-none absolute left-5 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-3 text-white/70 xl:flex">
             <span className="[writing-mode:vertical-rl] font-display text-base tracking-[0.32em]">日本の味</span>
             <span className="border border-red-700/80 px-1.5 py-2 text-[9px] font-bold leading-none text-red-500">JAPA</span>
           </div>
         </div>
       </div>
 
-      <div className="relative border-b border-gold/25 bg-[linear-gradient(90deg,#220c0b_0%,#4a1610_50%,#220c0b_100%)] shadow-[0_-18px_55px_rgba(11,5,3,.62)]">
+      <div className="relative border-b border-[#c83228]/40 bg-[linear-gradient(90deg,#220c0b_0%,#4a1610_50%,#220c0b_100%)] shadow-[0_-18px_55px_rgba(11,5,3,.62)]">
         <div className="pointer-events-none absolute inset-0 opacity-25" style={{ backgroundImage: 'linear-gradient(90deg, transparent, rgba(152,75,29,.28), transparent)' }} />
         <div className="relative mx-auto flex max-w-[1600px] gap-3 overflow-x-auto px-4 py-5 scrollbar-hide sm:px-8 sm:py-6">
           <button
@@ -201,7 +201,7 @@ export default function MenuSection() {
             style={currentActive === ALL_CATEGORIES ? {
               borderRadius: '999px', backgroundColor: '#c83228', borderColor: '#c83228', color: '#fff8f2', boxShadow: '0 6px 18px rgba(200,50,40,.25)',
             } : {
-              borderRadius: '999px', background: 'rgba(28,13,8,.82)', borderColor: 'rgba(218,154,61,.42)', color: 'rgba(255,244,225,.86)', boxShadow: 'inset 0 1px 0 rgba(255,218,157,.06), 0 5px 14px rgba(0,0,0,.22)',
+              borderRadius: '999px', background: 'rgba(255,255,255,.035)', borderColor: 'rgba(200,50,40,.58)', color: 'rgba(255,255,255,.86)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,.05), 0 5px 14px rgba(0,0,0,.22)',
             }}
           >
             <CategoryIcon />
@@ -213,7 +213,7 @@ export default function MenuSection() {
             const categoryStyle = currentActive === category.id ? {
               borderRadius: '999px', backgroundColor: '#c83228', borderColor: '#c83228', color: '#fff8f2', boxShadow: '0 6px 18px rgba(200,50,40,.25)',
             } : {
-              borderRadius: '999px', background: 'rgba(28,13,8,.82)', borderColor: 'rgba(218,154,61,.42)', color: 'rgba(255,244,225,.86)', boxShadow: 'inset 0 1px 0 rgba(255,218,157,.06), 0 5px 14px rgba(0,0,0,.22)',
+              borderRadius: '999px', background: 'rgba(255,255,255,.035)', borderColor: 'rgba(200,50,40,.58)', color: 'rgba(255,255,255,.86)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,.05), 0 5px 14px rgba(0,0,0,.22)',
             }
             const content = <><CategoryIcon index={categoryIndex + 1} />{tCategory(category.id, category.name)}<span className="text-[11px] font-semibold tracking-normal opacity-55">{category.items.length}</span></>
 
@@ -262,7 +262,7 @@ export default function MenuSection() {
         <div className="relative mb-6 flex items-end justify-between gap-4 sm:mb-8">
           <div>
             <div className="mb-2 flex items-center gap-4">
-              <span className="h-px w-10 bg-gold" />
+              <span className="h-px w-10 bg-[#c83228]" />
               <h3
                 className="font-display text-3xl font-semibold sm:text-4xl"
                 style={{ color: '#fff', textShadow: '0 2px 16px rgba(228,170,79,.1)' }}
@@ -270,9 +270,9 @@ export default function MenuSection() {
                 {sectionTitle}
               </h3>
             </div>
-            <p className="pl-14 text-sm text-parchment/55">{activeItems.length} {t('cart.items_count')}</p>
+            <p className="pl-14 text-sm text-white/55">{activeItems.length} {t('cart.items_count')}</p>
           </div>
-          <span className="hidden shrink-0 text-sm font-semibold text-gold/80 sm:block">
+          <span className="hidden shrink-0 text-sm font-semibold text-white/75 sm:block">
             {paginationLabels.page} {safePage}/{pageCount}
           </span>
         </div>
@@ -286,7 +286,7 @@ export default function MenuSection() {
             type="button"
             onClick={() => selectPage(safePage - 1)}
             disabled={safePage === 1}
-            className="inline-flex min-h-11 items-center justify-center border border-gold/35 px-4 text-sm font-semibold text-parchment/80 transition-colors hover:border-[#c83228] hover:bg-[#c83228] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+            className="inline-flex min-h-11 items-center justify-center border border-[#c83228]/55 px-4 text-sm font-semibold text-white/80 transition-colors hover:border-[#c83228] hover:bg-[#c83228] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
             style={{ borderRadius: '6px' }}
           >
             <span className="mr-2" aria-hidden="true">←</span>{paginationLabels.previous}
@@ -303,20 +303,20 @@ export default function MenuSection() {
                 style={safePage === item ? {
                   borderRadius: '6px', backgroundColor: '#c83228', borderColor: '#c83228', color: '#fff8f2', boxShadow: '0 5px 16px rgba(200,50,40,.2)',
                 } : {
-                  borderRadius: '6px', backgroundColor: 'rgba(16,9,6,.72)', borderColor: 'rgba(218,154,61,.3)', color: 'rgba(255,244,225,.78)',
+                  borderRadius: '6px', backgroundColor: 'rgba(255,255,255,.035)', borderColor: 'rgba(200,50,40,.48)', color: 'rgba(255,255,255,.78)',
                 }}
               >
                 {item}
               </button>
             ) : (
-              <span key={item} className="inline-flex h-11 min-w-7 items-center justify-center text-gold/55" aria-hidden="true">•••</span>
+              <span key={item} className="inline-flex h-11 min-w-7 items-center justify-center text-white/55" aria-hidden="true">•••</span>
             ))}
 
           <button
             type="button"
             onClick={() => selectPage(safePage + 1)}
             disabled={safePage === pageCount}
-            className="inline-flex min-h-11 items-center justify-center border border-gold/35 px-4 text-sm font-semibold text-parchment/80 transition-colors hover:border-[#c83228] hover:bg-[#c83228] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+            className="inline-flex min-h-11 items-center justify-center border border-[#c83228]/55 px-4 text-sm font-semibold text-white/80 transition-colors hover:border-[#c83228] hover:bg-[#c83228] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
             style={{ borderRadius: '6px' }}
           >
             {paginationLabels.next}<span className="ml-2" aria-hidden="true">→</span>
