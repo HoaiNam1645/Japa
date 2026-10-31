@@ -23,7 +23,7 @@ function DishVisual({ item, className = '' }: { item: MenuItem; className?: stri
   if (!item.image) {
     return (
       <div className={`relative grid place-items-center ${className}`}>
-        <span className="font-display text-5xl text-[color:var(--menu-accent)]/35">JAPA</span>
+        <span className="font-display text-5xl text-gold/15">JAPA</span>
       </div>
     )
   }
@@ -39,7 +39,7 @@ function DishVisual({ item, className = '' }: { item: MenuItem; className?: stri
     <div className={`group/visual relative overflow-hidden ${className}`}>
       {isCutout && (
         <>
-          <div className="absolute inset-[10%] rounded-full bg-[radial-gradient(ellipse,rgba(122,38,31,.28),transparent_68%)] blur-2xl" />
+          <div className="absolute inset-[10%] rounded-full bg-[radial-gradient(ellipse,rgba(191,102,52,.28),transparent_68%)] blur-2xl" />
           <div className="absolute inset-x-[16%] bottom-[7%] h-[12%] rounded-full bg-black/55 blur-2xl" />
         </>
       )}
@@ -87,7 +87,7 @@ function DishOrder({ item, compact = false, categoryView = false }: { item: Menu
               key={variant.label}
               type="button"
               onClick={() => setSelectedVariant(index)}
-              className={`border px-2.5 py-1 text-[11px] transition-colors ${selectedVariant === index ? 'border-[color:var(--menu-accent)] bg-[var(--menu-accent)] text-white' : 'border-[color:var(--menu-accent)]/45 text-white/65 hover:border-[color:var(--menu-accent)] hover:text-white'}`}
+              className={`border px-2.5 py-1 text-[11px] transition-colors ${selectedVariant === index ? 'border-[#c83228] bg-[#c83228] text-white' : 'border-gold/25 text-parchment/55 hover:border-[#c83228]'}`}
             >
               {variant.label}
             </button>
@@ -96,7 +96,7 @@ function DishOrder({ item, compact = false, categoryView = false }: { item: Menu
       )}
       <div className="flex items-center gap-3">
         {price ? (
-          <span className={`${priceSize} whitespace-nowrap font-display font-semibold text-white`}>
+          <span className={`${priceSize} whitespace-nowrap font-display font-semibold text-[#dda45b]`}>
             {formatCurrency(price, store?.currency ?? 'VND', locale)}
           </span>
         ) : <span />}
@@ -104,7 +104,7 @@ function DishOrder({ item, compact = false, categoryView = false }: { item: Menu
           type="button"
           onClick={handleAdd}
           aria-label={`${item.name} — ${t('menu.add_to_cart_aria_suffix')}`}
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[color:var(--menu-accent)] text-white transition-colors hover:bg-[var(--menu-accent)]"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/55 text-gold transition-colors hover:border-[#c83228] hover:bg-[#c83228] hover:text-white"
         >
           <PlusIcon className="h-4 w-4" strokeWidth={2} />
         </button>
@@ -116,7 +116,7 @@ function DishOrder({ item, compact = false, categoryView = false }: { item: Menu
 function EditorialLayout({ items, categoryView = false }: { items: MenuItem[]; categoryView?: boolean }) {
   return (
     <div className="relative">
-      <div className="pointer-events-none absolute -right-4 top-0 hidden font-display text-[160px] leading-none text-[color:var(--menu-accent)]/[.12] lg:block">
+      <div className="pointer-events-none absolute -right-4 top-0 hidden font-display text-[160px] leading-none text-gold/[.035] lg:block">
         MENU
       </div>
       {items.map((item, index) => {
@@ -124,7 +124,7 @@ function EditorialLayout({ items, categoryView = false }: { items: MenuItem[]; c
         return (
           <article
             key={item.id}
-            className="relative grid min-h-[360px] items-center border-b border-[color:var(--menu-accent)]/35 py-8 sm:py-12 lg:grid-cols-12 lg:gap-8 lg:py-14"
+            className="relative grid min-h-[360px] items-center border-b border-gold/10 py-8 sm:py-12 lg:grid-cols-12 lg:gap-8 lg:py-14"
           >
             <div className="mb-3 flex items-center gap-3 px-3 text-[10px] font-bold uppercase tracking-[0.28em] text-white/80 sm:px-8 lg:hidden">
               <span className="h-px w-8 bg-white/55" />
@@ -143,7 +143,7 @@ function EditorialLayout({ items, categoryView = false }: { items: MenuItem[]; c
                 {item.name}
               </h4>
               {item.description && (
-                <p className="mt-3 max-w-md text-sm leading-7 text-white/52 sm:text-base">
+                <p className="mt-3 max-w-md text-sm leading-7 text-parchment/52 sm:text-base">
                   {item.description}
                 </p>
               )}
@@ -160,14 +160,14 @@ function CatalogLayout({ items, categoryView = false }: { items: MenuItem[]; cat
   return (
     <div className="grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {items.map(item => (
-        <article key={item.id} className="relative border-t border-[color:var(--menu-accent)]/55 pt-4">
+        <article key={item.id} className="relative border-t border-gold/28 pt-4">
           <div className="mb-3 flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.24em] text-white/75">
             <span>JAPA menu</span>
             <span>{String(item.number).padStart(2, '0')}</span>
           </div>
           <DishVisual item={item} className="aspect-[4/3]" />
           <h4 className={`mt-4 font-display font-semibold leading-tight text-white ${categoryView ? 'text-[22px] sm:text-2xl' : 'text-2xl'}`}>{item.name}</h4>
-          {item.description && <p className="mt-2 line-clamp-2 text-sm leading-6 text-white/48">{item.description}</p>}
+          {item.description && <p className="mt-2 line-clamp-2 text-sm leading-6 text-parchment/48">{item.description}</p>}
           <DishOrder item={item} compact categoryView={categoryView} />
         </article>
       ))}
@@ -181,10 +181,10 @@ function PlatesLayout({ items, categoryView = false }: { items: MenuItem[]; cate
       {items.map((item, index) => (
         <article key={item.id} className={index % 3 === 0 ? 'lg:col-span-2 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10' : ''}>
           <DishVisual item={item} className={`${index % 3 === 0 ? 'aspect-[16/8] lg:col-span-8' : 'aspect-[16/10]'}`} />
-          <div className={`${index % 3 === 0 ? 'lg:col-span-4' : ''} mt-4 border-l border-[color:var(--menu-accent)]/60 pl-5 lg:mt-0`}>
+          <div className={`${index % 3 === 0 ? 'lg:col-span-4' : ''} mt-4 border-l border-gold/35 pl-5 lg:mt-0`}>
             <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/75">Dish {String(item.number).padStart(2, '0')}</span>
             <h4 className={`mt-2 font-display font-semibold text-white ${categoryView ? 'text-[26px] sm:text-3xl' : 'text-3xl'}`}>{item.name}</h4>
-            {item.description && <p className="mt-2 text-sm leading-7 text-white/50">{item.description}</p>}
+            {item.description && <p className="mt-2 text-sm leading-7 text-parchment/50">{item.description}</p>}
             <DishOrder item={item} categoryView={categoryView} />
           </div>
         </article>
@@ -195,14 +195,14 @@ function PlatesLayout({ items, categoryView = false }: { items: MenuItem[]; cate
 
 function BeverageLayout({ items, categoryView = false }: { items: MenuItem[]; categoryView?: boolean }) {
   return (
-    <div className="divide-y divide-[color:var(--menu-accent)]/35 border-y border-[color:var(--menu-accent)]/45">
+    <div className="divide-y divide-gold/15 border-y border-gold/20">
       {items.map(item => (
         <article key={item.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-5 py-5 sm:grid-cols-[90px_minmax(0,1fr)_auto] sm:py-6">
           <DishVisual item={item} className="hidden aspect-square sm:block" />
           <div>
             <span className="text-[9px] font-bold uppercase tracking-[0.25em] text-white/70">No. {String(item.number).padStart(2, '0')}</span>
             <h4 className={`mt-1 font-display font-semibold text-white ${categoryView ? 'text-[22px] sm:text-2xl' : 'text-2xl'}`}>{item.name}</h4>
-            {item.description && <p className="mt-1 text-sm text-white/45">{item.description}</p>}
+            {item.description && <p className="mt-1 text-sm text-parchment/45">{item.description}</p>}
           </div>
           <DishOrder item={item} compact categoryView={categoryView} />
         </article>

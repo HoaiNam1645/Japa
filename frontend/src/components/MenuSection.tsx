@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, type CSSProperties } from 'react'
+import { useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useMenuCategories } from '@/lib/menuApi'
@@ -9,8 +9,6 @@ import MenuCategoryPresentation from './MenuCategoryPresentation'
 
 const ALL_CATEGORIES = '__all__'
 const ITEMS_PER_PAGE = 9
-const MENU_MAHOGANY = '#7a261f'
-const MENU_MAHOGANY_DEEP = '#4a1610'
 const GROUPED_HERO_IMAGES = [
   '/menu/hero/fish-01.webp',
   '/menu/hero/fish-02.webp',
@@ -117,14 +115,12 @@ export default function MenuSection() {
       id="menu"
       className="relative overflow-hidden"
       style={{
-        '--menu-accent': MENU_MAHOGANY,
-        '--menu-accent-deep': MENU_MAHOGANY_DEEP,
         backgroundColor: '#260d0b',
         backgroundImage: 'radial-gradient(ellipse 72% 22% at 50% 0%, rgba(154,45,25,.2), transparent 72%), radial-gradient(ellipse 70% 18% at 50% 100%, rgba(143,38,23,.16), transparent 74%), linear-gradient(90deg, #220c0b 0%, #4a1610 50%, #220c0b 100%)',
         color: 'var(--customer-text)',
-      } as CSSProperties}
+      }}
     >
-      <div className="relative min-h-[470px] overflow-hidden border-y border-[color:var(--menu-accent)]/40 sm:min-h-[520px] lg:min-h-[570px]">
+      <div className="relative min-h-[470px] overflow-hidden border-y border-gold/25 sm:min-h-[520px] lg:min-h-[570px]">
         <div className="absolute inset-y-0 left-0 hidden w-[50%] sm:block lg:w-[44%]">
           <Image
             src="/menu/hero/cherry-zen-still-life.webp"
@@ -174,38 +170,38 @@ export default function MenuSection() {
         <div className="relative mx-auto flex min-h-[470px] max-w-[1920px] items-center px-5 py-16 sm:min-h-[520px] sm:px-10 lg:min-h-[570px] lg:px-20 xl:px-28">
           <div className="relative z-10 w-full min-w-0 max-w-[590px] sm:pl-12 lg:pl-24">
             <div className="mb-6 flex items-center gap-4">
-              <span className="h-px w-12 bg-[var(--menu-accent)]" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.42em] text-white/80 sm:text-xs">{t('menu.eyebrow')}</span>
+              <span className="h-px w-12 bg-gold" />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.42em] text-gold sm:text-xs">{t('menu.eyebrow')}</span>
             </div>
             <h2 className="max-w-[10ch] font-display text-[43px] font-semibold leading-[1.04] text-white sm:text-6xl lg:text-7xl xl:text-[82px]">
               {t('menu.title')}
             </h2>
-            <p className="mt-6 max-w-lg text-sm leading-7 text-white/70 sm:text-base sm:leading-8">
+            <p className="mt-6 max-w-lg text-sm leading-7 text-parchment/70 sm:text-base sm:leading-8">
               {t('menu.subtitle')}
             </p>
-            <a href="#menu-list" className="group mt-7 inline-flex items-center gap-3 border-b border-[color:var(--menu-accent)] pb-2 text-sm font-semibold text-white transition-colors hover:text-white/75 sm:mt-9">
+            <a href="#menu-list" className="group mt-7 inline-flex items-center gap-3 border-b border-gold/70 pb-2 text-sm font-semibold text-parchment transition-colors hover:text-gold sm:mt-9">
               {exploreLabel}
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[color:var(--menu-accent)] text-white transition-transform group-hover:translate-x-1">→</span>
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-gold/55 text-gold transition-transform group-hover:translate-x-1">→</span>
             </a>
           </div>
 
-          <div className="pointer-events-none absolute left-5 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-3 text-white/70 xl:flex">
+          <div className="pointer-events-none absolute left-5 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-3 text-gold/70 xl:flex">
             <span className="[writing-mode:vertical-rl] font-display text-base tracking-[0.32em]">日本の味</span>
-            <span className="border border-[color:var(--menu-accent)] px-1.5 py-2 text-[9px] font-bold leading-none text-white">JAPA</span>
+            <span className="border border-red-700/80 px-1.5 py-2 text-[9px] font-bold leading-none text-red-500">JAPA</span>
           </div>
         </div>
       </div>
 
-      <div className="relative border-b border-[color:var(--menu-accent)]/45 bg-[linear-gradient(90deg,#220c0b_0%,#4a1610_50%,#220c0b_100%)] shadow-[0_-18px_55px_rgba(11,5,3,.62)]">
-        <div className="pointer-events-none absolute inset-0 opacity-25" style={{ backgroundImage: 'linear-gradient(90deg, transparent, rgba(122,38,31,.32), transparent)' }} />
+      <div className="relative border-b border-gold/25 bg-[linear-gradient(90deg,#220c0b_0%,#4a1610_50%,#220c0b_100%)] shadow-[0_-18px_55px_rgba(11,5,3,.62)]">
+        <div className="pointer-events-none absolute inset-0 opacity-25" style={{ backgroundImage: 'linear-gradient(90deg, transparent, rgba(152,75,29,.28), transparent)' }} />
         <div className="relative mx-auto flex max-w-[1600px] gap-3 overflow-x-auto px-4 py-5 scrollbar-hide sm:px-8 sm:py-6">
           <button
             onClick={() => selectCategory(ALL_CATEGORIES)}
             className="flex min-h-12 flex-shrink-0 items-center gap-2.5 whitespace-nowrap border px-5 font-sans text-[13px] font-semibold uppercase tracking-[0.045em] shadow-sm transition-all hover:-translate-y-px hover:brightness-110 sm:px-6 sm:text-sm"
             style={currentActive === ALL_CATEGORIES ? {
-              borderRadius: '999px', backgroundColor: MENU_MAHOGANY, borderColor: MENU_MAHOGANY, color: '#fff', boxShadow: '0 6px 18px rgba(74,22,16,.34)',
+              borderRadius: '999px', backgroundColor: '#e4aa4f', borderColor: '#e4aa4f', color: '#1a0c07', boxShadow: '0 6px 18px rgba(228,170,79,.18)',
             } : {
-              borderRadius: '999px', background: 'rgba(18,8,7,.82)', borderColor: 'rgba(122,38,31,.68)', color: 'rgba(255,255,255,.86)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,.05), 0 5px 14px rgba(0,0,0,.22)',
+              borderRadius: '999px', background: 'rgba(28,13,8,.82)', borderColor: 'rgba(218,154,61,.42)', color: 'rgba(255,244,225,.86)', boxShadow: 'inset 0 1px 0 rgba(255,218,157,.06), 0 5px 14px rgba(0,0,0,.22)',
             }}
           >
             <CategoryIcon />
@@ -215,9 +211,9 @@ export default function MenuSection() {
           {menuCategories.map((category, categoryIndex) => {
             const categoryClass = 'flex min-h-12 flex-shrink-0 items-center gap-2.5 whitespace-nowrap border px-5 font-sans text-[13px] font-semibold uppercase tracking-[0.045em] shadow-sm transition-all hover:-translate-y-px hover:brightness-110 sm:px-6 sm:text-sm'
             const categoryStyle = currentActive === category.id ? {
-              borderRadius: '999px', backgroundColor: MENU_MAHOGANY, borderColor: MENU_MAHOGANY, color: '#fff', boxShadow: '0 6px 18px rgba(74,22,16,.34)',
+              borderRadius: '999px', backgroundColor: '#e4aa4f', borderColor: '#e4aa4f', color: '#1a0c07', boxShadow: '0 6px 18px rgba(228,170,79,.18)',
             } : {
-              borderRadius: '999px', background: 'rgba(18,8,7,.82)', borderColor: 'rgba(122,38,31,.68)', color: 'rgba(255,255,255,.86)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,.05), 0 5px 14px rgba(0,0,0,.22)',
+              borderRadius: '999px', background: 'rgba(28,13,8,.82)', borderColor: 'rgba(218,154,61,.42)', color: 'rgba(255,244,225,.86)', boxShadow: 'inset 0 1px 0 rgba(255,218,157,.06), 0 5px 14px rgba(0,0,0,.22)',
             }
             const content = <><CategoryIcon index={categoryIndex + 1} />{tCategory(category.id, category.name)}<span className="text-[11px] font-semibold tracking-normal opacity-55">{category.items.length}</span></>
 
@@ -240,13 +236,13 @@ export default function MenuSection() {
         <div
           className="pointer-events-none absolute bottom-0 left-1/2 top-0 w-screen -translate-x-1/2 opacity-30"
           style={{
-            backgroundImage: 'repeating-linear-gradient(115deg, transparent 0, transparent 48px, rgba(122,38,31,.08) 49px, transparent 50px)',
+            backgroundImage: 'repeating-linear-gradient(115deg, transparent 0, transparent 48px, rgba(232,169,91,.025) 49px, transparent 50px)',
           }}
         />
         <div
           className="pointer-events-none absolute -left-5 top-3 h-44 w-64 opacity-20"
           style={{
-            backgroundImage: 'radial-gradient(circle at 50% 100%, transparent 0 17px, rgba(122,38,31,.72) 18px 19px, transparent 20px 24px, rgba(122,38,31,.45) 25px 26px, transparent 27px), radial-gradient(circle at 50% 100%, transparent 0 17px, rgba(122,38,31,.72) 18px 19px, transparent 20px 24px, rgba(122,38,31,.45) 25px 26px, transparent 27px)',
+            backgroundImage: 'radial-gradient(circle at 50% 100%, transparent 0 17px, rgba(218,154,61,.58) 18px 19px, transparent 20px 24px, rgba(218,154,61,.35) 25px 26px, transparent 27px), radial-gradient(circle at 50% 100%, transparent 0 17px, rgba(218,154,61,.58) 18px 19px, transparent 20px 24px, rgba(218,154,61,.35) 25px 26px, transparent 27px)',
             backgroundPosition: '0 0, 32px 16px',
             backgroundSize: '64px 32px',
             WebkitMaskImage: 'linear-gradient(135deg, #000 0%, rgba(0,0,0,.7) 45%, transparent 82%)',
@@ -256,7 +252,7 @@ export default function MenuSection() {
         <div
           className="pointer-events-none absolute -right-5 bottom-3 h-40 w-60 opacity-15"
           style={{
-            backgroundImage: 'radial-gradient(circle at 50% 100%, transparent 0 17px, rgba(122,38,31,.72) 18px 19px, transparent 20px 24px, rgba(122,38,31,.45) 25px 26px, transparent 27px), radial-gradient(circle at 50% 100%, transparent 0 17px, rgba(122,38,31,.72) 18px 19px, transparent 20px 24px, rgba(122,38,31,.45) 25px 26px, transparent 27px)',
+            backgroundImage: 'radial-gradient(circle at 50% 100%, transparent 0 17px, rgba(218,154,61,.58) 18px 19px, transparent 20px 24px, rgba(218,154,61,.35) 25px 26px, transparent 27px), radial-gradient(circle at 50% 100%, transparent 0 17px, rgba(218,154,61,.58) 18px 19px, transparent 20px 24px, rgba(218,154,61,.35) 25px 26px, transparent 27px)',
             backgroundPosition: '0 0, 32px 16px',
             backgroundSize: '64px 32px',
             WebkitMaskImage: 'linear-gradient(315deg, #000 0%, rgba(0,0,0,.65) 42%, transparent 82%)',
@@ -266,17 +262,17 @@ export default function MenuSection() {
         <div className="relative mb-6 flex items-end justify-between gap-4 sm:mb-8">
           <div>
             <div className="mb-2 flex items-center gap-4">
-              <span className="h-px w-10 bg-[var(--menu-accent)]" />
+              <span className="h-px w-10 bg-gold" />
               <h3
                 className="font-display text-3xl font-semibold sm:text-4xl"
-                style={{ color: '#fff', textShadow: '0 2px 16px rgba(122,38,31,.28)' }}
+                style={{ color: '#fff', textShadow: '0 2px 16px rgba(228,170,79,.1)' }}
               >
                 {sectionTitle}
               </h3>
             </div>
-            <p className="pl-14 text-sm text-white/55">{activeItems.length} {t('cart.items_count')}</p>
+            <p className="pl-14 text-sm text-parchment/55">{activeItems.length} {t('cart.items_count')}</p>
           </div>
-          <span className="hidden shrink-0 text-sm font-semibold text-white/75 sm:block">
+          <span className="hidden shrink-0 text-sm font-semibold text-gold/80 sm:block">
             {paginationLabels.page} {safePage}/{pageCount}
           </span>
         </div>
@@ -290,7 +286,7 @@ export default function MenuSection() {
             type="button"
             onClick={() => selectPage(safePage - 1)}
             disabled={safePage === 1}
-            className="inline-flex min-h-11 items-center justify-center border border-[color:var(--menu-accent)]/60 px-4 text-sm font-semibold text-white/80 transition-colors hover:border-[color:var(--menu-accent)] hover:bg-[var(--menu-accent)] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+            className="inline-flex min-h-11 items-center justify-center border border-gold/35 px-4 text-sm font-semibold text-parchment/80 transition-colors hover:border-gold hover:bg-gold hover:text-wood-dark disabled:cursor-not-allowed disabled:opacity-30"
             style={{ borderRadius: '6px' }}
           >
             <span className="mr-2" aria-hidden="true">←</span>{paginationLabels.previous}
@@ -305,22 +301,22 @@ export default function MenuSection() {
                 aria-label={`${paginationLabels.page} ${item}`}
                 className="inline-flex h-11 min-w-11 items-center justify-center border px-3 text-sm font-bold transition-colors"
                 style={safePage === item ? {
-                  borderRadius: '6px', backgroundColor: MENU_MAHOGANY, borderColor: MENU_MAHOGANY, color: '#fff', boxShadow: '0 5px 16px rgba(74,22,16,.28)',
+                  borderRadius: '6px', backgroundColor: '#e4aa4f', borderColor: '#e4aa4f', color: '#1a0c07',
                 } : {
-                  borderRadius: '6px', backgroundColor: 'rgba(18,8,7,.72)', borderColor: 'rgba(122,38,31,.55)', color: 'rgba(255,255,255,.78)',
+                  borderRadius: '6px', backgroundColor: 'rgba(16,9,6,.72)', borderColor: 'rgba(218,154,61,.3)', color: 'rgba(255,244,225,.78)',
                 }}
               >
                 {item}
               </button>
             ) : (
-              <span key={item} className="inline-flex h-11 min-w-7 items-center justify-center text-white/55" aria-hidden="true">•••</span>
+              <span key={item} className="inline-flex h-11 min-w-7 items-center justify-center text-gold/55" aria-hidden="true">•••</span>
             ))}
 
           <button
             type="button"
             onClick={() => selectPage(safePage + 1)}
             disabled={safePage === pageCount}
-            className="inline-flex min-h-11 items-center justify-center border border-[color:var(--menu-accent)]/60 px-4 text-sm font-semibold text-white/80 transition-colors hover:border-[color:var(--menu-accent)] hover:bg-[var(--menu-accent)] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+            className="inline-flex min-h-11 items-center justify-center border border-gold/35 px-4 text-sm font-semibold text-parchment/80 transition-colors hover:border-gold hover:bg-gold hover:text-wood-dark disabled:cursor-not-allowed disabled:opacity-30"
             style={{ borderRadius: '6px' }}
           >
             {paginationLabels.next}<span className="ml-2" aria-hidden="true">→</span>
