@@ -69,7 +69,7 @@ export default function ContactSection() {
             <p className="mt-4 text-xs text-white/40">{t('contact.hours.note')}</p>
           </div>
 
-          <div className="rounded-3xl border border-[#c83228]/55 bg-[#c83228]/[.08] p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/25 sm:p-8">
+          <div className="rounded-3xl border border-[#c83228]/55 bg-white/[.045] p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/25 sm:p-8">
             <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#c83228]/20 text-[#c83228]">
               {pickupOnly ? <ShoppingBagIcon className="w-5 h-5" /> : <TruckIcon className="w-5 h-5" />}
             </div>

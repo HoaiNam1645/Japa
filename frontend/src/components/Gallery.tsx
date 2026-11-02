@@ -11,7 +11,7 @@ export default function Gallery() {
       id="about"
       className="japa-bg-fall relative overflow-hidden py-12 text-white sm:py-16 lg:py-24"
     >
-      <div className="pointer-events-none absolute inset-0 opacity-60" style={{ background: 'radial-gradient(circle at 85% 20%, rgba(200,50,40,.16), transparent 34%)' }} />
+      <div className="pointer-events-none absolute inset-0 opacity-60" style={{ background: 'radial-gradient(circle at 85% 20%, rgba(255,255,255,.045), transparent 34%)' }} />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
@@ -40,7 +40,7 @@ export default function Gallery() {
 
             <h2 className="font-display text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
               {t('gallery.title_pre')}{' '}
-              <span className="italic text-white">{t('gallery.title_accent')}</span>
+              <span className="italic text-[#c83228]">{t('gallery.title_accent')}</span>
             </h2>
 
             <div className="mt-7 space-y-5 text-sm leading-7 text-white/68 sm:text-base lg:leading-8">

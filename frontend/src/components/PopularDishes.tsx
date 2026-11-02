@@ -32,7 +32,7 @@ export default function PopularDishes() {
             </div>
             <h2 className="font-display text-4xl font-bold leading-tight text-white sm:text-5xl">
               {t('popular.title_pre')}
-              <span className="italic text-white"> {t('popular.title_accent')}</span>
+              <span className="italic text-[#c83228]"> {t('popular.title_accent')}</span>
             </h2>
           </div>
           <p className="max-w-2xl text-sm leading-7 text-white/65 lg:mb-1 lg:whitespace-nowrap">
@@ -55,13 +55,13 @@ export default function PopularDishes() {
                   borderRadius: '12px',
                   borderColor: 'rgba(255,255,255,.16)',
                   backgroundColor: '#0b0b0b',
-                  backgroundImage: 'radial-gradient(ellipse at 50% 25%, rgba(200,50,40,.14) 0%, transparent 48%), linear-gradient(180deg, #0b0b0b 0%, #0b0b0b 48%, #21100f 82%, #391606 100%)',
+                  backgroundImage: 'radial-gradient(ellipse at 50% 25%, rgba(255,255,255,.055) 0%, transparent 48%), linear-gradient(180deg, #0b0b0b 0%, #0b0b0b 48%, #21100f 82%, #391606 100%)',
                 }}
               >
                 <div
                   className="absolute inset-0 opacity-55"
                   style={{
-                    backgroundImage: 'radial-gradient(circle at 18% 12%, rgba(255,255,255,.07), transparent 30%), radial-gradient(circle at 82% 42%, rgba(200,50,40,.12), transparent 34%)',
+                    backgroundImage: 'radial-gradient(circle at 18% 12%, rgba(255,255,255,.07), transparent 30%)',
                   }}
                 />
                 <div className="absolute inset-x-[14%] top-[49%] h-[11%] rounded-full bg-black/45 blur-2xl" />

@@ -56,7 +56,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-5 font-display text-sm font-bold uppercase tracking-widest text-white">
+            <h4 className="mb-5 font-display text-sm font-bold uppercase tracking-widest text-[#c83228]">
               {t('footer.menu')}
             </h4>
             <ul className="space-y-2.5">
@@ -84,7 +84,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-5 font-display text-sm font-bold uppercase tracking-widest text-white">
+            <h4 className="mb-5 font-display text-sm font-bold uppercase tracking-widest text-[#c83228]">
               {t('footer.contact')}
             </h4>
             <ul className="space-y-3 text-sm text-white/60">

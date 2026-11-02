@@ -68,7 +68,7 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-3 sm:px-6 flex min-w-0 items-center justify-between gap-2">
         <Link href="/" className="group min-w-0 shrink">
           <div className="leading-none">
-            <div className="font-display text-2xl font-bold tracking-wider text-white transition-colors group-hover:text-[#c83228]">
+            <div className="font-display text-2xl font-bold tracking-wider text-white">
               JAPA
             </div>
             <div className={`${subtitleClass} hidden min-[390px]:block truncate text-[9px] sm:text-[10px] tracking-[0.2em] sm:tracking-[0.3em] uppercase mt-0.5`}>

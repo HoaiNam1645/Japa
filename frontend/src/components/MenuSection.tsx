@@ -228,7 +228,7 @@ export default function MenuSection() {
         <div
           className="pointer-events-none absolute bottom-0 left-1/2 top-0 w-screen -translate-x-1/2"
           style={{
-            background: 'radial-gradient(ellipse 78% 20% at 24% 0%, rgba(255,255,255,.035), transparent 72%), radial-gradient(ellipse 76% 18% at 78% 100%, rgba(200,50,40,.08), transparent 74%)',
+            background: 'radial-gradient(ellipse 78% 20% at 24% 0%, rgba(255,255,255,.035), transparent 72%)',
           }}
         />
         <div

@@ -155,7 +155,7 @@ export default function WagyuExperience() {
             <Image src={`${ASSET_ROOT}/premium-beef.webp`} alt="Premium Beef" width={92} height={92} className="h-16 w-16 sm:h-20 sm:w-20" />
             <span className="h-px w-12 bg-white/55" />
           </div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.32em] text-white/75 sm:tracking-[0.42em]">{copy.selection}</p>
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.32em] text-[#c83228] sm:tracking-[0.42em]">{copy.selection}</p>
           <h1 className="font-display text-4xl font-bold uppercase tracking-[0.04em] text-white sm:text-6xl lg:text-7xl">
             Top Blade Wagyu
           </h1>
@@ -185,7 +185,7 @@ export default function WagyuExperience() {
           </div>
 
           <div className="relative lg:pr-8">
-            <span className="text-sm font-bold tracking-[0.3em] text-white/65">90.</span>
+            <span className="text-sm font-bold tracking-[0.3em] text-[#c83228]">90.</span>
             <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[1.08] text-white sm:text-5xl lg:text-6xl">
               {copy.steakTitle}
               <span className="ml-3 text-lg font-normal normal-case text-white/65 sm:text-2xl">200gr</span>
@@ -205,7 +205,7 @@ export default function WagyuExperience() {
 
         <article className="wagyu-reveal relative grid items-center gap-10 pt-16 lg:grid-cols-[.9fr_1.1fr] lg:gap-16 lg:pt-24">
           <div className="relative z-10 lg:pl-8">
-            <span className="text-sm font-bold tracking-[0.3em] text-white/65">91.</span>
+            <span className="text-sm font-bold tracking-[0.3em] text-[#c83228]">91.</span>
             <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[1.08] text-white sm:text-5xl lg:text-6xl">
               {copy.ribsTitle}
             </h2>

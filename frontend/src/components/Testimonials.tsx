@@ -30,7 +30,7 @@ export default function Testimonials() {
           </div>
           <h2 className="font-display text-4xl font-bold leading-tight text-white sm:text-5xl">
             {t('testimonials.title_pre')}
-            <span className="block italic text-white">{t('testimonials.title_accent')}</span>
+            <span className="block italic text-[#c83228]">{t('testimonials.title_accent')}</span>
           </h2>
         </div>
 

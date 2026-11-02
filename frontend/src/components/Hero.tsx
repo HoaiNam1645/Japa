@@ -45,7 +45,7 @@ export default function Hero() {
                 <span className="home-hero__title-main block font-display text-5xl min-[390px]:text-6xl font-semibold tracking-[-0.055em] text-parchment sm:text-8xl lg:text-[8rem]">
                   JAPA
                 </span>
-                <span className="home-hero__title-sub mt-4 block text-sm font-bold uppercase tracking-[0.5em] text-white sm:mt-5 sm:text-base lg:mt-6">
+                <span className="home-hero__title-sub mt-4 block text-sm font-bold uppercase tracking-[0.5em] text-[#c83228] sm:mt-5 sm:text-base lg:mt-6">
                   Restaurant
                 </span>
               </h1>
@@ -80,10 +80,11 @@ export default function Hero() {
             <div className="home-hero__cover-panel relative mx-auto w-full max-w-[322px] overflow-hidden border border-gold/30 bg-black sm:max-w-[407px]">
               <div className="home-hero__cover relative aspect-[707/1000] w-full overflow-hidden bg-black shadow-2xl">
                 <Image
-                  src="/japa-menu-cover.jpg"
+                  src="/japa-menu-cover.jpg?v=restaurant-red"
                   alt="JAPA Restaurant menu cover"
                   fill
                   priority
+                  unoptimized
                   sizes="(max-width: 1024px) 90vw, 405px"
                   className="object-cover"
                 />
