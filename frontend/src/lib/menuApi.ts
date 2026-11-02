@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react'
 import { api } from './api'
 import type { MenuCategory, MenuItem } from '@/types'
-import { menuCategories as fallbackMenu } from '@/data/menu'
 import { useI18n } from '@/i18n/I18nContext'
 import type { Locale } from '@/i18n/dictionary'
 import { localizeCategory, localizeDish, localizeOptionValue } from '@/i18n/menuTranslations'
@@ -99,65 +98,58 @@ export async function fetchMenu(locale: Locale = 'de'): Promise<MenuCategory[]> 
   return arrangeCategories(res.categories.map((category, index) => toMenuCategory(category, index, locale)))
 }
 
-function localizeFallback(locale: Locale): MenuCategory[] {
-  return arrangeCategories(fallbackMenu.map(category => ({
-    ...category,
-    name: localizeCategory(category.id, locale, category.name),
-    items: category.items.map(item => ({
-      ...item,
-      name: localizeDish(item.id, locale, item.name),
-      description: item.description
-        ? localizeDish(item.id, locale, item.description, 'description')
-        : undefined,
-      variants: item.variants?.map(variant => ({
-        ...variant,
-        label: variant.valueId
-          ? localizeOptionValue(variant.valueId, locale, variant.label)
-          : variant.label,
-      })),
-    })),
-  })))
-}
-
 // Cache riêng theo locale để đổi ngôn ngữ không tái sử dụng menu của locale trước.
 const cache = new Map<Locale, MenuCategory[]>()
 const inflight = new Map<Locale, Promise<MenuCategory[]>>()
 
 /**
- * Hook trả MenuCategory[] — dùng fallback từ data/menu.ts trong khi fetch lần đầu,
- * sau đó tự cập nhật khi API trả về. Lần mount sau đọc thẳng từ cache.
- *
- * Tradeoff: components không cần thêm loading state — chỉ thấy data thay đổi 1 lần.
+ * Hook trả MenuCategory[] từ API JAPA. Không dùng menu fallback cũ của SaigonWok
+ * vì dữ liệu đó có món và đơn vị tiền tệ không thuộc nhà hàng hiện tại.
  */
 export function useMenuCategories(): MenuCategory[] {
   const { locale } = useI18n()
-  const [data, setData] = useState<MenuCategory[]>(() => cache.get(locale) ?? localizeFallback(locale))
+  const [data, setData] = useState<MenuCategory[]>(() => cache.get(locale) ?? [])
 
   useEffect(() => {
+    let active = true
+    let retryTimer: ReturnType<typeof setTimeout> | undefined
     const cached = cache.get(locale)
     if (cached) {
       setData(cached)
-      return
+      return () => { active = false }
     }
 
-    setData(localizeFallback(locale))
-    let request = inflight.get(locale)
-    if (!request) {
-      request = fetchMenu(locale)
+    setData([])
+
+    const load = () => {
+      let request = inflight.get(locale)
+      if (!request) {
+        request = fetchMenu(locale)
+          .then(menu => {
+            cache.set(locale, menu)
+            return menu
+          })
+          .finally(() => {
+            inflight.delete(locale)
+          })
+        inflight.set(locale, request)
+      }
+
+      request
         .then(menu => {
-          cache.set(locale, menu)
-          return menu
+          if (active) setData(menu)
         })
         .catch(err => {
-          console.warn('[menu] API fetch failed, keep fallback:', err)
-          return localizeFallback(locale)
+          console.warn('[menu] API fetch failed, retrying:', err)
+          if (active) retryTimer = setTimeout(load, 2500)
         })
-        .finally(() => {
-          inflight.delete(locale)
-        })
-      inflight.set(locale, request)
     }
-    request.then(menu => setData(menu))
+
+    load()
+    return () => {
+      active = false
+      if (retryTimer) clearTimeout(retryTimer)
+    }
   }, [locale])
 
   return data
