@@ -3,6 +3,15 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV !== 'production'
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    if (!isDev) return []
+    return [
+      {
+        source: '/japa-api/:path*',
+        destination: 'https://japa.vn/api/:path*',
+      },
+    ]
+  },
   // Cho phép HMR/dev resources từ LAN host khác (test cross-device qua điện thoại).
   // Chỉ áp dụng dev — production build bỏ qua hoàn toàn để không leak topology.
   ...(isDev
