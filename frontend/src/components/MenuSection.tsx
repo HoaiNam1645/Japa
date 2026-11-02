@@ -113,10 +113,8 @@ export default function MenuSection() {
   return (
     <section
       id="menu"
-      className="relative overflow-hidden"
+      className="menu-background relative overflow-hidden text-white"
       style={{
-        backgroundColor: '#260d0b',
-        backgroundImage: 'radial-gradient(ellipse 72% 22% at 50% 0%, rgba(154,45,25,.2), transparent 72%), radial-gradient(ellipse 70% 18% at 50% 100%, rgba(143,38,23,.16), transparent 74%), linear-gradient(90deg, #220c0b 0%, #4a1610 50%, #220c0b 100%)',
         color: 'var(--customer-text)',
       }}
     >
@@ -165,7 +163,7 @@ export default function MenuSection() {
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,5,4,.86)_0%,rgba(10,5,4,.72)_45%,rgba(10,5,4,.3)_78%,rgba(10,5,4,.12)_100%)] sm:hidden" />
         <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(12,6,4,.46)_0%,rgba(12,6,4,.7)_18%,rgba(13,7,5,.6)_36%,rgba(10,5,4,.12)_58%,transparent_78%)] sm:block" />
         <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(8,4,3,.62)_0%,transparent_28%,rgba(8,4,3,.08)_100%)]" />
-        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'repeating-linear-gradient(125deg, transparent 0, transparent 34px, rgba(217,154,61,.07) 35px, transparent 36px)' }} />
+        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'repeating-linear-gradient(125deg, transparent 0, transparent 34px, rgba(255,255,255,.055) 35px, transparent 36px)' }} />
 
         <div className="relative mx-auto flex min-h-[470px] max-w-[1920px] items-center px-5 py-16 sm:min-h-[520px] sm:px-10 lg:min-h-[570px] lg:px-20 xl:px-28">
           <div className="relative z-10 w-full min-w-0 max-w-[590px] sm:pl-12 lg:pl-24">
@@ -192,8 +190,8 @@ export default function MenuSection() {
         </div>
       </div>
 
-      <div className="relative border-b border-[#c83228]/40 bg-[linear-gradient(90deg,#220c0b_0%,#4a1610_50%,#220c0b_100%)] shadow-[0_-18px_55px_rgba(11,5,3,.62)]">
-        <div className="pointer-events-none absolute inset-0 opacity-25" style={{ backgroundImage: 'linear-gradient(90deg, transparent, rgba(152,75,29,.28), transparent)' }} />
+      <div className="relative border-b border-white/10 bg-black/35 shadow-[0_-18px_55px_rgba(0,0,0,.45)] backdrop-blur-sm">
+        <div className="pointer-events-none absolute inset-0 opacity-25" style={{ backgroundImage: 'linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent)' }} />
         <div className="relative mx-auto flex max-w-[1600px] gap-3 overflow-x-auto px-4 py-5 scrollbar-hide sm:px-8 sm:py-6">
           <button
             onClick={() => selectCategory(ALL_CATEGORIES)}
@@ -230,19 +228,19 @@ export default function MenuSection() {
         <div
           className="pointer-events-none absolute bottom-0 left-1/2 top-0 w-screen -translate-x-1/2"
           style={{
-            background: 'radial-gradient(ellipse 78% 20% at 24% 0%, rgba(158,50,29,.2), transparent 72%), radial-gradient(ellipse 76% 18% at 78% 100%, rgba(148,42,25,.17), transparent 74%), radial-gradient(ellipse at 50% 52%, rgba(255,218,162,.045), transparent 48%), linear-gradient(90deg, #220c0b 0%, #4a1610 50%, #220c0b 100%)',
+            background: 'radial-gradient(ellipse 78% 20% at 24% 0%, rgba(255,255,255,.035), transparent 72%), radial-gradient(ellipse 76% 18% at 78% 100%, rgba(200,50,40,.08), transparent 74%)',
           }}
         />
         <div
           className="pointer-events-none absolute bottom-0 left-1/2 top-0 w-screen -translate-x-1/2 opacity-30"
           style={{
-            backgroundImage: 'repeating-linear-gradient(115deg, transparent 0, transparent 48px, rgba(232,169,91,.025) 49px, transparent 50px)',
+            backgroundImage: 'repeating-linear-gradient(115deg, transparent 0, transparent 48px, rgba(255,255,255,.025) 49px, transparent 50px)',
           }}
         />
         <div
           className="pointer-events-none absolute -left-5 top-3 h-44 w-64 opacity-20"
           style={{
-            backgroundImage: 'radial-gradient(circle at 50% 100%, transparent 0 17px, rgba(218,154,61,.58) 18px 19px, transparent 20px 24px, rgba(218,154,61,.35) 25px 26px, transparent 27px), radial-gradient(circle at 50% 100%, transparent 0 17px, rgba(218,154,61,.58) 18px 19px, transparent 20px 24px, rgba(218,154,61,.35) 25px 26px, transparent 27px)',
+            backgroundImage: 'radial-gradient(circle at 50% 100%, transparent 0 17px, rgba(255,255,255,.28) 18px 19px, transparent 20px 24px, rgba(255,255,255,.16) 25px 26px, transparent 27px), radial-gradient(circle at 50% 100%, transparent 0 17px, rgba(255,255,255,.28) 18px 19px, transparent 20px 24px, rgba(255,255,255,.16) 25px 26px, transparent 27px)',
             backgroundPosition: '0 0, 32px 16px',
             backgroundSize: '64px 32px',
             WebkitMaskImage: 'linear-gradient(135deg, #000 0%, rgba(0,0,0,.7) 45%, transparent 82%)',
@@ -252,7 +250,7 @@ export default function MenuSection() {
         <div
           className="pointer-events-none absolute -right-5 bottom-3 h-40 w-60 opacity-15"
           style={{
-            backgroundImage: 'radial-gradient(circle at 50% 100%, transparent 0 17px, rgba(218,154,61,.58) 18px 19px, transparent 20px 24px, rgba(218,154,61,.35) 25px 26px, transparent 27px), radial-gradient(circle at 50% 100%, transparent 0 17px, rgba(218,154,61,.58) 18px 19px, transparent 20px 24px, rgba(218,154,61,.35) 25px 26px, transparent 27px)',
+            backgroundImage: 'radial-gradient(circle at 50% 100%, transparent 0 17px, rgba(255,255,255,.28) 18px 19px, transparent 20px 24px, rgba(255,255,255,.16) 25px 26px, transparent 27px), radial-gradient(circle at 50% 100%, transparent 0 17px, rgba(255,255,255,.28) 18px 19px, transparent 20px 24px, rgba(255,255,255,.16) 25px 26px, transparent 27px)',
             backgroundPosition: '0 0, 32px 16px',
             backgroundSize: '64px 32px',
             WebkitMaskImage: 'linear-gradient(315deg, #000 0%, rgba(0,0,0,.65) 42%, transparent 82%)',
@@ -265,7 +263,7 @@ export default function MenuSection() {
               <span className="h-px w-10 bg-[#c83228]" />
               <h3
                 className="font-display text-3xl font-semibold sm:text-4xl"
-                style={{ color: '#fff', textShadow: '0 2px 16px rgba(228,170,79,.1)' }}
+                style={{ color: '#fff', textShadow: '0 2px 16px rgba(255,255,255,.08)' }}
               >
                 {sectionTitle}
               </h3>

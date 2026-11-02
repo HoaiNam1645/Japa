@@ -150,6 +150,31 @@ html:has(body [data-admin-shell]) {
   overflow: hidden;
 }
 
+/* JAPA storefront section palette, derived from the printed menu background. */
+.japa-bg-hero {
+  background: linear-gradient(180deg, #070707 0%, #070707 72%, #0b0b0b 100%);
+}
+
+.japa-bg-dark {
+  background: linear-gradient(180deg, #070707 0%, #070707 52%, #0b0b0b 100%);
+}
+
+.japa-bg-rise {
+  background: linear-gradient(180deg, #070707 0%, #0b0b0b 58%, #21100f 100%);
+}
+
+.japa-bg-warm {
+  background: linear-gradient(180deg, #0b0b0b 0%, #21100f 68%, #391606 100%);
+}
+
+.japa-bg-fall {
+  background: linear-gradient(180deg, #391606 0%, #21100f 34%, #0b0b0b 72%, #070707 100%);
+}
+
+.menu-background {
+  background: linear-gradient(180deg, #070707 0%, #070707 45%, #0b0b0b 65%, #21100f 85%, #391606 100%);
+}
+
 /* Theme artwork is decorative and kept outside component markup. */
 .menu-page-bg::before,
 .menu-page-bg::after {
@@ -345,9 +370,7 @@ main > section:not(:first-of-type) {
 .storefront-page-shell {
   min-height: 100svh;
   padding-block: 7rem 4rem;
-  background:
-    radial-gradient(circle at 50% 7rem, rgba(85, 19, 7, 0.32), transparent 28rem),
-    linear-gradient(180deg, #090706 0, var(--customer-canvas) 100%);
+  background: linear-gradient(180deg, #070707 0%, #070707 45%, #0b0b0b 65%, #21100f 85%, #391606 100%);
   color: var(--customer-text);
 }
 

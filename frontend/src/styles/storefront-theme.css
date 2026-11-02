@@ -16,47 +16,44 @@
 }
 
 [data-storefront-theme="japa"] {
-  --color-parchment: #f7e4cf;
-  --color-parchment-dark: #e4c29f;
-  --color-wood-dark: #090706;
-  --color-wood: #551307;
-  --color-gold: #b67a35;
-  --color-gold-light: #d49a52;
-  --color-amber: #e01818;
-  --color-ink: #160d09;
-  --color-bamboo: #704124;
-  --storefront-parchment: #f7e4cf;
-  --storefront-parchment-dark: #e4c29f;
-  --storefront-wood-dark: #090706;
-  --storefront-wood: #551307;
-  --storefront-gold: #b67a35;
-  --storefront-gold-light: #d49a52;
-  --storefront-accent: #e01818;
-  --storefront-ink: #160d09;
-  --storefront-secondary: #704124;
-  --storefront-body-bg: #120b08;
-  --storefront-frame-bg: #17100d;
-  --storefront-page-bg:
-    radial-gradient(circle at 50% 28%, rgba(85, 19, 7, 0.28), transparent 34rem),
-    linear-gradient(180deg, #090706 0%, #160906 44%, #090706 100%),
-    #090706;
-  --storefront-pattern-color: rgba(182, 122, 53, 0.14);
-  --storefront-header-text: #f7e4cf;
-  --storefront-header-muted: rgba(247, 228, 207, 0.72);
-  --storefront-header-border: rgba(182, 122, 53, 0.34);
-  --storefront-frame-shadow: 0 34px 80px -28px rgba(0, 0, 0, 0.82), 0 10px 30px -12px rgba(85, 19, 7, 0.65);
-  --customer-canvas: #0b0706;
-  --customer-panel: #17100d;
-  --customer-panel-raised: #211612;
-  --customer-field: #0f0a08;
-  --customer-text: #f7e4cf;
-  --customer-muted: #c0ab98;
-  --customer-subtle: #907d6d;
-  --customer-border: rgba(182, 122, 53, 0.2);
-  --customer-border-strong: rgba(182, 122, 53, 0.38);
-  --customer-accent: #e01818;
-  --customer-accent-hover: #f02b24;
-  --customer-shadow: 0 24px 65px -34px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(182, 122, 53, 0.2);
+  --color-parchment: #ffffff;
+  --color-parchment-dark: #d9d9d9;
+  --color-wood-dark: #070707;
+  --color-wood: #21100f;
+  --color-gold: #ffffff;
+  --color-gold-light: #ffffff;
+  --color-amber: #c83228;
+  --color-ink: #070707;
+  --color-bamboo: #391606;
+  --storefront-parchment: #ffffff;
+  --storefront-parchment-dark: #d9d9d9;
+  --storefront-wood-dark: #070707;
+  --storefront-wood: #21100f;
+  --storefront-gold: #ffffff;
+  --storefront-gold-light: #ffffff;
+  --storefront-accent: #c83228;
+  --storefront-ink: #070707;
+  --storefront-secondary: #391606;
+  --storefront-body-bg: #070707;
+  --storefront-frame-bg: #0b0b0b;
+  --storefront-page-bg: linear-gradient(180deg, #070707 0%, #070707 45%, #0b0b0b 65%, #21100f 85%, #391606 100%);
+  --storefront-pattern-color: rgba(255, 255, 255, 0.08);
+  --storefront-header-text: #ffffff;
+  --storefront-header-muted: rgba(255, 255, 255, 0.72);
+  --storefront-header-border: rgba(255, 255, 255, 0.22);
+  --storefront-frame-shadow: 0 34px 80px -28px rgba(0, 0, 0, 0.9), 0 10px 30px -12px rgba(57, 22, 6, 0.52);
+  --customer-canvas: #070707;
+  --customer-panel: #0b0b0b;
+  --customer-panel-raised: #17100f;
+  --customer-field: #090909;
+  --customer-text: #ffffff;
+  --customer-muted: rgba(255, 255, 255, 0.72);
+  --customer-subtle: rgba(255, 255, 255, 0.5);
+  --customer-border: rgba(255, 255, 255, 0.12);
+  --customer-border-strong: rgba(200, 50, 40, 0.42);
+  --customer-accent: #c83228;
+  --customer-accent-hover: #e13b31;
+  --customer-shadow: 0 24px 65px -34px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.09);
 }
 
 [data-storefront-theme="saigon-wok"] {

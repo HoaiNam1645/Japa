@@ -61,7 +61,7 @@ export default function Header() {
       style={{ willChange: 'background-color, padding' }}
       className={`fixed left-0 right-0 z-40 [transition:background-color_300ms,box-shadow_300ms,padding_300ms,top_300ms] ${
         scrolled
-          ? 'top-0 border-b border-[#c83228]/30 bg-[linear-gradient(90deg,rgba(24,12,9,.97),rgba(50,16,11,.96),rgba(24,12,9,.97))] py-2 shadow-[0_10px_32px_rgba(30,8,5,.3)] backdrop-blur-xl'
+          ? 'top-0 border-b border-white/10 bg-[rgba(7,7,7,.94)] py-2 shadow-[0_10px_32px_rgba(0,0,0,.38)] backdrop-blur-xl'
           : 'top-[42px] bg-transparent py-4'
       }`}
     >
@@ -107,7 +107,7 @@ export default function Header() {
               >
                 <ShoppingBagIcon className="w-[18px] h-[18px]" />
                 {itemCount > 0 && (
-                  <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-white px-1 text-[11px] font-bold text-[#c83228] ring-2 ring-[#260d0b]">
+                  <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-white px-1 text-[11px] font-bold text-[#c83228] ring-2 ring-[#070707]">
                     {itemCount}
                   </span>
                 )}
@@ -154,7 +154,7 @@ export default function Header() {
       </div>
 
       {mobileOpen && (
-        <div className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-[#c83228]/30 bg-[linear-gradient(160deg,#3a100d_0%,#260d0b_42%,#180706_100%)] px-4 py-4 lg:hidden">
+        <div className="menu-background max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-white/10 px-4 py-4 lg:hidden">
           {navItems.map(({ href, label }) => (
             <a
               key={href}

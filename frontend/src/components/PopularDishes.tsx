@@ -19,12 +19,7 @@ export default function PopularDishes() {
   return (
     <section
       id="popular"
-      className="relative overflow-hidden border-b border-[#c83228]/35 py-14 sm:py-18 lg:py-24"
-      style={{
-        backgroundColor: '#260d0b',
-        backgroundImage: 'radial-gradient(ellipse 70% 36% at 50% 8%, rgba(200,50,40,.16), transparent 72%), linear-gradient(90deg, #220c0b 0%, #3a100d 50%, #220c0b 100%)',
-        color: 'var(--customer-text)',
-      }}
+      className="japa-bg-rise relative overflow-hidden border-b border-white/10 py-14 text-white sm:py-18 lg:py-24"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="mb-8 flex flex-col justify-between gap-5 sm:mb-12 lg:flex-row lg:items-end lg:gap-10">
@@ -37,7 +32,7 @@ export default function PopularDishes() {
             </div>
             <h2 className="font-display text-4xl font-bold leading-tight text-white sm:text-5xl">
               {t('popular.title_pre')}
-              <span className="italic text-[#c83228]"> {t('popular.title_accent')}</span>
+              <span className="italic text-white"> {t('popular.title_accent')}</span>
             </h2>
           </div>
           <p className="max-w-2xl text-sm leading-7 text-white/65 lg:mb-1 lg:whitespace-nowrap">
@@ -58,9 +53,9 @@ export default function PopularDishes() {
                 className="group relative aspect-[4/5] overflow-hidden border shadow-[0_24px_55px_rgba(0,0,0,.38)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_70px_rgba(0,0,0,.52)]"
                 style={{
                   borderRadius: '12px',
-                  borderColor: 'rgba(200,50,40,.55)',
-                  backgroundColor: '#2c0d0a',
-                  backgroundImage: 'radial-gradient(ellipse at 50% 25%, rgba(200,50,40,.25) 0%, transparent 46%), linear-gradient(155deg, #5a2118 0%, #35110e 48%, #1b0807 100%)',
+                  borderColor: 'rgba(255,255,255,.16)',
+                  backgroundColor: '#0b0b0b',
+                  backgroundImage: 'radial-gradient(ellipse at 50% 25%, rgba(200,50,40,.14) 0%, transparent 48%), linear-gradient(180deg, #0b0b0b 0%, #0b0b0b 48%, #21100f 82%, #391606 100%)',
                 }}
               >
                 <div

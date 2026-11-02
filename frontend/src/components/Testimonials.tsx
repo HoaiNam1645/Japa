@@ -14,11 +14,7 @@ export default function Testimonials() {
   const { t } = useI18n()
   return (
     <section
-      className="relative overflow-hidden py-14 sm:py-18 lg:py-24"
-      style={{
-        backgroundColor: '#260d0b',
-        backgroundImage: 'radial-gradient(ellipse 65% 38% at 50% 0%, rgba(200,50,40,.17), transparent 72%), linear-gradient(90deg, #220c0b 0%, #3a100d 50%, #220c0b 100%)',
-      }}
+      className="japa-bg-dark relative overflow-hidden py-14 text-white sm:py-18 lg:py-24"
     >
       <div className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-[#c83228]/55 to-transparent" />
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#c83228]/55 to-transparent" />
@@ -34,7 +30,7 @@ export default function Testimonials() {
           </div>
           <h2 className="font-display text-4xl font-bold leading-tight text-white sm:text-5xl">
             {t('testimonials.title_pre')}
-            <span className="block italic text-[#c83228]">{t('testimonials.title_accent')}</span>
+            <span className="block italic text-white">{t('testimonials.title_accent')}</span>
           </h2>
         </div>
 

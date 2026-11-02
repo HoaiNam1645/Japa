@@ -66,7 +66,7 @@ export default function BlogIndex({ posts, initialPostSlug }: { posts: BlogPost[
   }
 
   return (
-    <div className="min-h-screen bg-[#0b0807] pb-16 pt-24 text-parchment sm:pt-28">
+    <div className="min-h-screen bg-transparent pb-16 pt-24 text-white sm:pt-28">
       <div className="mx-auto grid max-w-[1600px] items-start gap-6 px-0 py-5 sm:px-6 lg:grid-cols-[200px_minmax(0,1fr)] lg:px-8 xl:grid-cols-[210px_minmax(0,1fr)_320px] xl:gap-8">
         <aside className="sticky top-28 hidden lg:block">
           <nav className="space-y-1">
@@ -98,7 +98,7 @@ export default function BlogIndex({ posts, initialPostSlug }: { posts: BlogPost[
         <aside className="sticky top-28 hidden space-y-5 xl:block">
           <SearchField query={query} setQuery={setQuery} />
 
-          <section className="rounded-xl border border-gold/15 bg-[#15100e] p-5">
+          <section className="rounded-xl border border-white/12 bg-white/[.035] p-5">
             <div className="flex items-center justify-between"><h2 className="text-sm font-bold">{t('blog.popular')}</h2><span className="text-xs text-gold">{t('blog.all')}</span></div>
             <div className="mt-4 space-y-4">
               {posts.slice(0, 3).map((post, index) => {
@@ -108,7 +108,7 @@ export default function BlogIndex({ posts, initialPostSlug }: { posts: BlogPost[
             </div>
           </section>
 
-          <section className="overflow-hidden rounded-xl border border-gold/20 bg-[linear-gradient(145deg,#2a100c,#140c09)] p-5">
+          <section className="overflow-hidden rounded-xl border border-white/12 bg-[linear-gradient(180deg,#0b0b0b,#21100f)] p-5">
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-red-400">{t('blog.visit.eyebrow')}</p>
             <h2 className="mt-2 font-display text-2xl font-semibold">{t('blog.visit.title')}</h2>
             <Link href="/#menu" className="mt-5 inline-flex w-full justify-center rounded-full bg-red-600 px-4 py-3 text-sm font-bold text-white hover:bg-red-500">{t('blog.visit.cta')}</Link>
@@ -141,7 +141,7 @@ function SocialPost({ post }: { post: BlogPost }) {
   }
 
   return (
-    <article className="overflow-hidden border-y border-gold/15 bg-[#110d0b] sm:rounded-xl sm:border">
+    <article className="overflow-hidden border-y border-white/12 bg-[#0b0b0b] sm:rounded-xl sm:border">
       <header className="flex items-center gap-3 px-4 py-4 sm:px-5">
         <div className="rounded-full bg-[linear-gradient(135deg,#ef1c1c,#d3a047)] p-[2px]">
           <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#110d0b] bg-[#2b1711] font-display font-bold text-gold">J</div>

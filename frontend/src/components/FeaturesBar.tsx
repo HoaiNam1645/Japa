@@ -23,7 +23,7 @@ export default function FeaturesBar() {
     ? features.map(f => (f.titleKey === 'features.fast.title' ? pickupFeature : f))
     : features
   return (
-    <section className="border-y border-[#c83228]/25 py-9 sm:py-12" style={{ backgroundColor: '#120806', color: 'var(--customer-text)' }}>
+    <section className="japa-bg-dark border-y border-white/10 py-9 text-white sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
         {shown.map(({ Icon, titleKey, descKey }) => (
           <div key={titleKey} className="flex min-w-0 items-start gap-4">

@@ -39,7 +39,7 @@ function DishVisual({ item, className = '' }: { item: MenuItem; className?: stri
     <div className={`group/visual relative overflow-hidden ${className}`}>
       {isCutout && (
         <>
-          <div className="absolute inset-[10%] rounded-full bg-[radial-gradient(ellipse,rgba(191,102,52,.28),transparent_68%)] blur-2xl" />
+          <div className="absolute inset-[10%] rounded-full bg-[radial-gradient(ellipse,rgba(200,50,40,.18),transparent_68%)] blur-2xl" />
           <div className="absolute inset-x-[16%] bottom-[7%] h-[12%] rounded-full bg-black/55 blur-2xl" />
         </>
       )}

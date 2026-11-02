@@ -19,8 +19,7 @@ export default function Footer() {
 
   return (
     <footer
-      className="relative border-t border-[#c83228]/35"
-      style={{ background: 'linear-gradient(90deg, #180706 0%, #260d0b 50%, #180706 100%)' }}
+      className="japa-bg-warm relative border-t border-white/10 text-white"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-9 sm:gap-10 mb-10 sm:mb-12">
@@ -57,7 +56,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-5 font-display text-sm font-bold uppercase tracking-widest text-[#c83228]">
+            <h4 className="mb-5 font-display text-sm font-bold uppercase tracking-widest text-white">
               {t('footer.menu')}
             </h4>
             <ul className="space-y-2.5">
@@ -85,7 +84,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-5 font-display text-sm font-bold uppercase tracking-widest text-[#c83228]">
+            <h4 className="mb-5 font-display text-sm font-bold uppercase tracking-widest text-white">
               {t('footer.contact')}
             </h4>
             <ul className="space-y-3 text-sm text-white/60">

@@ -111,11 +111,11 @@ export default function WagyuExperience() {
       type="button"
       disabled={!item?.price}
       onClick={() => addDish(item)}
-      className="group inline-flex min-h-12 items-center gap-3 border border-[#c88b3c]/70 bg-black/25 px-5 text-sm font-bold text-[#f4d4ad] transition-all hover:-translate-y-0.5 hover:border-[#efb75e] hover:bg-[#d4963e] hover:text-[#170a05] disabled:cursor-wait disabled:opacity-45 sm:px-6"
+      className="group inline-flex min-h-12 items-center gap-3 border border-[#c83228]/70 bg-black/25 px-5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:border-[#c83228] hover:bg-[#c83228] disabled:cursor-wait disabled:opacity-45 sm:px-6"
       style={{ borderRadius: '3px' }}
     >
       <span>{addedId === item?.id ? copy.added : copy.add}</span>
-      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#d99a3d] text-[#170a05] transition-colors group-hover:bg-[#170a05] group-hover:text-[#f0b65c]">
+      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#c83228] text-white transition-colors group-hover:bg-white group-hover:text-[#c83228]">
         <PlusIcon className="h-4 w-4" strokeWidth={2.5} />
       </span>
     </button>
@@ -126,8 +126,8 @@ export default function WagyuExperience() {
     : '...'
 
   return (
-    <main className="wagyu-page min-h-screen overflow-hidden bg-[#050403] text-[#f3d9bd]">
-      <section className="relative flex h-[calc(100svh-42px)] min-h-[700px] items-end overflow-hidden border-b border-[#8e4f22]/35 pt-28">
+    <main className="wagyu-page menu-background min-h-screen overflow-hidden text-white">
+      <section className="relative flex h-[calc(100svh-42px)] min-h-[700px] items-end overflow-hidden border-b border-white/10 pt-28">
         <Image
           src="/menu/hero/wagyu-full-v2.webp"
           alt=""
@@ -151,15 +151,15 @@ export default function WagyuExperience() {
 
         <div className="wagyu-reveal relative z-10 mx-auto w-full max-w-5xl px-5 pb-8 text-center sm:px-8 sm:pb-12 lg:pb-14">
           <div className="mb-3 flex items-center justify-center gap-4 sm:mb-4">
-            <span className="h-px w-12 bg-[#d99a3d]/75" />
+            <span className="h-px w-12 bg-white/55" />
             <Image src={`${ASSET_ROOT}/premium-beef.webp`} alt="Premium Beef" width={92} height={92} className="h-16 w-16 sm:h-20 sm:w-20" />
-            <span className="h-px w-12 bg-[#d99a3d]/75" />
+            <span className="h-px w-12 bg-white/55" />
           </div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.32em] text-[#d99a3d] sm:tracking-[0.42em]">{copy.selection}</p>
-          <h1 className="font-display text-4xl font-bold uppercase tracking-[0.04em] text-[#f3d0ad] sm:text-6xl lg:text-7xl">
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.32em] text-white/75 sm:tracking-[0.42em]">{copy.selection}</p>
+          <h1 className="font-display text-4xl font-bold uppercase tracking-[0.04em] text-white sm:text-6xl lg:text-7xl">
             Top Blade Wagyu
           </h1>
-          <p className="mx-auto mt-4 max-w-3xl text-sm leading-6 text-[#fff4e8]/90 sm:text-base sm:leading-7">
+          <p className="mx-auto mt-4 max-w-3xl text-sm leading-6 text-white/90 sm:text-base sm:leading-7">
             {copy.intro}
           </p>
           <p className="mx-auto mt-3 hidden max-w-3xl font-serif text-sm leading-6 text-white/68 sm:block">
@@ -170,9 +170,9 @@ export default function WagyuExperience() {
 
       <section className="relative mx-auto max-w-[1380px] px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
         <div className="pointer-events-none absolute -left-48 top-1/4 h-96 w-96 rounded-full bg-[#8f2d0d]/10 blur-3xl" />
-        <div className="pointer-events-none absolute -right-52 bottom-20 h-[420px] w-[420px] rounded-full bg-[#d99a3d]/8 blur-3xl" />
+        <div className="pointer-events-none absolute -right-52 bottom-20 h-[420px] w-[420px] rounded-full bg-[#c83228]/8 blur-3xl" />
 
-        <article className="wagyu-reveal relative grid items-center gap-10 border-b border-[#9a5c2a]/25 pb-16 lg:grid-cols-[1.05fr_.95fr] lg:gap-16 lg:pb-24">
+        <article className="wagyu-reveal relative grid items-center gap-10 border-b border-white/10 pb-16 lg:grid-cols-[1.05fr_.95fr] lg:gap-16 lg:pb-24">
           <div className="relative min-h-[330px] sm:min-h-[440px] lg:min-h-[560px]">
             <div className="absolute inset-[8%_4%] bg-[radial-gradient(circle,rgba(150,44,15,.22),transparent_65%)] blur-2xl" />
             <Image
@@ -185,17 +185,17 @@ export default function WagyuExperience() {
           </div>
 
           <div className="relative lg:pr-8">
-            <span className="text-sm font-bold tracking-[0.3em] text-[#db9b43]">90.</span>
-            <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[1.08] text-[#efc79f] sm:text-5xl lg:text-6xl">
+            <span className="text-sm font-bold tracking-[0.3em] text-white/65">90.</span>
+            <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[1.08] text-white sm:text-5xl lg:text-6xl">
               {copy.steakTitle}
-              <span className="ml-3 text-lg font-normal normal-case text-[#c48b54] sm:text-2xl">200gr</span>
+              <span className="ml-3 text-lg font-normal normal-case text-white/65 sm:text-2xl">200gr</span>
             </h2>
-            <p className="mt-7 max-w-xl text-base leading-8 text-[#ead8c7]/78 sm:text-lg">
+            <p className="mt-7 max-w-xl text-base leading-8 text-white/72 sm:text-lg">
               {copy.steakDescription}
             </p>
             <p className="mt-4 font-serif text-base italic text-white/68">Wagyu A5 Steak · A5和牛ステーキ</p>
             <div className="mt-9 flex flex-wrap items-center gap-4 sm:gap-6">
-              <span className="border border-[#c88b3c]/65 bg-[#160b06] px-5 py-3 font-display text-3xl font-bold text-[#e1a34d] sm:text-4xl" style={{ borderRadius: '3px' }}>
+              <span className="border border-[#c83228]/65 bg-[#0b0b0b] px-5 py-3 font-display text-3xl font-bold text-[#c83228] sm:text-4xl" style={{ borderRadius: '3px' }}>
                 {price(steak)}
               </span>
               {addButton(steak)}
@@ -205,17 +205,17 @@ export default function WagyuExperience() {
 
         <article className="wagyu-reveal relative grid items-center gap-10 pt-16 lg:grid-cols-[.9fr_1.1fr] lg:gap-16 lg:pt-24">
           <div className="relative z-10 lg:pl-8">
-            <span className="text-sm font-bold tracking-[0.3em] text-[#db9b43]">91.</span>
-            <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[1.08] text-[#efc79f] sm:text-5xl lg:text-6xl">
+            <span className="text-sm font-bold tracking-[0.3em] text-white/65">91.</span>
+            <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[1.08] text-white sm:text-5xl lg:text-6xl">
               {copy.ribsTitle}
             </h2>
-            <p className="mt-7 max-w-xl text-base leading-8 text-[#ead8c7]/78 sm:text-lg">
+            <p className="mt-7 max-w-xl text-base leading-8 text-white/72 sm:text-lg">
               {copy.ribsDescription}
             </p>
             <p className="mt-4 font-serif text-base italic text-white/68">A5 Boneless Wagyu Short Ribs 150g</p>
             <p className="mt-1 font-serif text-base text-white/55">A5和牛骨なしカルビ 150g</p>
             <div className="mt-9 flex flex-wrap items-center gap-4 sm:gap-6">
-              <span className="border border-[#c88b3c]/65 bg-[#160b06] px-5 py-3 font-display text-3xl font-bold text-[#e1a34d] sm:text-4xl" style={{ borderRadius: '3px' }}>
+              <span className="border border-[#c83228]/65 bg-[#0b0b0b] px-5 py-3 font-display text-3xl font-bold text-[#c83228] sm:text-4xl" style={{ borderRadius: '3px' }}>
                 {price(ribs)}
               </span>
               {addButton(ribs)}
@@ -236,7 +236,7 @@ export default function WagyuExperience() {
         </article>
 
         <div className="mt-20 flex justify-center">
-          <Link href="/#menu" className="border-b border-[#d99a3d]/55 pb-1 text-sm font-bold uppercase tracking-[0.24em] text-[#dca152] transition-colors hover:text-[#ffd28b]">
+          <Link href="/#menu" className="border-b border-white/35 pb-1 text-sm font-bold uppercase tracking-[0.24em] text-white transition-colors hover:text-[#c83228]">
             {copy.explore}
           </Link>
         </div>

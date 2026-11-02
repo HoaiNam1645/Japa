@@ -46,9 +46,9 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
       className="group relative flex flex-col overflow-hidden border transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(0,0,0,.58)]"
       style={{
         borderRadius: '14px',
-        borderColor: 'rgba(218,154,61,.5)',
-        background: 'linear-gradient(160deg, #201008 0%, #120806 58%, #0d0504 100%)',
-        boxShadow: 'inset 0 1px 0 rgba(255,214,151,.08), 0 14px 35px rgba(0,0,0,.28)',
+        borderColor: 'rgba(255,255,255,.16)',
+        background: 'linear-gradient(180deg, #0b0b0b 0%, #0b0b0b 52%, #21100f 82%, #391606 100%)',
+        boxShadow: 'inset 0 1px 0 rgba(255,255,255,.06), 0 14px 35px rgba(0,0,0,.32)',
       }}
     >
       {/* Card header: identity is separated from both the image and the content. */}
@@ -69,10 +69,10 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
         className="relative m-3 mb-0 aspect-[16/9] overflow-hidden border sm:m-4 sm:mb-0"
         style={{
           borderRadius: '9px',
-          borderColor: 'rgba(218,154,61,.22)',
+          borderColor: 'rgba(255,255,255,.12)',
           background: isCutoutImage
-            ? 'radial-gradient(ellipse at 50% 20%, rgba(235,159,75,.22), transparent 43%), linear-gradient(180deg, #512611 0%, #321508 62%, #1b0b06 100%)'
-            : '#24120e',
+            ? 'radial-gradient(ellipse at 50% 20%, rgba(200,50,40,.14), transparent 43%), linear-gradient(180deg, #0b0b0b 0%, #21100f 70%, #391606 100%)'
+            : '#0b0b0b',
           boxShadow: 'inset 0 0 38px rgba(7,2,1,.36), 0 8px 22px rgba(0,0,0,.2)',
         }}
       >
@@ -81,12 +81,12 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
             <div
               className="absolute inset-0 opacity-70"
               style={{
-                backgroundImage: 'radial-gradient(circle at 20% 15%, rgba(255,205,135,.07), transparent 32%), radial-gradient(circle at 78% 38%, rgba(255,188,104,.035), transparent 36%)',
+                backgroundImage: 'radial-gradient(circle at 20% 15%, rgba(255,255,255,.055), transparent 32%), radial-gradient(circle at 78% 38%, rgba(200,50,40,.06), transparent 36%)',
               }}
             />
             <div
               className="absolute inset-0"
-              style={{ background: 'linear-gradient(90deg, rgba(20,7,3,.32), transparent 24%, transparent 76%, rgba(20,7,3,.28)), linear-gradient(180deg, rgba(255,188,104,.08), transparent 40%, rgba(10,4,2,.22))' }}
+              style={{ background: 'linear-gradient(90deg, rgba(0,0,0,.32), transparent 24%, transparent 76%, rgba(0,0,0,.28)), linear-gradient(180deg, rgba(255,255,255,.04), transparent 40%, rgba(0,0,0,.22))' }}
             />
             <div className="absolute inset-x-[15%] bottom-[4%] h-[15%] rounded-full bg-black/38 blur-xl" />
             <div className="absolute left-2 top-2 h-5 w-5 border-l border-t border-gold/30" />
@@ -167,7 +167,7 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
       {/* Purchase shelf */}
       <div
         className="mt-auto flex min-h-[74px] items-center justify-between gap-3 border-t border-gold/25 px-4 py-3.5 sm:px-5"
-        style={{ background: 'linear-gradient(90deg, rgba(7,3,2,.72), rgba(20,9,5,.88))' }}
+        style={{ background: 'linear-gradient(90deg, rgba(7,7,7,.84), rgba(33,16,15,.92))' }}
       >
         <div>
           <span className="mb-1 block text-[9px] font-bold uppercase tracking-[0.2em] text-parchment/35">

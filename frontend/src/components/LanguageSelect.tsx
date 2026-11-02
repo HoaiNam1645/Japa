@@ -58,7 +58,7 @@ export default function LanguageSelect({ className = '', compact = false }: Lang
         <div
           role="listbox"
           aria-label={t('lang.label')}
-          className="absolute right-0 top-[calc(100%+8px)] z-[120] min-w-[180px] overflow-hidden rounded-xl border border-[#c83228]/45 bg-[#260d0b] p-1.5 text-white shadow-[0_18px_45px_rgba(10,3,2,.45)]"
+          className="absolute right-0 top-[calc(100%+8px)] z-[120] min-w-[180px] overflow-hidden rounded-xl border border-white/15 bg-[#0b0b0b] p-1.5 text-white shadow-[0_18px_45px_rgba(0,0,0,.52)]"
           style={{ colorScheme: 'dark', opacity: 1, backdropFilter: 'none' }}
         >
           {LOCALES.map(item => {

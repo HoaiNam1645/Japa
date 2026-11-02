@@ -13,12 +13,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative border-t border-[#c83228]/35 py-14 sm:py-18 lg:py-24"
-      style={{
-        backgroundColor: '#260d0b',
-        backgroundImage: 'radial-gradient(ellipse 62% 34% at 50% 0%, rgba(200,50,40,.15), transparent 72%), linear-gradient(90deg, #220c0b 0%, #3a100d 50%, #220c0b 100%)',
-        color: 'var(--customer-text)',
-      }}
+      className="japa-bg-rise relative border-t border-white/10 py-14 text-white sm:py-18 lg:py-24"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-9 sm:mb-14">

@@ -9,9 +9,9 @@ export default function Hero() {
   const { t } = useI18n()
 
   return (
-    <section className="home-hero relative min-h-[calc(100svh-42px)] overflow-hidden pb-8 pt-24 sm:pb-12 sm:pt-28">
+    <section className="home-hero japa-bg-hero relative min-h-[calc(100svh-42px)] overflow-hidden pb-8 pt-24 text-white sm:pb-12 sm:pt-28">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="home-hero__frame menu-frame-shadow relative border-[3px] border-gold/55 bg-[#100b09] p-4 min-[390px]:p-5 sm:border-4 sm:p-9">
+        <div className="home-hero__frame menu-frame-shadow relative border-[3px] border-white/25 bg-[#0b0b0b] p-4 min-[390px]:p-5 sm:border-4 sm:p-9">
           <div className="pointer-events-none absolute inset-2 border border-gold/30" />
 
           {[
@@ -45,7 +45,7 @@ export default function Hero() {
                 <span className="home-hero__title-main block font-display text-5xl min-[390px]:text-6xl font-semibold tracking-[-0.055em] text-parchment sm:text-8xl lg:text-[8rem]">
                   JAPA
                 </span>
-                <span className="home-hero__title-sub mt-4 block text-sm font-bold uppercase tracking-[0.5em] text-amber sm:mt-5 sm:text-base lg:mt-6">
+                <span className="home-hero__title-sub mt-4 block text-sm font-bold uppercase tracking-[0.5em] text-white sm:mt-5 sm:text-base lg:mt-6">
                   Restaurant
                 </span>
               </h1>

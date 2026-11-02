@@ -34,7 +34,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-[#0b0706]">
+      <main className="menu-background min-h-screen text-white">
         <BlogIndex posts={posts} initialPostSlug={post} />
       </main>
       <Footer />
