@@ -55,8 +55,8 @@ export default function PopularDishes() {
                 style={{
                   borderRadius: '12px',
                   borderColor: 'rgba(255,255,255,.16)',
-                  backgroundColor: '#0b0b0b',
-                  backgroundImage: 'radial-gradient(ellipse at 50% 25%, rgba(255,255,255,.055) 0%, transparent 48%), linear-gradient(180deg, #0b0b0b 0%, #0b0b0b 66%, #21100f 88%, #391606 100%)',
+                  backgroundColor: '#070707',
+                  backgroundImage: 'radial-gradient(ellipse at 50% 25%, rgba(255,255,255,.045) 0%, transparent 48%), linear-gradient(180deg, #070707 0%, #070707 72%, #0b0b0b 100%)',
                 }}
               >
                 <div
@@ -78,7 +78,7 @@ export default function PopularDishes() {
                   />
                 )}
 
-                <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,transparent_0%,transparent_54%,rgba(11,11,11,.38)_64%,rgba(33,16,15,.78)_82%,rgba(57,22,6,.92)_100%)]" />
+                <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,transparent_0%,transparent_54%,rgba(7,7,7,.38)_64%,rgba(7,7,7,.82)_82%,#070707_100%)]" />
                 <div className="absolute inset-x-0 bottom-0 z-10 h-px bg-gradient-to-r from-transparent via-[#c83228]/70 to-transparent" />
 
                 <div className="absolute left-4 top-4 z-20">
