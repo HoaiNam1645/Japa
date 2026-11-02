@@ -152,7 +152,14 @@ html:has(body [data-admin-shell]) {
 
 /* JAPA storefront section palette, derived from the printed menu background. */
 .japa-bg-hero {
-  background: linear-gradient(180deg, #070707 0%, #070707 72%, #0b0b0b 100%);
+  background: linear-gradient(
+    180deg,
+    #070707 0%,
+    #070707 45%,
+    #0b0b0b 65%,
+    #21100f 85%,
+    #391606 100%
+  );
 }
 
 .japa-bg-dark {
@@ -173,6 +180,18 @@ html:has(body [data-admin-shell]) {
 
 .menu-background {
   background: linear-gradient(180deg, #070707 0%, #070707 45%, #0b0b0b 65%, #21100f 85%, #391606 100%);
+}
+
+/* Keep dish imagery on neutral black; the printed-menu warmth only closes the section. */
+.menu-storefront-background {
+  background: linear-gradient(
+    180deg,
+    #070707 0%,
+    #070707 78%,
+    #0b0b0b 88%,
+    #21100f 96%,
+    #391606 100%
+  );
 }
 
 /* Theme artwork is decorative and kept outside component markup. */

@@ -105,12 +105,14 @@ export default function NormalizedDishImage({
   sizes,
   className = '',
   normalize = true,
+  scaleMultiplier = 1,
 }: {
   src: string
   alt: string
   sizes: string
   className?: string
   normalize?: boolean
+  scaleMultiplier?: number
 }) {
   const [placement, setPlacement] = useState<ImagePlacement>(() => placementCache.get(src) ?? DEFAULT_PLACEMENT)
 
@@ -128,7 +130,7 @@ export default function NormalizedDishImage({
         setPlacement(next)
       }}
       style={normalize ? {
-        transform: `translate(${placement.x}%, ${placement.y}%) scale(${placement.scale})`,
+        transform: `translate(${placement.x}%, ${placement.y}%) scale(${placement.scale * scaleMultiplier})`,
         transformOrigin: 'center',
       } : undefined}
     />

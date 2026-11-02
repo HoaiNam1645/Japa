@@ -113,7 +113,7 @@ export default function MenuSection() {
   return (
     <section
       id="menu"
-      className="menu-background relative overflow-hidden text-white"
+      className="menu-storefront-background relative overflow-hidden text-white"
       style={{
         color: 'var(--customer-text)',
       }}

@@ -6,7 +6,7 @@ import { STORE_FALLBACK, telHref } from '@/config/store'
 import { ArrowRightIcon, MapPinIcon, PhoneIcon } from './Icons'
 
 export default function Hero() {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
 
   return (
     <section className="home-hero japa-bg-hero relative min-h-[calc(100svh-42px)] overflow-hidden pb-8 pt-24 text-white sm:pb-12 sm:pt-28">
@@ -34,11 +34,13 @@ export default function Hero() {
           <div className="home-hero__grid relative grid min-w-0 items-center gap-7 sm:gap-9 lg:grid-cols-[1.04fr_0.88fr] lg:gap-12">
             <div className="home-hero__copy min-w-0 px-1 py-2 text-center sm:px-4 sm:py-3 lg:px-7 lg:text-left">
               <div className="home-hero__eyebrow mb-4 flex items-center justify-center gap-3 sm:mb-6 sm:gap-4 lg:justify-start">
-                <span className="text-xs font-semibold uppercase tracking-[0.34em] text-gold">
-                  {t('hero.menu_label')}
+                <span className="text-xs font-semibold uppercase tracking-[0.34em] text-[#c83228]">
+                  {locale === 'vi' ? (
+                    <>Văn hóa ẩm thực Nhật Bản</>
+                  ) : t('hero.menu_label')}
                 </span>
-                <span className="h-px w-12 bg-gold/45" />
-                <span className="text-sm tracking-[0.28em] text-parchment/50">日本料理</span>
+                <span className="h-px w-12 bg-[#c83228]/55" />
+                <span className="text-sm tracking-[0.28em] text-white/50">日本料理</span>
               </div>
 
               <h1 className="leading-none">
