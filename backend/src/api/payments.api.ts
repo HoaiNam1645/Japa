@@ -109,7 +109,8 @@ export async function payosWebhook(req: Request, res: Response) {
     }
 
     const expectedAmount = paymentAmountVnd(Number(order.total), order.currency)
-    if (receivedAmount + env.PAYOS_AMOUNT_TOLERANCE_VND < expectedAmount) {
+    // Exact match only: under- or over-payment never auto-settles; admin is notified.
+    if (receivedAmount !== expectedAmount) {
       return { outcome: 'amount_mismatch' as const, order, expectedAmount }
     }
 
@@ -268,7 +269,8 @@ export async function sepayWebhook(req: Request, res: Response) {
     }
 
     const expectedAmount = paymentAmountVnd(Number(order.total), order.currency)
-    if (receivedAmount + env.SEPAY_AMOUNT_TOLERANCE_VND < expectedAmount) {
+    // Exact match only: under- or over-payment never auto-settles; admin is notified.
+    if (receivedAmount !== expectedAmount) {
       return { outcome: 'amount_mismatch' as const, order, expectedAmount }
     }
 

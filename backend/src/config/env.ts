@@ -45,7 +45,6 @@ const schema = z.object({
   PAYOS_API_KEY:            z.string().default(''),
   PAYOS_CHECKSUM_KEY:       z.string().default(''),
   PAYOS_WEBHOOK_URL:        z.string().default(''),
-  PAYOS_AMOUNT_TOLERANCE_VND: z.coerce.number().min(0).default(0),
 
   // ----- SePay / VietQR (kept as a fallback) -----
   SEPAY_WEBHOOK_API_KEY:     z.string().default(''),
@@ -54,7 +53,6 @@ const schema = z.object({
   SEPAY_ACCOUNT_NUMBER:      z.string().default(''),
   SEPAY_ACCOUNT_NAME:        z.string().default(''),
   SEPAY_VND_PER_EUR:         z.coerce.number().positive().default(27_000),
-  SEPAY_AMOUNT_TOLERANCE_VND: z.coerce.number().min(0).default(0),
 
   // Anti-spam disposable email
   // Custom blacklist domains, ngăn cách dấu phẩy (vd "anawebs.com,foo.com")
