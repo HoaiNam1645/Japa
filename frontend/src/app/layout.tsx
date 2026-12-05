@@ -6,7 +6,6 @@ import { AuthProvider } from '@/context/AuthContext'
 import { I18nProvider } from '@/i18n/I18nContext'
 import { menuCategories, restaurantInfo } from '@/data/menu'
 import { STORE_FALLBACK } from '@/config/store'
-import PromoBanner from '@/components/PromoBanner'
 import CartDrawer from '@/components/CartDrawer'
 
 const playfair = Playfair_Display({
@@ -137,7 +136,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <I18nProvider>
           <AuthProvider>
             <CartProvider>
-              <PromoBanner />
               {children}
               <CartDrawer />
             </CartProvider>

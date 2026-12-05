@@ -30,16 +30,16 @@ export default function AuthButton({
         ${
           isPrimary
             ? `
-              bg-amber text-parchment
-              shadow-[0_0_0_1px_rgba(232,101,10,0.45),0_8px_24px_-10px_rgba(232,101,10,0.55)]
-              hover:bg-[#d65a08]
-              focus:shadow-[0_0_0_1px_rgba(232,101,10,0.55),0_0_0_4px_rgba(232,101,10,0.22),0_8px_24px_-10px_rgba(232,101,10,0.55)]
+              bg-[#c83228] text-white
+              shadow-[0_0_0_1px_rgba(239,74,66,0.35),0_10px_26px_-12px_rgba(200,50,40,0.8)]
+              hover:bg-[#dc3b32]
+              focus:shadow-[0_0_0_1px_rgba(239,74,66,0.5),0_0_0_4px_rgba(200,50,40,0.2),0_10px_26px_-12px_rgba(200,50,40,0.8)]
             `
             : `
-              bg-gold/[0.06] text-gold
-              shadow-[inset_0_0_0_1px_rgba(182,122,53,0.38)]
-              hover:bg-gold/[0.14]
-              focus:shadow-[inset_0_0_0_1px_rgba(182,122,53,0.7),0_0_0_3px_rgba(182,122,53,0.1)]
+              bg-white/[0.04] text-white/85
+              shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16)]
+              hover:bg-white/[0.09] hover:text-white
+              focus:shadow-[inset_0_0_0_1px_rgba(200,50,40,0.85),0_0_0_3px_rgba(200,50,40,0.12)]
             `
         }
         ${className}

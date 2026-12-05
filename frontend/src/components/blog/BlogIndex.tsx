@@ -295,10 +295,10 @@ function PostViewer({ post, onClose }: { post: BlogPost; onClose: () => void }) 
 function Pagination({ page, totalPages, onChange }: { page: number; totalPages: number; onChange: (page: number) => void }) {
   const { t } = useI18n()
   return (
-    <nav aria-label={t('blog.pagination')} className="mx-3 flex items-center justify-center gap-2 border-t border-gold/15 px-3 pt-5 sm:mx-0">
-      <button type="button" onClick={() => onChange(page - 1)} disabled={page === 1} aria-label={t('blog.previous_page')} className="flex h-10 min-w-10 items-center justify-center rounded-lg border border-gold/20 px-3 text-sm font-semibold text-parchment transition hover:border-gold/55 hover:text-gold disabled:cursor-not-allowed disabled:opacity-30">‹</button>
-      {Array.from({ length: totalPages }, (_, index) => index + 1).map(item => <button key={item} type="button" onClick={() => onChange(item)} aria-current={item === page ? 'page' : undefined} className={`h-10 min-w-10 rounded-lg border px-3 text-sm font-bold transition ${item === page ? 'border-gold bg-gold text-[#160d08]' : 'border-gold/20 text-parchment/65 hover:border-gold/55 hover:text-gold'}`}>{item}</button>)}
-      <button type="button" onClick={() => onChange(page + 1)} disabled={page === totalPages} aria-label={t('blog.next_page')} className="flex h-10 min-w-10 items-center justify-center rounded-lg border border-gold/20 px-3 text-sm font-semibold text-parchment transition hover:border-gold/55 hover:text-gold disabled:cursor-not-allowed disabled:opacity-30">›</button>
+    <nav aria-label={t('blog.pagination')} className="mx-3 flex items-center justify-center gap-2 border-t border-white/12 bg-[#070707] px-3 pt-5 sm:mx-0">
+      <button type="button" onClick={() => onChange(page - 1)} disabled={page === 1} aria-label={t('blog.previous_page')} className="flex h-10 min-w-10 items-center justify-center rounded-lg border border-white/18 px-3 text-sm font-semibold text-white/70 transition hover:border-[#e3262e] hover:text-white disabled:cursor-not-allowed disabled:opacity-30">‹</button>
+      {Array.from({ length: totalPages }, (_, index) => index + 1).map(item => <button key={item} type="button" onClick={() => onChange(item)} aria-current={item === page ? 'page' : undefined} className={`h-10 min-w-10 rounded-lg border px-3 text-sm font-bold transition ${item === page ? 'border-white bg-white text-[#0b0b0b]' : 'border-white/18 text-white/65 hover:border-[#e3262e] hover:text-white'}`}>{item}</button>)}
+      <button type="button" onClick={() => onChange(page + 1)} disabled={page === totalPages} aria-label={t('blog.next_page')} className="flex h-10 min-w-10 items-center justify-center rounded-lg border border-white/18 px-3 text-sm font-semibold text-white/70 transition hover:border-[#e3262e] hover:text-white disabled:cursor-not-allowed disabled:opacity-30">›</button>
     </nav>
   )
 }

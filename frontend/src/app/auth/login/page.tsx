@@ -71,7 +71,7 @@ function LoginInner() {
           {t('auth.login.no_account')}{' '}
           <Link
             href="/auth/register"
-            className="font-semibold text-amber hover:text-[#d65a08] underline-offset-2 hover:underline"
+            className="font-semibold text-[#ef4a42] underline-offset-2 transition hover:text-[#ff625a] hover:underline"
           >
             {t('auth.login.create_account')}
           </Link>
@@ -99,7 +99,7 @@ function LoginInner() {
             <button
               type="button"
               onClick={() => setShowPwd(s => !s)}
-              className="text-[12px] font-medium uppercase tracking-wide text-parchment/60 hover:text-parchment transition"
+              className="text-[12px] font-medium uppercase tracking-wide text-white/55 transition hover:text-[#ef4a42]"
               aria-label={showPwd ? 'Hide password' : 'Show password'}
             >
               {showPwd ? 'HIDE' : 'SHOW'}
@@ -110,14 +110,14 @@ function LoginInner() {
         <div className="flex justify-end pt-1">
           <Link
             href="/auth/forgot"
-            className="text-[13px] text-parchment/65 hover:text-parchment transition"
+            className="text-[13px] text-white/60 transition hover:text-[#ef4a42]"
           >
             {t('auth.login.forgot')}
           </Link>
         </div>
 
         {error && (
-          <div className="rounded-lg px-3 py-2.5 bg-[#b53333]/10 text-[13px] text-[#7a2222] shadow-[inset_0_0_0_1px_rgba(181,51,51,0.22)]">
+          <div className="rounded-lg bg-[#c83228]/10 px-3 py-2.5 text-[13px] text-[#ff7770] shadow-[inset_0_0_0_1px_rgba(200,50,40,0.3)]">
             {error}
           </div>
         )}
@@ -127,11 +127,11 @@ function LoginInner() {
         </AuthButton>
 
         <div className="flex items-center gap-3 py-1">
-          <div className="flex-1 h-px bg-gold/20" />
-          <span className="text-[12px] uppercase tracking-[0.16em] text-parchment/45">
+          <div className="h-px flex-1 bg-white/[0.12]" />
+          <span className="text-[12px] uppercase tracking-[0.16em] text-white/40">
             {t('auth.login.or')}
           </span>
-          <div className="flex-1 h-px bg-gold/20" />
+          <div className="h-px flex-1 bg-white/[0.12]" />
         </div>
 
         <Link href="/" className="block">

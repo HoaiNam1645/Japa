@@ -8,6 +8,8 @@ import { useStoreSettings } from '@/lib/storeApi'
 import type { MenuItem } from '@/types'
 import { PlusIcon } from './Icons'
 import NormalizedDishImage from './NormalizedDishImage'
+import InteractiveMenuPage from './InteractiveMenuPage'
+import WagyuText from './WagyuText'
 
 type LayoutMode = 'editorial' | 'catalog' | 'plates' | 'beverages'
 
@@ -140,7 +142,7 @@ function EditorialLayout({ items, categoryView = false }: { items: MenuItem[]; c
                 JAPA · {String(item.number).padStart(2, '0')}
               </div>
               <h4 className={`font-display font-semibold leading-[1.08] text-white lg:mt-4 ${categoryView ? 'text-[26px] sm:text-4xl' : 'text-3xl sm:text-4xl'}`}>
-                {item.name}
+                <WagyuText text={item.name} />
               </h4>
               {item.description && (
                 <p className="mt-3 max-w-md text-sm leading-7 text-white/52 sm:text-base">
@@ -166,7 +168,7 @@ function CatalogLayout({ items, categoryView = false }: { items: MenuItem[]; cat
             <span>{String(item.number).padStart(2, '0')}</span>
           </div>
           <DishVisual item={item} className="aspect-[4/3]" />
-          <h4 className={`mt-4 font-display font-semibold leading-tight text-white ${categoryView ? 'text-[22px] sm:text-2xl' : 'text-2xl'}`}>{item.name}</h4>
+          <h4 className={`mt-4 font-display font-semibold leading-tight text-white ${categoryView ? 'text-[22px] sm:text-2xl' : 'text-2xl'}`}><WagyuText text={item.name} /></h4>
           {item.description && <p className="mt-2 line-clamp-2 text-sm leading-6 text-white/48">{item.description}</p>}
           <DishOrder item={item} compact categoryView={categoryView} />
         </article>
@@ -183,7 +185,7 @@ function PlatesLayout({ items, categoryView = false }: { items: MenuItem[]; cate
           <DishVisual item={item} className={`${index % 3 === 0 ? 'aspect-[16/8] lg:col-span-8' : 'aspect-[16/10]'}`} />
           <div className={`${index % 3 === 0 ? 'lg:col-span-4' : ''} mt-4 border-l border-[#c83228]/50 pl-5 lg:mt-0`}>
             <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/75">Dish {String(item.number).padStart(2, '0')}</span>
-            <h4 className={`mt-2 font-display font-semibold text-white ${categoryView ? 'text-[26px] sm:text-3xl' : 'text-3xl'}`}>{item.name}</h4>
+            <h4 className={`mt-2 font-display font-semibold text-white ${categoryView ? 'text-[26px] sm:text-3xl' : 'text-3xl'}`}><WagyuText text={item.name} /></h4>
             {item.description && <p className="mt-2 text-sm leading-7 text-white/50">{item.description}</p>}
             <DishOrder item={item} categoryView={categoryView} />
           </div>
@@ -201,7 +203,7 @@ function BeverageLayout({ items, categoryView = false }: { items: MenuItem[]; ca
           <DishVisual item={item} className="hidden aspect-square sm:block" />
           <div>
             <span className="text-[9px] font-bold uppercase tracking-[0.25em] text-white/70">No. {String(item.number).padStart(2, '0')}</span>
-            <h4 className={`mt-1 font-display font-semibold text-white ${categoryView ? 'text-[22px] sm:text-2xl' : 'text-2xl'}`}>{item.name}</h4>
+            <h4 className={`mt-1 font-display font-semibold text-white ${categoryView ? 'text-[22px] sm:text-2xl' : 'text-2xl'}`}><WagyuText text={item.name} /></h4>
             {item.description && <p className="mt-1 text-sm text-white/45">{item.description}</p>}
           </div>
           <DishOrder item={item} compact categoryView={categoryView} />
@@ -212,6 +214,7 @@ function BeverageLayout({ items, categoryView = false }: { items: MenuItem[]; ca
 }
 
 export default function MenuCategoryPresentation({ categoryId, items }: { categoryId?: string; items: MenuItem[] }) {
+  if (categoryId === 'japa-pdf-khai-vi') return <InteractiveMenuPage items={items} />
   const mode = getLayoutMode(categoryId)
   const categoryView = Boolean(categoryId)
   if (mode === 'editorial') return <EditorialLayout items={items} categoryView={categoryView} />

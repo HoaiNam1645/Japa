@@ -6,6 +6,7 @@ import { formatCurrency } from '@/lib/currency'
 import { useStoreSettings } from '@/lib/storeApi'
 import { ArrowRightIcon, FlameIcon } from './Icons'
 import NormalizedDishImage from './NormalizedDishImage'
+import WagyuText from './WagyuText'
 
 export default function PopularDishes() {
   const { t, locale } = useI18n()
@@ -91,7 +92,7 @@ export default function PopularDishes() {
                 <div className="absolute bottom-0 left-0 right-0 z-20 p-5 sm:p-6">
                   <div className="mb-2 font-mono text-xs text-white/65">#{item.number}</div>
                   <h3 className="mb-2 font-display text-xl font-bold leading-tight text-white">
-                    {item.name}
+                    <WagyuText text={item.name} />
                   </h3>
                   {item.description && (
                     <p className="mb-4 line-clamp-2 text-sm text-white/65">

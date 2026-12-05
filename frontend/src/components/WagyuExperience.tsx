@@ -11,6 +11,7 @@ import { useStoreSettings } from '@/lib/storeApi'
 import type { Locale } from '@/i18n/dictionary'
 import type { MenuItem } from '@/types'
 import { PlusIcon } from './Icons'
+import WagyuText from './WagyuText'
 
 const ASSET_ROOT = '/dishes/japa-pdf/new'
 
@@ -111,11 +112,11 @@ export default function WagyuExperience() {
       type="button"
       disabled={!item?.price}
       onClick={() => addDish(item)}
-      className="group inline-flex min-h-12 items-center gap-3 border border-[#c83228]/70 bg-black/25 px-5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:border-[#c83228] hover:bg-[#c83228] disabled:cursor-wait disabled:opacity-45 sm:px-6"
+      className="group inline-flex min-h-12 items-center gap-3 border border-[#a96f52]/75 bg-black/25 px-5 text-sm font-bold text-[#ead9cc] transition-all hover:-translate-y-0.5 hover:border-[#c58a68] hover:bg-[#7a3f2c] disabled:cursor-wait disabled:opacity-45 sm:px-6"
       style={{ borderRadius: '3px' }}
     >
       <span>{addedId === item?.id ? copy.added : copy.add}</span>
-      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#c83228] text-white transition-colors group-hover:bg-white group-hover:text-[#c83228]">
+      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#a96f52] text-[#fff8f1] transition-colors group-hover:bg-[#ead9cc] group-hover:text-[#6c3526]">
         <PlusIcon className="h-4 w-4" strokeWidth={2.5} />
       </span>
     </button>
@@ -126,8 +127,8 @@ export default function WagyuExperience() {
     : '...'
 
   return (
-    <main className="wagyu-page menu-background min-h-screen overflow-hidden text-white">
-      <section className="relative flex h-[calc(100svh-42px)] min-h-[700px] items-end overflow-hidden border-b border-white/10 pt-28">
+    <main className="wagyu-page menu-background min-h-screen overflow-hidden text-[#eadfd5]">
+      <section className="relative flex h-[100svh] min-h-[700px] items-end overflow-hidden border-b border-[#b98668]/20 pt-28">
         <Image
           src="/menu/hero/wagyu-full-v2.webp"
           alt=""
@@ -151,19 +152,19 @@ export default function WagyuExperience() {
 
         <div className="wagyu-reveal relative z-10 mx-auto w-full max-w-5xl px-5 pb-8 text-center sm:px-8 sm:pb-12 lg:pb-14">
           <div className="mb-3 flex items-center justify-center gap-4 sm:mb-4">
-            <span className="h-px w-12 bg-white/55" />
+            <span className="h-px w-12 bg-[#d5b39e]/60" />
             <Image src={`${ASSET_ROOT}/premium-beef.webp`} alt="Premium Beef" width={92} height={92} className="h-16 w-16 sm:h-20 sm:w-20" />
-            <span className="h-px w-12 bg-white/55" />
+            <span className="h-px w-12 bg-[#d5b39e]/60" />
           </div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.32em] text-[#c83228] sm:tracking-[0.42em]">{copy.selection}</p>
-          <h1 className="font-display text-4xl font-bold uppercase tracking-[0.04em] text-white sm:text-6xl lg:text-7xl">
-            Top Blade Wagyu
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.32em] text-[#c98f70] sm:tracking-[0.42em]">{copy.selection}</p>
+          <h1 className="font-display text-4xl font-bold uppercase tracking-[0.04em] text-[#d9b8a2] sm:text-6xl lg:text-7xl">
+            <WagyuText text="Top Blade Wagyu" />
           </h1>
-          <p className="mx-auto mt-4 max-w-3xl text-sm leading-6 text-white/90 sm:text-base sm:leading-7">
-            {copy.intro}
+          <p className="mx-auto mt-4 max-w-3xl text-sm leading-6 text-[#f0e5dc] sm:text-base sm:leading-7">
+            <WagyuText text={copy.intro} />
           </p>
-          <p className="mx-auto mt-3 hidden max-w-3xl font-serif text-sm leading-6 text-white/68 sm:block">
-            日本が誇る和牛の中から厳選。美しい霜降りと、とろけるような柔らかさ。肉本来の濃厚な旨みと上品な脂の甘みが広がる、至福の味わい。
+          <p className="mx-auto mt-3 hidden max-w-3xl font-serif text-sm leading-6 text-[#d8c7bb] sm:block">
+            <WagyuText text="日本が誇る和牛の中から厳選。美しい霜降りと、とろけるような柔らかさ。肉本来の濃厚な旨みと上品な脂の甘みが広がる、至福の味わい。" />
           </p>
         </div>
       </section>
@@ -172,7 +173,7 @@ export default function WagyuExperience() {
         <div className="pointer-events-none absolute -left-48 top-1/4 h-96 w-96 rounded-full bg-[#8f2d0d]/10 blur-3xl" />
         <div className="pointer-events-none absolute -right-52 bottom-20 h-[420px] w-[420px] rounded-full bg-[#c83228]/8 blur-3xl" />
 
-        <article className="wagyu-reveal relative grid items-center gap-10 border-b border-white/10 pb-16 lg:grid-cols-[1.05fr_.95fr] lg:gap-16 lg:pb-24">
+        <article className="wagyu-reveal relative grid items-center gap-10 border-b border-[#b98668]/20 pb-16 lg:grid-cols-[1.05fr_.95fr] lg:gap-16 lg:pb-24">
           <div className="relative min-h-[330px] sm:min-h-[440px] lg:min-h-[560px]">
             <div className="absolute inset-[8%_4%] bg-[radial-gradient(circle,rgba(150,44,15,.22),transparent_65%)] blur-2xl" />
             <Image
@@ -185,17 +186,17 @@ export default function WagyuExperience() {
           </div>
 
           <div className="relative lg:pr-8">
-            <span className="text-sm font-bold tracking-[0.3em] text-[#c83228]">90.</span>
-            <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[1.08] text-white sm:text-5xl lg:text-6xl">
-              {copy.steakTitle}
-              <span className="ml-3 text-lg font-normal normal-case text-white/65 sm:text-2xl">200gr</span>
+            <span className="text-sm font-bold tracking-[0.3em] text-[#c98f70]">90.</span>
+            <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[1.08] text-[#d9b8a2] sm:text-5xl lg:text-6xl">
+              <WagyuText text={copy.steakTitle} />
+              <span className="ml-3 text-lg font-normal normal-case text-[#c9ad9b] sm:text-2xl">200gr</span>
             </h2>
-            <p className="mt-7 max-w-xl text-base leading-8 text-white/72 sm:text-lg">
-              {copy.steakDescription}
+            <p className="mt-7 max-w-xl text-base leading-8 text-[#e2d4ca] sm:text-lg">
+              <WagyuText text={copy.steakDescription} />
             </p>
-            <p className="mt-4 font-serif text-base italic text-white/68">Wagyu A5 Steak · A5和牛ステーキ</p>
+            <p className="mt-4 font-serif text-base italic text-[#cdbbad]"><WagyuText text="Wagyu A5 Steak · A5和牛ステーキ" /></p>
             <div className="mt-9 flex flex-wrap items-center gap-4 sm:gap-6">
-              <span className="border border-[#c83228]/65 bg-[#0b0b0b] px-5 py-3 font-display text-3xl font-bold text-[#c83228] sm:text-4xl" style={{ borderRadius: '3px' }}>
+              <span className="border border-[#a96f52]/75 bg-[#0b0b0b] px-5 py-3 font-display text-3xl font-bold text-[#d5a588] sm:text-4xl" style={{ borderRadius: '3px' }}>
                 {price(steak)}
               </span>
               {addButton(steak)}
@@ -205,17 +206,17 @@ export default function WagyuExperience() {
 
         <article className="wagyu-reveal relative grid items-center gap-10 pt-16 lg:grid-cols-[.9fr_1.1fr] lg:gap-16 lg:pt-24">
           <div className="relative z-10 lg:pl-8">
-            <span className="text-sm font-bold tracking-[0.3em] text-[#c83228]">91.</span>
-            <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[1.08] text-white sm:text-5xl lg:text-6xl">
-              {copy.ribsTitle}
+            <span className="text-sm font-bold tracking-[0.3em] text-[#c98f70]">91.</span>
+            <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[1.08] text-[#d9b8a2] sm:text-5xl lg:text-6xl">
+              <WagyuText text={copy.ribsTitle} />
             </h2>
-            <p className="mt-7 max-w-xl text-base leading-8 text-white/72 sm:text-lg">
-              {copy.ribsDescription}
+            <p className="mt-7 max-w-xl text-base leading-8 text-[#e2d4ca] sm:text-lg">
+              <WagyuText text={copy.ribsDescription} />
             </p>
-            <p className="mt-4 font-serif text-base italic text-white/68">A5 Boneless Wagyu Short Ribs 150g</p>
-            <p className="mt-1 font-serif text-base text-white/55">A5和牛骨なしカルビ 150g</p>
+            <p className="mt-4 font-serif text-base italic text-[#cdbbad]"><WagyuText text="A5 Boneless Wagyu Short Ribs 150g" /></p>
+            <p className="mt-1 font-serif text-base text-[#bda99b]"><WagyuText text="A5和牛骨なしカルビ 150g" /></p>
             <div className="mt-9 flex flex-wrap items-center gap-4 sm:gap-6">
-              <span className="border border-[#c83228]/65 bg-[#0b0b0b] px-5 py-3 font-display text-3xl font-bold text-[#c83228] sm:text-4xl" style={{ borderRadius: '3px' }}>
+              <span className="border border-[#a96f52]/75 bg-[#0b0b0b] px-5 py-3 font-display text-3xl font-bold text-[#d5a588] sm:text-4xl" style={{ borderRadius: '3px' }}>
                 {price(ribs)}
               </span>
               {addButton(ribs)}
@@ -236,7 +237,7 @@ export default function WagyuExperience() {
         </article>
 
         <div className="mt-20 flex justify-center">
-          <Link href="/#menu" className="border-b border-white/35 pb-1 text-sm font-bold uppercase tracking-[0.24em] text-white transition-colors hover:text-[#c83228]">
+          <Link href="/#menu" className="border-b border-[#b98668]/45 pb-1 text-sm font-bold uppercase tracking-[0.24em] text-[#d9b8a2] transition-colors hover:text-[#f0d2bf]">
             {copy.explore}
           </Link>
         </div>

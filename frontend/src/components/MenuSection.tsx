@@ -1,326 +1,372 @@
 'use client'
 
-import { useRef, useState } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
-import { useMenuCategories } from '@/lib/menuApi'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { useCart } from '@/context/CartContext'
 import { useI18n } from '@/i18n/I18nContext'
-import MenuCategoryPresentation from './MenuCategoryPresentation'
+import { formatCurrency } from '@/lib/currency'
+import { useMenuCategories } from '@/lib/menuApi'
+import { useStoreSettings } from '@/lib/storeApi'
+import type { MenuCategory, MenuItem } from '@/types'
+import { ChevronRightIcon, PlusIcon, ShoppingBagIcon, XIcon } from './Icons'
+import WagyuText from './WagyuText'
 
-const ALL_CATEGORIES = '__all__'
-const ITEMS_PER_PAGE = 9
-const GROUPED_HERO_IMAGES = [
-  '/menu/hero/fish-01.webp',
-  '/menu/hero/fish-02.webp',
-  '/menu/hero/fish-03.webp',
-]
-
-const CATEGORY_ICON_PATHS = [
-  'M4 12h16M6 12a6 6 0 0 0 12 0M8 8c1-2 2-3 4-4 2 1 3 2 4 4',
-  'M4 16c3-6 6-9 9-11 1 4 3 7 7 9-4 4-9 5-16 2ZM8 18h9',
-  'M5 8c4-3 10-3 14 0v8c-4 3-10 3-14 0V8Zm0 4c4 3 10 3 14 0',
-  'M4 9h16v8H4V9Zm3-3h10l3 3H4l3-3Zm1 7h8',
-]
-
-function CategoryIcon({ index = 0 }: { index?: number }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-      <path d={CATEGORY_ICON_PATHS[index % CATEGORY_ICON_PATHS.length]} />
-    </svg>
-  )
+interface PdfPage {
+  number: number
+  categoryIds: string[]
+  src?: string
+  width?: number
+  height?: number
 }
 
-function getCategoryHero(categoryId: string, categoryIndex: number) {
-  // Wagyu is a semantic exception; all other categories rotate in stable groups of five.
-  if (categoryId === 'japa-pdf-nuong-tai-ban' || /(^|-)wagyu($|-)|(^|-)beef($|-)/.test(categoryId)) {
-    return { src: '/menu/hero/wagyu.webp', position: 'center 52%' }
-  }
+const PDF_PAGES: PdfPage[] = [
+  { number: 1, categoryIds: [], src: '/japa-menu-cover.jpg', width: 1414, height: 2000 },
+  { number: 3, categoryIds: ['japa-pdf-khai-vi'] },
+  { number: 4, categoryIds: ['japa-pdf-sashimi'] },
+  { number: 5, categoryIds: ['japa-pdf-sashimi'] },
+  { number: 6, categoryIds: ['japa-pdf-set-sashimi'] },
+  { number: 7, categoryIds: ['japa-pdf-set-sashimi'] },
+  { number: 8, categoryIds: ['japa-pdf-combo-sushi'] },
+  { number: 9, categoryIds: ['japa-pdf-bowl'] },
+  { number: 10, categoryIds: ['japa-pdf-cuon-chien', 'japa-pdf-cuon-inside'] },
+  { number: 11, categoryIds: ['japa-pdf-gunkan'] },
+  { number: 12, categoryIds: ['japa-pdf-nigiri'] },
+  { number: 13, categoryIds: ['japa-pdf-maki'] },
+  { number: 14, categoryIds: ['japa-pdf-wagyu'] },
+  { number: 15, categoryIds: ['japa-pdf-nuong-tai-ban'] },
+  { number: 16, categoryIds: ['japa-pdf-lau'] },
+  { number: 17, categoryIds: ['japa-pdf-mon-nhau'] },
+  { number: 18, categoryIds: ['japa-pdf-xien-nuong'] },
+  { number: 19, categoryIds: ['japa-pdf-salad'] },
+  { number: 20, categoryIds: ['japa-pdf-my-com'] },
+  { number: 21, categoryIds: ['japa-pdf-trang-mieng'] },
+  { number: 22, categoryIds: ['japa-pdf-cocktail', 'japa-pdf-mocktail', 'japa-pdf-tra-soda'] },
+  { number: 23, categoryIds: ['japa-pdf-bia', 'japa-pdf-nuoc-lon'] },
+  { number: 24, categoryIds: ['japa-pdf-wine', 'japa-pdf-sake'] },
+  { number: 25, categoryIds: [] },
+]
 
-  const groupIndex = Math.max(0, Math.floor(categoryIndex / 5)) % GROUPED_HERO_IMAGES.length
-  return {
-    src: GROUPED_HERO_IMAGES[groupIndex],
-    position: groupIndex === 2 ? 'center 48%' : 'center 54%',
-  }
+function pageFile(number: number) {
+  return `/menu/category-backgrounds/page-${String(number).padStart(2, '0')}.webp`
+}
+
+function pageSource(page: PdfPage) {
+  return page.src ?? pageFile(page.number)
+}
+
+function itemPrice(item: MenuItem) {
+  return item.price ?? item.variants?.[0]?.price
 }
 
 export default function MenuSection() {
-  const { t, tCategory, locale } = useI18n()
-  const menuCategories = useMenuCategories()
-  const [activeCategory, setActiveCategory] = useState(ALL_CATEGORIES)
-  const [currentPage, setCurrentPage] = useState(1)
-  const listTopRef = useRef<HTMLDivElement>(null)
+  const categories = useMenuCategories()
+  const { locale, t, tCategory } = useI18n()
+  const { store } = useStoreSettings()
+  const { addItem, closeCart, itemCount, openCart } = useCart()
+  const [mounted, setMounted] = useState(false)
+  const [orderOpen, setOrderOpen] = useState(false)
+  const [activeCategoryId, setActiveCategoryId] = useState('')
+  const [activePageIndex, setActivePageIndex] = useState(0)
+  const [zoomPage, setZoomPage] = useState<number | null>(null)
+  const [zoomScale, setZoomScale] = useState(1)
+  const [addedKey, setAddedKey] = useState('')
+  const swipeStartX = useRef<number | null>(null)
+  const didSwipe = useRef(false)
+  const pinchStartDistance = useRef<number | null>(null)
+  const pinchStartScale = useRef(1)
 
-  const preferredCategory = menuCategories.find(category => category.id === 'japa-pdf-combo-sushi')
-    ?? menuCategories[0]
-  const currentActive = activeCategory === ALL_CATEGORIES
-    ? ALL_CATEGORIES
-    : menuCategories.some(category => category.id === activeCategory)
-      ? activeCategory
-      : ALL_CATEGORIES
-  const currentCategory = currentActive === ALL_CATEGORIES
-    ? null
-    : menuCategories.find(category => category.id === currentActive)
-  const activeItems = currentActive === ALL_CATEGORIES
-    ? menuCategories
-        .flatMap(category => category.items)
-        .sort((left, right) => Number(Boolean(right.image)) - Number(Boolean(left.image)))
-    : currentCategory?.items ?? []
-  const pageCount = Math.max(1, Math.ceil(activeItems.length / ITEMS_PER_PAGE))
-  const safePage = Math.min(currentPage, pageCount)
-  const visibleItems = activeItems.slice((safePage - 1) * ITEMS_PER_PAGE, safePage * ITEMS_PER_PAGE)
-  const sectionTitle = currentCategory
-    ? tCategory(currentCategory.id, currentCategory.name)
-    : t('menu.title')
-  const heroCategory = currentCategory ?? preferredCategory
-  const heroCategoryIndex = Math.max(0, menuCategories.findIndex(category => category.id === heroCategory?.id))
-  const hero = getCategoryHero(heroCategory?.id ?? '', heroCategoryIndex)
+  const categoriesById = useMemo(
+    () => new Map(categories.map(category => [category.id, category])),
+    [categories],
+  )
+  const activeCategory = categoriesById.get(activeCategoryId) ?? categories[0]
+  const currency = store?.currency ?? 'VND'
 
-  function selectCategory(categoryId: string) {
-    setActiveCategory(categoryId)
-    setCurrentPage(1)
+  useEffect(() => setMounted(true), [])
+
+  useEffect(() => {
+    if (!orderOpen && zoomPage === null) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOrderOpen(false)
+        setZoomPage(null)
+      }
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [orderOpen, zoomPage])
+
+  useEffect(() => {
+    const navigate = (event: KeyboardEvent) => {
+      if (orderOpen || zoomPage !== null) return
+      if (event.key === 'ArrowLeft') setActivePageIndex(current => Math.max(0, current - 1))
+      if (event.key === 'ArrowRight') setActivePageIndex(current => Math.min(PDF_PAGES.length - 1, current + 1))
+    }
+    window.addEventListener('keydown', navigate)
+    return () => window.removeEventListener('keydown', navigate)
+  }, [orderOpen, zoomPage])
+
+  const activePage = PDF_PAGES[activePageIndex]
+
+  function showPreviousPage() {
+    setActivePageIndex(current => Math.max(0, current - 1))
   }
 
-  function selectPage(page: number) {
-    setCurrentPage(Math.max(1, Math.min(pageCount, page)))
-    window.requestAnimationFrame(() => {
-      const headerOffset = 150
-      const top = (listTopRef.current?.getBoundingClientRect().top ?? 0) + window.scrollY - headerOffset
-      window.scrollTo({ top, behavior: 'smooth' })
+  function showNextPage() {
+    setActivePageIndex(current => Math.min(PDF_PAGES.length - 1, current + 1))
+  }
+
+  function openZoom(pageNumber: number) {
+    setZoomScale(1)
+    setZoomPage(pageNumber)
+  }
+
+  function touchDistance(touches: React.TouchList) {
+    const x = touches[0].clientX - touches[1].clientX
+    const y = touches[0].clientY - touches[1].clientY
+    return Math.hypot(x, y)
+  }
+
+  function openOrderForm(categoryIds: string[]) {
+    const firstAvailable = categoryIds.find(id => categoriesById.has(id)) ?? categories[0]?.id ?? ''
+    setActiveCategoryId(firstAvailable)
+    setAddedKey('')
+    setOrderOpen(true)
+  }
+
+  async function addDish(item: MenuItem, variantIndex?: number) {
+    const variant = variantIndex === undefined ? undefined : item.variants?.[variantIndex]
+    const price = variant?.price ?? item.price
+    if (!price) return
+    const key = `${item.id}:${variant?.valueId ?? variantIndex ?? 'base'}`
+    await addItem({
+      menuItemId: item.id,
+      name: item.name,
+      variantLabel: variant?.label,
+      price,
+      quantity: 1,
+      image: item.image,
+      dishId: item.dishId,
+      optionId: variant ? item.optionId : undefined,
+      valueId: variant?.valueId,
     })
+    closeCart()
+    setAddedKey(key)
+    window.setTimeout(() => setAddedKey(current => current === key ? '' : current), 1200)
   }
 
-  const paginationLabels = {
-    previous: ({ vi: 'Trước', de: 'Zurück', en: 'Previous', ru: 'Назад', zh: '上一页', ja: '前へ' } as const)[locale],
-    next: ({ vi: 'Sau', de: 'Weiter', en: 'Next', ru: 'Далее', zh: '下一页', ja: '次へ' } as const)[locale],
-    page: ({ vi: 'Trang', de: 'Seite', en: 'Page', ru: 'Страница', zh: '页', ja: 'ページ' } as const)[locale],
+  function categoryNames(page: PdfPage) {
+    const mapped = page.categoryIds
+      .map(id => categoriesById.get(id))
+      .filter((category): category is MenuCategory => Boolean(category))
+      .map(category => tCategory(category.id, category.name))
+    return mapped.length > 0 ? mapped.join(' · ') : t('xp.menu.all')
   }
-  const exploreLabel = ({
-    vi: 'Khám phá thực đơn',
-    de: 'Menü entdecken',
-    en: 'Explore the menu',
-    ru: 'Открыть меню',
-    zh: '探索菜单',
-    ja: 'メニューを見る',
-  } as const)[locale]
-  const paginationItems: Array<number | 'ellipsis-left' | 'ellipsis-right'> = pageCount <= 7
-    ? Array.from({ length: pageCount }, (_, index) => index + 1)
-    : safePage <= 4
-      ? [1, 2, 3, 4, 5, 'ellipsis-right', pageCount]
-      : safePage >= pageCount - 3
-        ? [1, 'ellipsis-left', pageCount - 4, pageCount - 3, pageCount - 2, pageCount - 1, pageCount]
-        : [1, 'ellipsis-left', safePage - 1, safePage, safePage + 1, 'ellipsis-right', pageCount]
 
   return (
-    <section
-      id="menu"
-      className="menu-storefront-background relative overflow-hidden text-white"
-      style={{
-        color: 'var(--customer-text)',
-      }}
-    >
-      <div className="relative min-h-[470px] overflow-hidden border-y border-[#c83228]/40 sm:min-h-[520px] lg:min-h-[570px]">
-        <div className="absolute inset-y-0 left-0 hidden w-[50%] sm:block lg:w-[44%]">
-          <Image
-            src="/menu/hero/cherry-zen-still-life.webp"
-            alt=""
-            fill
-            priority
-            sizes="(min-width: 1024px) 44vw, 58vw"
-            className="object-cover object-left"
-            style={{
-              filter: 'brightness(1.22) saturate(1.2) contrast(1.05)',
-              WebkitMaskImage: 'linear-gradient(90deg, #000 0%, #000 62%, transparent 100%)',
-              maskImage: 'linear-gradient(90deg, #000 0%, #000 62%, transparent 100%)',
-            }}
-          />
-        </div>
-        <div className="absolute inset-0 sm:hidden">
-          <Image
-            key={`mobile-${hero.src}`}
-            src={hero.src}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[58%_center]"
-          />
-        </div>
-        <div
-          className="absolute inset-y-0 right-0 hidden w-[76%] sm:block lg:w-[66%]"
-          style={{ WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, rgba(0,0,0,.48) 14%, #000 31%)', maskImage: 'linear-gradient(90deg, transparent 0%, rgba(0,0,0,.48) 14%, #000 31%)' }}
-        >
-          <Image
-            key={hero.src}
-            src={hero.src}
-            alt=""
-            fill
-            priority
-            sizes="(min-width: 1024px) 66vw, 86vw"
-            className="object-cover"
-            style={{ objectPosition: hero.position }}
-          />
-        </div>
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,5,4,.86)_0%,rgba(10,5,4,.72)_45%,rgba(10,5,4,.3)_78%,rgba(10,5,4,.12)_100%)] sm:hidden" />
-        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(12,6,4,.46)_0%,rgba(12,6,4,.7)_18%,rgba(13,7,5,.6)_36%,rgba(10,5,4,.12)_58%,transparent_78%)] sm:block" />
-        <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(8,4,3,.62)_0%,transparent_28%,rgba(8,4,3,.08)_100%)]" />
-        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'repeating-linear-gradient(125deg, transparent 0, transparent 34px, rgba(255,255,255,.055) 35px, transparent 36px)' }} />
-
-        <div className="relative mx-auto flex min-h-[470px] max-w-[1920px] items-center px-5 py-16 sm:min-h-[520px] sm:px-10 lg:min-h-[570px] lg:px-20 xl:px-28">
-          <div className="relative z-10 w-full min-w-0 max-w-[590px] sm:pl-12 lg:pl-24">
-            <div className="mb-6 flex items-center gap-4">
-              <span className="h-px w-12 bg-[#c83228]" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.42em] text-white/80 sm:text-xs">{t('menu.eyebrow')}</span>
+    <section className="yen-surface min-h-screen bg-[#070707] text-white">
+      <div className="mx-auto max-w-[900px]">
+          <article className="border-b border-white/12 bg-black">
+            <div className="flex items-center justify-between border-b border-white/8 px-4 py-3 text-[11px] uppercase tracking-[0.16em] text-white/48 sm:px-5">
+              <span>JAPA Menu</span>
+              <span className="flex items-center gap-3">
+                <span className="normal-case tracking-normal text-white/60">{t('xp.menu.zoom_hint')}</span>
+                <span>{activePageIndex + 1}/{PDF_PAGES.length}</span>
+              </span>
             </div>
-            <h2 className="max-w-[10ch] font-display text-[43px] font-semibold leading-[1.04] text-white sm:text-6xl lg:text-7xl xl:text-[82px]">
-              {t('menu.title')}
-            </h2>
-            <p className="mt-6 max-w-lg text-sm leading-7 text-white/70 sm:text-base sm:leading-8">
-              {t('menu.subtitle')}
-            </p>
-            <a href="#menu-list" className="group mt-7 inline-flex items-center gap-3 border-b border-[#c83228] pb-2 text-sm font-semibold text-white transition-colors hover:text-white/75 sm:mt-9">
-              {exploreLabel}
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#c83228] text-white transition-transform group-hover:translate-x-1">→</span>
-            </a>
-          </div>
 
-          <div className="pointer-events-none absolute left-5 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-3 text-white/70 xl:flex">
-            <span className="[writing-mode:vertical-rl] font-display text-base tracking-[0.32em]">日本の味</span>
-            <span className="border border-red-700/80 px-1.5 py-2 text-[9px] font-bold leading-none text-red-500">JAPA</span>
-          </div>
-        </div>
-      </div>
-
-      <div className="relative border-b border-white/10 bg-black/35 shadow-[0_-18px_55px_rgba(0,0,0,.45)] backdrop-blur-sm">
-        <div className="pointer-events-none absolute inset-0 opacity-25" style={{ backgroundImage: 'linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent)' }} />
-        <div className="relative mx-auto flex max-w-[1600px] gap-3 overflow-x-auto px-4 py-5 scrollbar-hide sm:px-8 sm:py-6">
-          <button
-            onClick={() => selectCategory(ALL_CATEGORIES)}
-            className="flex min-h-12 flex-shrink-0 items-center gap-2.5 whitespace-nowrap border px-5 font-sans text-[13px] font-semibold uppercase tracking-[0.045em] shadow-sm transition-all hover:-translate-y-px hover:brightness-110 sm:px-6 sm:text-sm"
-            style={currentActive === ALL_CATEGORIES ? {
-              borderRadius: '999px', backgroundColor: '#c83228', borderColor: '#c83228', color: '#fff8f2', boxShadow: '0 6px 18px rgba(200,50,40,.25)',
-            } : {
-              borderRadius: '999px', background: 'rgba(255,255,255,.035)', borderColor: 'rgba(200,50,40,.58)', color: 'rgba(255,255,255,.86)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,.05), 0 5px 14px rgba(0,0,0,.22)',
-            }}
-          >
-            <CategoryIcon />
-            {locale === 'vi' ? 'Tất cả' : 'All'}
-            <span className="text-[11px] font-semibold opacity-55">{menuCategories.reduce((total, category) => total + category.items.length, 0)}</span>
-          </button>
-          {menuCategories.map((category, categoryIndex) => {
-            const categoryClass = 'flex min-h-12 flex-shrink-0 items-center gap-2.5 whitespace-nowrap border px-5 font-sans text-[13px] font-semibold uppercase tracking-[0.045em] shadow-sm transition-all hover:-translate-y-px hover:brightness-110 sm:px-6 sm:text-sm'
-            const categoryStyle = currentActive === category.id ? {
-              borderRadius: '999px', backgroundColor: '#c83228', borderColor: '#c83228', color: '#fff8f2', boxShadow: '0 6px 18px rgba(200,50,40,.25)',
-            } : {
-              borderRadius: '999px', background: 'rgba(255,255,255,.035)', borderColor: 'rgba(200,50,40,.58)', color: 'rgba(255,255,255,.86)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,.05), 0 5px 14px rgba(0,0,0,.22)',
-            }
-            const content = <><CategoryIcon index={categoryIndex + 1} />{tCategory(category.id, category.name)}<span className="text-[11px] font-semibold tracking-normal opacity-55">{category.items.length}</span></>
-
-            return category.id === 'japa-pdf-wagyu' ? (
-              <Link key={category.id} href="/wagyu" className={categoryClass} style={categoryStyle}>{content}</Link>
-            ) : (
-              <button key={category.id} onClick={() => selectCategory(category.id)} className={categoryClass} style={categoryStyle}>{content}</button>
-            )
-          })}
-        </div>
-      </div>
-
-      <div id="menu-list" ref={listTopRef} className="relative mx-auto max-w-7xl scroll-mt-40 px-4 py-10 sm:px-6 sm:py-14">
-        <div
-          className="pointer-events-none absolute bottom-0 left-1/2 top-0 w-screen -translate-x-1/2"
-          style={{
-            background: 'radial-gradient(ellipse 78% 20% at 24% 0%, rgba(255,255,255,.035), transparent 72%)',
-          }}
-        />
-        <div
-          className="pointer-events-none absolute bottom-0 left-1/2 top-0 w-screen -translate-x-1/2 opacity-30"
-          style={{
-            backgroundImage: 'repeating-linear-gradient(115deg, transparent 0, transparent 48px, rgba(255,255,255,.025) 49px, transparent 50px)',
-          }}
-        />
-        <div
-          className="pointer-events-none absolute -left-5 top-3 h-44 w-64 opacity-20"
-          style={{
-            backgroundImage: 'radial-gradient(circle at 50% 100%, transparent 0 17px, rgba(255,255,255,.28) 18px 19px, transparent 20px 24px, rgba(255,255,255,.16) 25px 26px, transparent 27px), radial-gradient(circle at 50% 100%, transparent 0 17px, rgba(255,255,255,.28) 18px 19px, transparent 20px 24px, rgba(255,255,255,.16) 25px 26px, transparent 27px)',
-            backgroundPosition: '0 0, 32px 16px',
-            backgroundSize: '64px 32px',
-            WebkitMaskImage: 'linear-gradient(135deg, #000 0%, rgba(0,0,0,.7) 45%, transparent 82%)',
-            maskImage: 'linear-gradient(135deg, #000 0%, rgba(0,0,0,.7) 45%, transparent 82%)',
-          }}
-        />
-        <div
-          className="pointer-events-none absolute -right-5 bottom-3 h-40 w-60 opacity-15"
-          style={{
-            backgroundImage: 'radial-gradient(circle at 50% 100%, transparent 0 17px, rgba(255,255,255,.28) 18px 19px, transparent 20px 24px, rgba(255,255,255,.16) 25px 26px, transparent 27px), radial-gradient(circle at 50% 100%, transparent 0 17px, rgba(255,255,255,.28) 18px 19px, transparent 20px 24px, rgba(255,255,255,.16) 25px 26px, transparent 27px)',
-            backgroundPosition: '0 0, 32px 16px',
-            backgroundSize: '64px 32px',
-            WebkitMaskImage: 'linear-gradient(315deg, #000 0%, rgba(0,0,0,.65) 42%, transparent 82%)',
-            maskImage: 'linear-gradient(315deg, #000 0%, rgba(0,0,0,.65) 42%, transparent 82%)',
-          }}
-        />
-        <div className="relative mb-6 flex items-end justify-between gap-4 sm:mb-8">
-          <div>
-            <div className="mb-2 flex items-center gap-4">
-              <span className="h-px w-10 bg-[#c83228]" />
-              <h3
-                className="font-display text-3xl font-semibold sm:text-4xl"
-                style={{ color: '#fff', textShadow: '0 2px 16px rgba(255,255,255,.08)' }}
-              >
-                {sectionTitle}
-              </h3>
-            </div>
-            <p className="pl-14 text-sm text-white/55">{activeItems.length} {t('cart.items_count')}</p>
-          </div>
-          <span className="hidden shrink-0 text-sm font-semibold text-white/75 sm:block">
-            {paginationLabels.page} {safePage}/{pageCount}
-          </span>
-        </div>
-
-        <div className="relative">
-          <MenuCategoryPresentation categoryId={currentCategory?.id} items={visibleItems} />
-        </div>
-
-        <nav aria-label="Pagination" className="relative mt-10 flex flex-wrap items-center justify-center gap-2 sm:mt-14">
-          <button
-            type="button"
-            onClick={() => selectPage(safePage - 1)}
-            disabled={safePage === 1}
-            className="inline-flex min-h-11 items-center justify-center border border-[#c83228]/55 px-4 text-sm font-semibold text-white/80 transition-colors hover:border-[#c83228] hover:bg-[#c83228] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
-            style={{ borderRadius: '6px' }}
-          >
-            <span className="mr-2" aria-hidden="true">←</span>{paginationLabels.previous}
-          </button>
-
-          {paginationItems.map(item => typeof item === 'number' ? (
+            <div
+              className="relative flex touch-pan-y items-center justify-center overflow-hidden bg-black"
+              onTouchStart={event => {
+                didSwipe.current = false
+                swipeStartX.current = event.touches[0]?.clientX ?? null
+              }}
+              onTouchEnd={event => {
+                if (swipeStartX.current === null) return
+                const delta = (event.changedTouches[0]?.clientX ?? swipeStartX.current) - swipeStartX.current
+                if (Math.abs(delta) > 55) didSwipe.current = true
+                if (delta > 55) showPreviousPage()
+                if (delta < -55) showNextPage()
+                swipeStartX.current = null
+              }}
+            >
               <button
-                key={item}
                 type="button"
-                onClick={() => selectPage(item)}
-                aria-current={safePage === item ? 'page' : undefined}
-                aria-label={`${paginationLabels.page} ${item}`}
-                className="inline-flex h-11 min-w-11 items-center justify-center border px-3 text-sm font-bold transition-colors"
-                style={safePage === item ? {
-                  borderRadius: '6px', backgroundColor: '#c83228', borderColor: '#c83228', color: '#fff8f2', boxShadow: '0 5px 16px rgba(200,50,40,.2)',
-                } : {
-                  borderRadius: '6px', backgroundColor: 'rgba(255,255,255,.035)', borderColor: 'rgba(200,50,40,.48)', color: 'rgba(255,255,255,.78)',
+                onClick={() => {
+                  if (!didSwipe.current) openZoom(activePage.number)
+                  didSwipe.current = false
                 }}
+                className="block w-full cursor-zoom-in text-left focus-visible:outline-offset-[-3px]"
+                aria-label={`${t('xp.menu.zoom_page')} ${activePageIndex + 1}`}
               >
-                {item}
+                <Image
+                  key={activePage.number}
+                  src={pageSource(activePage)}
+                  alt={`Trang ${activePageIndex + 1} thực đơn JAPA — ${categoryNames(activePage)}`}
+                  width={activePage.width ?? 1787}
+                  height={activePage.height ?? 2527}
+                  sizes="(max-width: 900px) 100vw, 900px"
+                  className="h-auto w-full"
+                  priority
+                />
               </button>
-            ) : (
-              <span key={item} className="inline-flex h-11 min-w-7 items-center justify-center text-white/55" aria-hidden="true">•••</span>
-            ))}
 
-          <button
-            type="button"
-            onClick={() => selectPage(safePage + 1)}
-            disabled={safePage === pageCount}
-            className="inline-flex min-h-11 items-center justify-center border border-[#c83228]/55 px-4 text-sm font-semibold text-white/80 transition-colors hover:border-[#c83228] hover:bg-[#c83228] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
-            style={{ borderRadius: '6px' }}
-          >
-            {paginationLabels.next}<span className="ml-2" aria-hidden="true">→</span>
-          </button>
-        </nav>
+              <button type="button" onClick={showPreviousPage} disabled={activePageIndex === 0} className="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-sm transition hover:bg-[#c83228] disabled:pointer-events-none disabled:opacity-20 sm:left-4" aria-label="Previous page">
+                <ChevronRightIcon className="h-5 w-5 rotate-180" />
+              </button>
+              <button type="button" onClick={showNextPage} disabled={activePageIndex === PDF_PAGES.length - 1} className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-sm transition hover:bg-[#c83228] disabled:pointer-events-none disabled:opacity-20 sm:right-4" aria-label="Next page">
+                <ChevronRightIcon className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between gap-4 bg-[#101010] px-4 py-4 sm:px-6 sm:py-5">
+              <div className="min-w-0">
+                <p className="truncate text-sm font-bold text-white"><WagyuText text={categoryNames(activePage)} /></p>
+                <p className="mt-1 text-xs text-white/48">{t('xp.menu.live_price')}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => openOrderForm(activePage.categoryIds)}
+                disabled={categories.length === 0}
+                className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-[#e31c25] px-5 text-sm font-bold text-white transition hover:bg-[#c81720] disabled:opacity-40"
+              >
+                <PlusIcon className="h-4 w-4" strokeWidth={2.4} />
+                {t('xp.menu.order')}
+              </button>
+            </div>
+          </article>
       </div>
+
+      {mounted && orderOpen && createPortal(
+        <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/78 sm:items-center sm:p-5" onMouseDown={() => setOrderOpen(false)}>
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('xp.menu.form_label')}
+            className="flex max-h-[88svh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[24px] border border-white/12 bg-[#111] shadow-[0_30px_100px_rgba(0,0,0,.8)] sm:max-h-[82svh] sm:rounded-[20px]"
+            onMouseDown={event => event.stopPropagation()}
+          >
+            <div className="shrink-0 border-b border-white/10 px-5 pb-4 pt-5 sm:px-6">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="yen-kicker">{t('xp.menu.online_order')}</p>
+                  <h2 className="yen-display mt-1 text-3xl text-white">{t('xp.menu.choose')}</h2>
+                </div>
+                <button type="button" onClick={() => setOrderOpen(false)} className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/75 hover:border-[#e31c25] hover:text-white" aria-label={t('xp.menu.close_form')}>
+                  <XIcon className="h-5 w-5" />
+                </button>
+              </div>
+
+              <label className="mt-4 block text-xs font-bold uppercase tracking-[0.12em] text-white/55" htmlFor="pdf-order-category">{t('xp.menu.category')}</label>
+              <select
+                id="pdf-order-category"
+                value={activeCategory?.id ?? ''}
+                onChange={event => setActiveCategoryId(event.target.value)}
+                className={`mt-2 min-h-12 w-full appearance-none rounded-lg border border-white/16 bg-[#080808] px-4 text-sm font-bold outline-none focus:border-[#e31c25] ${activeCategory?.id.includes('wagyu') ? 'text-[var(--wagyu-accent)]' : 'text-white'}`}
+              >
+                {categories.map(category => (
+                  <option key={category.id} value={category.id} className={category.id.includes('wagyu') ? 'text-[var(--wagyu-accent)]' : 'text-white'}>{tCategory(category.id, category.name)} · {category.items.length} {t('xp.menu.items')}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="min-h-0 flex-1 overflow-y-auto px-5 py-2 sm:px-6">
+              {activeCategory?.items.map(item => item.variants && item.variants.length > 0 ? (
+                <div key={item.id} className="border-b border-white/10 py-4">
+                  <p className="mb-2 text-sm font-bold text-white"><WagyuText text={item.name} /></p>
+                  <div className="space-y-1">
+                    {item.variants.map((variant, variantIndex) => {
+                      const key = `${item.id}:${variant.valueId ?? variantIndex}`
+                      return (
+                        <button key={key} type="button" onClick={() => addDish(item, variantIndex)} className="flex min-h-11 w-full items-center justify-between gap-4 px-2 text-left transition hover:bg-white/[.05]">
+                          <span className="text-sm text-white/65">{variant.label}</span>
+                          <span className="flex shrink-0 items-center gap-3">
+                            <strong className="text-sm text-[#ff554f]">{formatCurrency(variant.price, currency, locale)}</strong>
+                            <span className={`flex h-8 w-8 items-center justify-center rounded-full border ${addedKey === key ? 'border-green-500 bg-green-500 text-white' : 'border-[#e31c25] text-white'}`}>
+                              {addedKey === key ? '✓' : <PlusIcon className="h-3.5 w-3.5" />}
+                            </span>
+                          </span>
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+              ) : (
+                <button key={item.id} type="button" onClick={() => addDish(item)} disabled={!itemPrice(item)} className="flex min-h-[60px] w-full items-center justify-between gap-4 border-b border-white/10 py-3 text-left transition hover:bg-white/[.04] disabled:opacity-45">
+                  <span className="text-sm font-bold leading-5 text-white"><WagyuText text={item.name} /></span>
+                  <span className="flex shrink-0 items-center gap-3">
+                    <strong className="text-sm text-[#ff554f]">{itemPrice(item) ? formatCurrency(itemPrice(item)!, currency, locale) : '—'}</strong>
+                    <span className={`flex h-9 w-9 items-center justify-center rounded-full border ${addedKey === `${item.id}:base` ? 'border-green-500 bg-green-500 text-white' : 'border-[#e31c25] text-white'}`}>
+                      {addedKey === `${item.id}:base` ? '✓' : <PlusIcon className="h-4 w-4" />}
+                    </span>
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            <div className="shrink-0 border-t border-white/10 bg-[#0a0a0a] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
+              <button
+                type="button"
+                onClick={() => {
+                  setOrderOpen(false)
+                  window.setTimeout(openCart, 80)
+                }}
+                className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#e31c25] px-5 text-sm font-bold text-white"
+              >
+                <ShoppingBagIcon className="h-4 w-4" />
+                {t('xp.menu.view_cart')}{itemCount > 0 ? ` · ${itemCount} ${t('xp.menu.items')}` : ''}
+              </button>
+            </div>
+          </section>
+        </div>,
+        document.body,
+      )}
+
+      {mounted && zoomPage !== null && createPortal(
+        <div className="fixed inset-0 z-[110] overflow-auto overscroll-contain bg-black/96" role="dialog" aria-modal="true" aria-label={`${t('xp.menu.zoom_title')} ${zoomPage}`}>
+          <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/12 bg-black/88 px-4 py-3 backdrop-blur-md">
+            <p className="text-sm font-bold text-white">{Math.round(zoomScale * 100)}%</p>
+            <div className="flex items-center gap-2">
+              <button type="button" onClick={() => setZoomScale(scale => Math.max(1, scale - 0.5))} disabled={zoomScale <= 1} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-xl text-white disabled:opacity-30" aria-label="Zoom out">−</button>
+              <button type="button" onClick={() => setZoomScale(scale => Math.min(4, scale + 0.5))} disabled={zoomScale >= 4} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-xl text-white disabled:opacity-30" aria-label="Zoom in">+</button>
+              <button type="button" onClick={() => setZoomPage(null)} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white" aria-label={t('xp.menu.close_zoom')}><XIcon className="h-5 w-5" /></button>
+            </div>
+          </div>
+          <div
+            className="mx-auto bg-black"
+            style={{ width: `calc(min(100vw, 900px) * ${zoomScale})`, touchAction: zoomScale > 1 ? 'pan-x pan-y' : 'pan-y' }}
+            onDoubleClick={() => setZoomScale(scale => scale === 1 ? 2 : 1)}
+            onTouchStart={event => {
+              if (event.touches.length !== 2) return
+              pinchStartDistance.current = touchDistance(event.touches)
+              pinchStartScale.current = zoomScale
+            }}
+            onTouchMove={event => {
+              if (event.touches.length !== 2 || pinchStartDistance.current === null) return
+              const nextScale = pinchStartScale.current * touchDistance(event.touches) / pinchStartDistance.current
+              setZoomScale(Math.min(4, Math.max(1, nextScale)))
+            }}
+            onTouchEnd={() => { pinchStartDistance.current = null }}
+          >
+            <Image
+              src={pageSource(PDF_PAGES.find(page => page.number === zoomPage) ?? PDF_PAGES[0])}
+              alt={`Trang menu JAPA ${zoomPage}`}
+              width={PDF_PAGES.find(page => page.number === zoomPage)?.width ?? 1787}
+              height={PDF_PAGES.find(page => page.number === zoomPage)?.height ?? 2527}
+              priority
+              className="h-auto w-full max-w-none select-none"
+              draggable={false}
+            />
+          </div>
+        </div>,
+        document.body,
+      )}
     </section>
   )
 }

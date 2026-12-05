@@ -4,12 +4,14 @@ import { useI18n } from '@/i18n/I18nContext'
 import { useStoreSettings } from '@/lib/storeApi'
 import { STORE_FALLBACK, mapsUrl } from '@/config/store'
 import { MapPinIcon, ClockIcon, TruckIcon, ShoppingBagIcon, ArrowRightIcon } from './Icons'
+import { formatStoreHours } from '@/lib/openingHours'
 
 export default function ContactSection() {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const { store } = useStoreSettings()
   const addressLine = store?.address ?? STORE_FALLBACK.address.fullLine
   const pickupOnly  = store?.fulfillment?.delivery === false
+  const openingHours = formatStoreHours(store?.openHours, locale)
   return (
     <section
       id="contact"
@@ -56,15 +58,10 @@ export default function ContactSection() {
               <ClockIcon className="w-5 h-5" />
             </div>
             <h3 className="mb-3 font-display text-xl font-bold text-white">{t('contact.hours.title')}</h3>
-            <div className="space-y-2.5 text-white/65">
-              <div className="flex justify-between gap-4">
-                <span className="font-medium">{t('contact.hours.weekdays')}</span>
-                <span>11:30 – 22:30</span>
-              </div>
-              <div className="flex justify-between gap-4 border-t border-[#c83228]/30 pt-2.5">
-                <span className="font-medium">{t('contact.hours.sunday')}</span>
-                <span className="font-medium text-[#c83228]">{t('contact.hours.closed')}</span>
-              </div>
+            <div className="space-y-2.5 text-white/75">
+              {openingHours.length > 0 ? openingHours.map((line, index) => (
+                <div key={line} className={index > 0 ? 'border-t border-[#c83228]/30 pt-2.5' : ''}>{line}</div>
+              )) : <div>—</div>}
             </div>
             <p className="mt-4 text-xs text-white/40">{t('contact.hours.note')}</p>
           </div>

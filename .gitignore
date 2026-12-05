@@ -21,3 +21,6 @@ frontend/public/blog-media/
 frontend/public/uploads/
 frontend/public/banking/
 backend/uploads/
+.impeccable/
+.agents/
+skills-lock.json

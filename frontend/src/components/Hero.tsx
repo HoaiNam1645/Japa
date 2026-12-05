@@ -9,7 +9,7 @@ export default function Hero() {
   const { t, locale } = useI18n()
 
   return (
-    <section className="home-hero japa-bg-hero relative min-h-[calc(100svh-42px)] overflow-hidden pb-8 pt-24 text-white sm:pb-12 sm:pt-28">
+    <section className="home-hero japa-bg-hero relative min-h-[100svh] overflow-hidden pb-8 pt-24 text-white sm:pb-12 sm:pt-28">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <div className="home-hero__frame menu-frame-shadow relative border-[3px] border-white/25 bg-[#0b0b0b] p-4 min-[390px]:p-5 sm:border-4 sm:p-9">
           <div className="pointer-events-none absolute inset-2 border border-gold/30" />

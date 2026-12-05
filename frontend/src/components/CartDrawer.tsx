@@ -10,6 +10,7 @@ import { computeStoreStatus } from '@/lib/storeStatus'
 import { formatCurrency } from '@/lib/currency'
 import type { CartItem } from '@/types'
 import { XIcon, PlusIcon, MinusIcon, TrashIcon, ShoppingBagIcon, ArrowRightIcon } from './Icons'
+import WagyuText from './WagyuText'
 
 const NOTE_DEBOUNCE_MS = 600
 
@@ -148,7 +149,7 @@ export default function CartDrawer() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="font-semibold text-[var(--customer-text)] text-sm leading-snug line-clamp-2">
-                        {item.name}
+                        <WagyuText text={item.name} />
                       </p>
                       {item.variantLabel && (
                         <p className="text-[var(--customer-subtle)] text-xs mt-0.5">{item.variantLabel}</p>

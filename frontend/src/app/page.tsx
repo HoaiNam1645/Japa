@@ -1,26 +1,12 @@
 import Header from '@/components/Header'
-import Hero from '@/components/Hero'
-import FeaturesBar from '@/components/FeaturesBar'
-import PopularDishes from '@/components/PopularDishes'
-import MenuSection from '@/components/MenuSection'
-import Gallery from '@/components/Gallery'
-import Testimonials from '@/components/Testimonials'
-import ContactSection from '@/components/ContactSection'
+import HomeExperience from '@/components/HomeExperience'
 import Footer from '@/components/Footer'
 
 export default function HomePage() {
   return (
     <>
       <Header />
-      <main className="menu-page-bg">
-        <Hero />
-        <FeaturesBar />
-        <PopularDishes />
-        <MenuSection />
-        <Gallery />
-        <Testimonials />
-        <ContactSection />
-      </main>
+      <HomeExperience />
       <Footer />
     </>
   )

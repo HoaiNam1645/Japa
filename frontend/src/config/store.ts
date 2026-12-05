@@ -42,8 +42,8 @@ export const STORE_FALLBACK = {
 
 /** Mạng xã hội chính thức — brand constants (không có trong DB). */
 export const SOCIAL_LINKS = {
-  instagram: '#',
-  facebook:  '#',
+  instagram: 'https://www.facebook.com/japarestaurantdanang',
+  facebook:  'https://www.facebook.com/japarestaurantdanang',
 } as const
 
 /** tel: link từ số hiển thị (bỏ khoảng trắng/ký tự thừa, giữ +). */

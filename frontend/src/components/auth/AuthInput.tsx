@@ -21,7 +21,7 @@ const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(function AuthInpu
     <div className="flex flex-col">
       <label
         htmlFor={inputId}
-        className="text-[13px] font-medium text-parchment/80 mb-1.5"
+        className="mb-1.5 text-[13px] font-medium text-white/80"
       >
         {label}
       </label>
@@ -33,28 +33,27 @@ const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(function AuthInpu
           {...rest}
           className={`
             w-full h-11 px-4 ${trailing ? 'pr-11' : ''}
-            rounded-xl bg-black/35 text-parchment placeholder:text-parchment/30
+            rounded-xl border border-white/[0.14] bg-black/45 text-white placeholder:text-white/30
             text-[15px] leading-none
             transition
-            shadow-[inset_0_0_0_1px_rgba(182,122,53,0.3)]
-            focus:outline-none focus:bg-black/50
-            focus:shadow-[inset_0_0_0_1px_rgba(182,122,53,0.8),0_0_0_4px_rgba(182,122,53,0.14)]
+            focus:border-[#c83228] focus:outline-none focus:bg-black/60
+            focus:shadow-[0_0_0_3px_rgba(200,50,40,0.16)]
             disabled:opacity-60 disabled:cursor-not-allowed
             ${hasError ? '!shadow-[inset_0_0_0_1.5px_rgba(181,51,51,0.55),0_0_0_3px_rgba(181,51,51,0.12)]' : ''}
             ${className}
           `}
         />
         {trailing && (
-          <div className="absolute inset-y-0 right-3 flex items-center text-parchment/45">
+          <div className="absolute inset-y-0 right-3 flex items-center text-white/45">
             {trailing}
           </div>
         )}
       </div>
 
       {hasError ? (
-        <p className="mt-1.5 text-[12.5px] text-[#b53333]">{error}</p>
+        <p className="mt-1.5 text-[12.5px] text-[#ff6b64]">{error}</p>
       ) : hint ? (
-        <p className="mt-1.5 text-[12.5px] text-parchment/50">{hint}</p>
+        <p className="mt-1.5 text-[12.5px] text-white/50">{hint}</p>
       ) : null}
     </div>
   )

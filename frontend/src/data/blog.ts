@@ -41,7 +41,7 @@ export interface BlogPost {
   translations: BlogTranslation[]
 }
 
-export const blogPosts: BlogPost[] = [
+export const legacyBlogPosts: BlogPost[] = [
   {
     id: 'post-001',
     slug: 'omakase-die-kunst-des-vertrauens',
@@ -287,6 +287,8 @@ export const blogPosts: BlogPost[] = [
     }],
   },
 ]
+
+export const blogPosts: BlogPost[] = []
 
 export const publishedBlogPosts = blogPosts.filter(post => post.status === 'published')
 

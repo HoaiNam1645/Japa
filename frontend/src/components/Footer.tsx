@@ -6,6 +6,8 @@ import { useI18n } from '@/i18n/I18nContext'
 import { useStoreSettings } from '@/lib/storeApi'
 import { STORE_FALLBACK, SOCIAL_LINKS, telHref } from '@/config/store'
 import { InstagramIcon, FacebookIcon, MapPinIcon, ClockIcon, PhoneIcon } from './Icons'
+import WagyuText from './WagyuText'
+import { formatStoreHours } from '@/lib/openingHours'
 
 export default function Footer() {
   const { t, tCategory, locale } = useI18n()
@@ -16,21 +18,22 @@ export default function Footer() {
   // Address + phone từ DB (admin sửa được trong Settings), fallback constants nếu chưa load.
   const addressLine = store?.address ?? STORE_FALLBACK.address.fullLine
   const phone       = store?.hotline ?? STORE_FALLBACK.phone
+  const openingHours = formatStoreHours(store?.openHours, locale)
 
   return (
     <footer
-      className="japa-bg-warm relative border-t border-white/10 text-white"
+      className="yen-surface relative border-t border-white/10 bg-[#0b0b0b] text-white"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-9 sm:gap-10 mb-10 sm:mb-12">
-          <div className="md:col-span-2">
-            <div className="mb-2 font-display text-3xl font-bold tracking-wide text-white">
+        <div className="mb-10 grid grid-cols-1 gap-9 sm:mb-12 sm:grid-cols-2 sm:gap-10 lg:grid-cols-[1.35fr_1.15fr_1fr]">
+          <div>
+            <div className="yen-display mb-2 text-3xl tracking-wide text-white">
               JAPA
             </div>
-            <div className="mb-5 text-[10px] uppercase tracking-[0.3em] text-white/40">
+            <div className="mb-5 text-[11px] uppercase tracking-[0.24em] text-white/65">
               Japanese Restaurant · {STORE_FALLBACK.city}
             </div>
-            <p className="mb-6 max-w-md text-sm leading-relaxed text-white/60">
+            <p className="mb-6 max-w-md text-sm leading-relaxed text-white/75">
               {t('footer.description')}
             </p>
             <div className="flex items-center gap-3">
@@ -56,27 +59,27 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-5 font-display text-sm font-bold uppercase tracking-widest text-[#c83228]">
+            <h4 className="yen-kicker mb-5">
               {t('footer.menu')}
             </h4>
-            <ul className="space-y-2.5">
+            <ul className="grid grid-cols-2 gap-x-5 gap-y-2.5">
               <li>
-                <Link href="/blog" className="text-sm text-white/60 transition-colors hover:text-white">
+                <Link href="/blog" className="text-sm text-white/78 transition-colors hover:text-white">
               {({ vi: 'Blog', de: 'Journal', en: 'Journal', ru: 'Журнал', zh: '博客', ja: 'ジャーナル' } as const)[locale]}
                 </Link>
               </li>
               <li>
-                <Link href="/wagyu" className="text-sm text-white/60 transition-colors hover:text-white">
-                  Wagyu A5
+                <Link href="/wagyu" className="text-sm text-white/78 transition-colors hover:text-white">
+                  <WagyuText text="Wagyu A5" />
                 </Link>
               </li>
-              {menuCategories.slice(0, 6).map((cat) => (
+              {menuCategories.map((cat) => (
                 <li key={cat.id}>
                   <a
-                    href="/#menu"
-                    className="text-sm text-white/60 transition-colors hover:text-white"
+                    href="/menu"
+                    className="text-sm text-white/78 transition-colors hover:text-white"
                   >
-                    {tCategory(cat.id, cat.name)}
+                    <WagyuText text={tCategory(cat.id, cat.name)} />
                   </a>
                 </li>
               ))}
@@ -84,10 +87,10 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-5 font-display text-sm font-bold uppercase tracking-widest text-[#c83228]">
+            <h4 className="yen-kicker mb-5">
               {t('footer.contact')}
             </h4>
-            <ul className="space-y-3 text-sm text-white/60">
+            <ul className="space-y-3 text-sm text-white/78">
               <li className="flex items-start gap-2.5">
                 <MapPinIcon className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#c83228]" />
                 <span className="whitespace-pre-line">{addressLine}</span>
@@ -100,16 +103,15 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <ClockIcon className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#c83228]" />
-                <span>
-                  {t('footer.hours')}<br />
-                  {t('footer.closed')}
+                <span className="space-y-1">
+                  {openingHours.length > 0 ? openingHours.map(line => <span key={line} className="block">{line}</span>) : <span>—</span>}
                 </span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-[#c83228]/25 pt-6 text-xs text-white/35 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-[#c83228]/25 pt-6 text-xs text-white/72 sm:flex-row">
           <p>© {year} {STORE_FALLBACK.name} · {t('footer.rights')}</p>
           <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
             <a href="#" className="transition-colors hover:text-white">{t('footer.imprint')}</a>

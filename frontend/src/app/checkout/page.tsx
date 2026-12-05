@@ -10,6 +10,7 @@ import Footer from '@/components/Footer'
 import AddressAutocomplete from '@/components/AddressAutocomplete'
 import SavedAddressPicker, { type SavedAddress } from '@/components/SavedAddressPicker'
 import GuestOtpModal from '@/components/GuestOtpModal'
+import WagyuText from '@/components/WagyuText'
 import PromoCodeInput, { type AppliedPromo } from '@/components/PromoCodeInput'
 import { useCart } from '@/context/CartContext'
 import { useAuth } from '@/context/AuthContext'
@@ -782,7 +783,7 @@ export default function CheckoutPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="text-[13px] text-[var(--customer-text)] font-medium leading-tight line-clamp-1">
-                        {item.name}
+                        <WagyuText text={item.name} />
                       </div>
                       <div className="text-[12px] text-[var(--customer-subtle)]">
                         × {item.quantity}

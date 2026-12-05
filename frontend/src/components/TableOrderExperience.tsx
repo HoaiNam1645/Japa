@@ -9,6 +9,7 @@ import { formatCurrency } from '@/lib/currency'
 import { useStoreSettings } from '@/lib/storeApi'
 import { openTableSession, requestTablePayment, submitTableItems, type TableOrderSession } from '@/lib/tableOrders'
 import type { MenuItem } from '@/types'
+import WagyuText from './WagyuText'
 
 interface TableCartLine {
   key: string
@@ -183,7 +184,7 @@ export default function TableOrderExperience({ token }: { token: string }) {
                 <div className="mb-8 flex items-end justify-between gap-4 border-b border-white/12 pb-5">
                   <div>
                     <span className="text-xs font-bold tracking-[0.28em] text-white/55">{String(categoryIndex + 1).padStart(2, '0')}.</span>
-                    <h2 className="mt-2 font-display text-3xl font-bold uppercase text-white sm:text-5xl">{tCategory(category.id, category.name)}</h2>
+                    <h2 className="mt-2 font-display text-3xl font-bold uppercase text-white sm:text-5xl"><WagyuText text={tCategory(category.id, category.name)} /></h2>
                   </div>
                   <span className="text-sm text-[#e3c49c]/55">{category.items.length} món</span>
                 </div>
@@ -200,7 +201,7 @@ export default function TableOrderExperience({ token }: { token: string }) {
                         </div>
                         <div className="flex min-w-0 flex-col p-4">
                           <span className="text-[10px] font-bold tracking-[0.2em] text-white/45">#{item.number}</span>
-                          <h3 className="mt-1 font-display text-xl font-bold leading-tight text-white">{item.name}</h3>
+                          <h3 className="mt-1 font-display text-xl font-bold leading-tight text-white"><WagyuText text={item.name} /></h3>
                           {item.description && <p className="mt-2 line-clamp-2 text-xs leading-5 text-white/55">{item.description}</p>}
                           {item.variants && item.variants.length > 0 && (
                             <select
@@ -263,7 +264,7 @@ export default function TableOrderExperience({ token }: { token: string }) {
               {session.items.length === 0 ? <div className="grid h-full place-items-center text-sm text-[#dec4a0]/55">Bạn chưa gửi món nào.</div> : session.items.map(item => (
                 <div key={item.id} className="flex gap-3 border-b border-white/10 pb-3">
                   <div className="relative h-16 w-16 shrink-0 bg-[#21100f]">{item.image && <Image src={item.image} alt="" fill className="object-contain p-1" />}</div>
-                  <div className="min-w-0 flex-1"><div className="font-semibold text-white">{item.name}</div><div className="mt-1 text-xs text-white/50">Đã gửi lúc {new Date(item.createdAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</div><div className="mt-1 text-sm font-bold text-[#c83228]">{item.quantity} × {formatCurrency(item.unitPrice, session.currency, locale)}</div></div>
+                  <div className="min-w-0 flex-1"><div className="font-semibold text-white"><WagyuText text={item.name} /></div><div className="mt-1 text-xs text-white/50">Đã gửi lúc {new Date(item.createdAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</div><div className="mt-1 text-sm font-bold text-[#c83228]">{item.quantity} × {formatCurrency(item.unitPrice, session.currency, locale)}</div></div>
                   <div className="font-semibold text-white">{formatCurrency(item.lineTotal, session.currency, locale)}</div>
                 </div>
               ))}
@@ -287,7 +288,7 @@ export default function TableOrderExperience({ token }: { token: string }) {
                 return (
                   <div key={line.key} className="flex gap-3 border-b border-white/10 pb-3">
                     <div className="relative h-16 w-16 shrink-0 bg-[#21100f]">{line.item.image && <Image src={line.item.image} alt="" fill className="object-contain p-1" />}</div>
-                    <div className="min-w-0 flex-1"><div className="font-semibold text-white">{line.item.name}</div><div className="text-xs text-white/50">{variant?.label}</div><div className="mt-1 text-sm font-bold text-[#c83228]">{formatCurrency(price, currency, locale)}</div></div>
+                    <div className="min-w-0 flex-1"><div className="font-semibold text-white"><WagyuText text={line.item.name} /></div><div className="text-xs text-white/50">{variant?.label}</div><div className="mt-1 text-sm font-bold text-[#c83228]">{formatCurrency(price, currency, locale)}</div></div>
                     <div className="flex items-center gap-2"><button onClick={() => changeQuantity(line.key, -1)} className="h-8 w-8 border border-white/15">−</button><span>{line.quantity}</span><button onClick={() => changeQuantity(line.key, 1)} className="h-8 w-8 border border-white/15">+</button></div>
                   </div>
                 )

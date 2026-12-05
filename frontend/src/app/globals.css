@@ -63,6 +63,12 @@
 
 :root {
   color-scheme: light;
+  --wagyu-accent: #d9b8a2;
+}
+
+.wagyu-word {
+  color: var(--wagyu-accent);
+  text-shadow: 0 0 14px rgb(217 184 162 / 18%);
 }
 
 html,
@@ -70,6 +76,120 @@ body {
   width: 100%;
   max-width: 100%;
   overflow-x: clip;
+}
+
+@font-face {
+  font-family: "Japa Yakiniku Display";
+  src: url("/fonts/japa/SVN-Sigokae.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Japa Montserrat";
+  src: url("/fonts/japa/Montserrat-Regular.ttf") format("truetype");
+  font-display: swap;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Japa Montserrat";
+  src: url("/fonts/japa/Montserrat-Bold.ttf") format("truetype");
+  font-display: swap;
+  font-weight: 700;
+}
+
+.yen-surface {
+  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+  color: #f7f3ed;
+  letter-spacing: 0.006em;
+}
+
+.yen-display {
+  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.018em;
+  color: #fffaf2;
+  text-shadow: 0 1px 18px rgba(255, 239, 218, 0.08);
+}
+
+.yen-kicker {
+  font-family: "Japa Montserrat", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ff4b43;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+
+.yen-surface ::selection {
+  background: #e31c25;
+  color: #fff;
+}
+
+.yen-surface :focus-visible {
+  outline: 2px solid #ff3b43;
+  outline-offset: 4px;
+}
+
+/* Background films must never become native players on mobile Safari. */
+.japa-background-video {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.japa-background-video::-webkit-media-controls,
+.japa-background-video::-webkit-media-controls-panel,
+.japa-background-video::-webkit-media-controls-start-playback-button,
+.japa-background-video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.yen-hero-reveal {
+  animation: yen-hero-reveal 900ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes yen-hero-reveal {
+  from {
+    opacity: .25;
+    filter: blur(8px);
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yen-hero-reveal {
+    animation: none;
+  }
+}
+
+html:has(.yen-surface) {
+  scrollbar-color: #e31c25 #0b0b0b;
+  scrollbar-width: thin;
+}
+
+html:has(.yen-surface)::-webkit-scrollbar {
+  width: 10px;
+}
+
+html:has(.yen-surface)::-webkit-scrollbar-track {
+  background: #0b0b0b;
+}
+
+html:has(.yen-surface)::-webkit-scrollbar-thumb {
+  background: #e31c25;
+  border: 2px solid #0b0b0b;
 }
 
 @media print {
@@ -201,7 +321,7 @@ html:has(body [data-admin-shell]) {
   position: absolute;
   top: 0;
   width: clamp(190px, 21vw, 320px);
-  height: min(920px, calc(100svh - 42px));
+  height: min(920px, 100svh);
   pointer-events: none;
   z-index: -1;
   opacity: 0.92;
@@ -278,9 +398,9 @@ html:has(body [data-admin-shell]) {
 .storefront-auth-bg {
   color-scheme: dark;
   background:
-    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--storefront-gold) 17%, transparent), transparent 34%),
-    radial-gradient(circle at 50% 115%, rgba(85, 19, 7, 0.42), transparent 46%),
-    linear-gradient(145deg, #090706 0%, #1b0b08 52%, #090706 100%);
+    radial-gradient(circle at 50% 28%, rgba(200, 50, 40, 0.14), transparent 32%),
+    radial-gradient(circle at 50% 110%, rgba(200, 50, 40, 0.09), transparent 42%),
+    linear-gradient(145deg, #050505 0%, #0d0d0d 52%, #050505 100%);
 }
 
 .storefront-auth-bg::before,
@@ -291,7 +411,7 @@ html:has(body [data-admin-shell]) {
   width: min(240px, 24vw);
   pointer-events: none;
   z-index: 0;
-  color: var(--storefront-pattern-color);
+  color: rgba(200, 50, 40, 0.16);
   background-image:
     radial-gradient(circle at 50% 100%, transparent 18px, currentColor 19px, currentColor 20px, transparent 21px),
     radial-gradient(circle at 0 100%, transparent 18px, currentColor 19px, currentColor 20px, transparent 21px),

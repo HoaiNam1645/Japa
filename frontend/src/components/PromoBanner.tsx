@@ -9,6 +9,7 @@ import { ShoppingBagIcon, TruckIcon } from './Icons'
 
 // Prefix các route không phải bán hàng — banner sẽ ẩn ở đây.
 const HIDDEN_PREFIXES = ['/auth', '/admin', '/staff', '/legal', '/table']
+const HIDDEN_MARKETING_ROUTES = ['/', '/gioi-thieu']
 
 export default function PromoBanner() {
   const { t } = useI18n()
@@ -22,7 +23,7 @@ export default function PromoBanner() {
     return () => window.clearInterval(id)
   }, [])
 
-  if (pathname && HIDDEN_PREFIXES.some(p => pathname.startsWith(p))) {
+  if (pathname && (HIDDEN_MARKETING_ROUTES.includes(pathname) || HIDDEN_PREFIXES.some(p => pathname.startsWith(p)))) {
     return null
   }
 

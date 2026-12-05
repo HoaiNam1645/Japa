@@ -1,226 +1,109 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useCart } from '@/context/CartContext'
 import { useAuth } from '@/context/AuthContext'
 import { useI18n } from '@/i18n/I18nContext'
+import { STORE_FALLBACK, telHref } from '@/config/store'
 import LanguageSelect from './LanguageSelect'
-import { ShoppingBagIcon, MenuIcon, XIcon } from './Icons'
 import ProfileMenu from './ProfileMenu'
-import { STORE_FALLBACK } from '@/config/store'
+import WagyuText from './WagyuText'
+import { MenuIcon, ShoppingBagIcon, XIcon } from './Icons'
 
 export default function Header() {
+  const pathname = usePathname()
   const { itemCount, toggleCart } = useCart()
   const { user } = useAuth()
   const { t, locale } = useI18n()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
-  // Auth-dependent UI chỉ render sau hydration để match SSR. Tránh hydration mismatch
-  // khi AuthContext lazy init đọc snapshot trên client (khác SSR null).
   const [mounted, setMounted] = useState(false)
+  const immersive = pathname === '/' || pathname === '/gioi-thieu'
+
   useEffect(() => setMounted(true), [])
-  const showUser = mounted ? user : null
-
   useEffect(() => {
-    let ticking = false
-    let lastScrolled = false
-    const handler = () => {
-      if (ticking) return
-      ticking = true
-      requestAnimationFrame(() => {
-        const next = window.scrollY > 40
-        if (next !== lastScrolled) {
-          lastScrolled = next
-          setScrolled(next)
-        }
-        ticking = false
-      })
-    }
-    window.addEventListener('scroll', handler, { passive: true })
-    return () => window.removeEventListener('scroll', handler)
+    const handleScroll = () => setScrolled(window.scrollY > 32)
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+  useEffect(() => setMobileOpen(false), [pathname])
 
-  const subtitleClass = 'text-white/45'
-  const navLinkClass = 'text-white/80 hover:text-white'
-  const mobileIconClass = 'text-white'
-
-  // Dùng anchor tuyệt đối "/#…" thay vì "#…": từ trang khác (vd /orders/lookup)
-  // vẫn về trang chủ + cuộn tới section; ở trang chủ trình duyệt chỉ scroll (cùng path).
+  const showUser = mounted ? user : null
+  const blogLabel = ({ vi: 'Ưu đãi & Tin tức', de: 'Journal', en: 'Journal', ru: 'Журнал', zh: '博客', ja: 'ジャーナル' } as const)[locale]
   const navItems = [
-    { href: '/#menu', label: t('header.menu') },
-    { href: '/#popular', label: t('header.specialties') },
+    { href: '/', label: ({ vi: 'Trang chủ', de: 'Startseite', en: 'Home', ru: 'Главная', zh: '首页', ja: 'ホーム' } as const)[locale] },
+    { href: '/gioi-thieu', label: t('header.about') },
+    { href: '/menu', label: t('header.menu') },
+    { href: '/#signature', label: t('header.specialties') },
     { href: '/wagyu', label: 'Wagyu A5' },
-    { href: '/#about', label: t('header.about') },
-    { href: '/blog', label: ({ vi: 'Blog', de: 'Journal', en: 'Journal', ru: 'Журнал', zh: '博客', ja: 'ジャーナル' } as const)[locale] },
     { href: '/#contact', label: t('header.contact') },
+    { href: '/blog', label: blogLabel },
   ]
 
   return (
-    <header
-      style={{ willChange: 'background-color, padding' }}
-      className={`fixed left-0 right-0 z-40 [transition:background-color_300ms,box-shadow_300ms,padding_300ms,top_300ms] ${
-        scrolled
-          ? 'top-0 border-b border-white/10 bg-[rgba(7,7,7,.94)] py-2 shadow-[0_10px_32px_rgba(0,0,0,.38)] backdrop-blur-xl'
-          : 'top-[42px] bg-transparent py-4'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 flex min-w-0 items-center justify-between gap-2">
-        <Link href="/" className="group min-w-0 shrink">
-          <div className="leading-none">
-            <div className="font-display text-2xl font-bold tracking-wider text-white">
-              JAPA
-            </div>
-            <div className={`${subtitleClass} hidden min-[390px]:block truncate text-[9px] sm:text-[10px] tracking-[0.2em] sm:tracking-[0.3em] uppercase mt-0.5`}>
-              Japanese Restaurant · {STORE_FALLBACK.city}
-            </div>
-          </div>
+    <header className={`yen-surface fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${scrolled ? 'border-b border-white/10 bg-[#0a0a0a]/95 shadow-[0_10px_30px_rgba(0,0,0,.28)] backdrop-blur-md' : `${immersive ? 'bg-black/10 backdrop-blur-[1px]' : 'bg-black/38 backdrop-blur-[2px]'}`}`}>
+      <div className={`mx-auto flex max-w-[1440px] items-center px-4 transition-all duration-300 sm:px-7 lg:px-10 ${scrolled ? 'h-[70px]' : 'h-[78px]'}`}>
+        <Link href="/" className="flex min-w-0 shrink-0 items-center" aria-label="JAPA Restaurant - Trang chủ">
+          <Image
+            src="/brand/japa-nav-logo-v2.png"
+            alt="JAPA Restaurant"
+            width={854}
+            height={450}
+            priority
+            className="h-[66px] w-auto object-contain sm:h-[70px]"
+          />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-4 xl:gap-8">
-          {navItems.map(({ href, label }) => (
-            <a
-              key={href}
-              href={href}
-              className={`${navLinkClass} transition-colors text-sm font-medium tracking-wide relative group`}
-            >
-              {label}
-              <span className="absolute -bottom-1 left-0 right-0 h-px scale-x-0 bg-[#c83228] transition-transform group-hover:scale-x-100" />
-            </a>
-          ))}
+        <nav className="mx-auto hidden items-center gap-5 xl:flex 2xl:gap-7" aria-label="Điều hướng chính">
+          {navItems.map(item => {
+            const active = item.href === '/' ? pathname === '/' : pathname === item.href
+            return (
+              <Link key={item.href} href={item.href} className={`group relative whitespace-nowrap py-2 text-[12px] font-medium tracking-[0.025em] transition-colors ${active ? 'text-[#ee242d]' : 'text-white/82 hover:text-white'}`}>
+                <WagyuText text={item.label} />
+                <span className={`absolute inset-x-0 -bottom-1 h-px origin-left bg-[#ee242d] transition-transform ${active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`} />
+              </Link>
+            )
+          })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:gap-3">
-          <LanguageSelect compact className="hidden rounded-full border border-[#c83228]/45 text-white/80 transition-colors hover:border-[#c83228] hover:text-white sm:inline-flex" />
-
-          {showUser ? (
-            /* Logged in → profile menu (Orders + Cart đã gom vào dropdown, ẩn khỏi nav) */
-            <ProfileMenu variant={scrolled ? 'dark' : 'light'} />
-          ) : (
-            <>
-              {/* Anonymous — Cart: chỉ icon */}
-              <button
-                onClick={toggleCart}
-                aria-label={t('header.cart_aria')}
-                title={t('header.cart')}
-                className="relative inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#c83228] text-white transition-all duration-200 hover:scale-105 hover:bg-[#a9251e] active:scale-95"
-              >
-                <ShoppingBagIcon className="w-[18px] h-[18px]" />
-                {itemCount > 0 && (
-                  <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-white px-1 text-[11px] font-bold text-[#c83228] ring-2 ring-[#070707]">
-                    {itemCount}
-                  </span>
-                )}
-              </button>
-
-              {/* Track order (guest lookup) — icon + chữ để khách biết là tra cứu đơn */}
-              <Link
-                href="/orders/lookup"
-                aria-label={t('header.track_order')}
-                title={t('header.track_order')}
-                className="hidden items-center gap-1.5 rounded-full border border-[#c83228]/45 px-3 py-1.5 text-white/80 transition-colors hover:border-[#c83228] hover:text-white xl:inline-flex"
-              >
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="M21 21l-4.3-4.3" />
-                </svg>
-                <span className="text-sm font-medium">{t('header.track_order')}</span>
-              </Link>
-
-              {/* Sign in — icon only */}
-              <Link
-                href="/auth/login"
-                aria-label={t('header.signin')}
-                title={t('header.signin')}
-                className="hidden h-9 w-9 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-[#c83228]/15 hover:text-white sm:inline-flex"
-              >
-                <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-                  <polyline points="10 17 15 12 10 7" />
-                  <line x1="15" y1="12" x2="3" y2="12" />
-                </svg>
-              </Link>
-            </>
+        <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3 xl:ml-0">
+          <div className="hidden sm:block">
+            <LanguageSelect compact className="border-0 bg-transparent text-white/82 hover:text-white" />
+          </div>
+          <button type="button" onClick={toggleCart} aria-label={t('header.cart_aria')} className="relative flex h-11 w-11 items-center justify-center text-white transition-colors hover:text-[#e33a31]">
+            <ShoppingBagIcon className="h-[19px] w-[19px]" />
+            {itemCount > 0 && <span className="absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#e33a31] px-1 text-[10px] font-bold text-white">{itemCount}</span>}
+          </button>
+          {mounted && !showUser && (
+            <Link href="/auth/login" className="hidden min-h-10 items-center whitespace-nowrap border border-white/25 px-4 text-[12px] font-semibold text-white transition hover:border-[#e3262e] hover:bg-[#e3262e] sm:inline-flex">
+              {t('header.signin')}
+            </Link>
           )}
-
-          <button
-            onClick={() => setMobileOpen((v) => !v)}
-            className={`lg:hidden p-1 ${mobileIconClass}`}
-            aria-label={t('header.menu_aria')}
-          >
-            {mobileOpen ? <XIcon className="w-6 h-6" /> : <MenuIcon className="w-6 h-6" />}
+          {showUser && <div className="hidden sm:block"><ProfileMenu variant="dark" /></div>}
+          <a href={telHref(STORE_FALLBACK.phone)} className="hidden min-h-11 items-center bg-[#e3262e] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#c91f27] lg:inline-flex">
+            {({ vi: 'Đặt bàn ngay', de: 'Reservieren', en: 'Book a table', ru: 'Забронировать', zh: '立即订位', ja: '予約する' } as const)[locale]}
+          </a>
+          <button type="button" onClick={() => setMobileOpen(value => !value)} className="flex h-11 w-10 shrink-0 items-center justify-center text-white xl:hidden" aria-expanded={mobileOpen} aria-controls="mobile-navigation" aria-label={t('header.menu_aria')}>
+            {mobileOpen ? <XIcon className="h-6 w-6" /> : <MenuIcon className="h-6 w-6" />}
           </button>
         </div>
       </div>
 
       {mobileOpen && (
-        <div className="menu-background max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-white/10 px-4 py-4 lg:hidden">
-          {navItems.map(({ href, label }) => (
-            <a
-              key={href}
-              href={href}
-              onClick={() => setMobileOpen(false)}
-              className="block border-b border-[#c83228]/25 py-3 text-white/80 transition-colors hover:text-white"
-            >
-              {label}
-            </a>
-          ))}
-
-          {/* Mobile — giữ Orders + signin/profile tuỳ state */}
-          {showUser ? (
-            <>
-              <Link
-                href="/orders"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2 border-b border-[#c83228]/25 py-3 text-white/80 transition-colors hover:text-white"
-              >
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M9 11V6a3 3 0 0 1 6 0v5" />
-                  <path d="M5 9h14l-1 11H6L5 9z" />
-                </svg>
-                {t('header.orders')}
-              </Link>
-              <Link
-                href="/account"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2 border-b border-[#c83228]/25 py-3 text-white/80 transition-colors hover:text-white"
-              >
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                  <circle cx="12" cy="7" r="4" />
-                </svg>
-                {t('header.profile.account')}
-              </Link>
-            </>
-          ) : (
-            <>
-              <Link
-                href="/orders/lookup"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2 border-b border-[#c83228]/25 py-3 text-white/80 transition-colors hover:text-white"
-              >
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="M21 21l-4.3-4.3" />
-                </svg>
-                {t('header.track_order')}
-              </Link>
-              <Link
-                href="/auth/login"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2 border-b border-[#c83228]/25 py-3 text-white/80 transition-colors hover:text-white"
-              >
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-                  <polyline points="10 17 15 12 10 7" />
-                  <line x1="15" y1="12" x2="3" y2="12" />
-                </svg>
-                {t('header.signin')}
-              </Link>
-            </>
-          )}
-
-          <LanguageSelect className="mt-4 rounded-full border border-[#c83228]/45 text-white/80 transition-colors hover:border-[#c83228] hover:text-white" />
+        <div id="mobile-navigation" className="border-t border-white/10 bg-[#0a0a0a] px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3 xl:hidden">
+          <nav className="mx-auto max-w-2xl" aria-label="Điều hướng di động">
+            {navItems.map(item => <Link key={item.href} href={item.href} className="flex min-h-12 items-center justify-between gap-4 border-b border-white/10 text-sm text-white/82"><span className="min-w-0"><WagyuText text={item.label} /></span><span className="shrink-0 text-[#e33a31]">→</span></Link>)}
+            {!showUser && <Link href="/auth/login" className="flex min-h-12 items-center border-b border-white/10 text-sm text-white/82">{t('header.signin')}</Link>}
+            <Link href="/orders/lookup" className="flex min-h-12 items-center border-b border-white/10 text-sm text-white/82">{t('header.track_order')}</Link>
+            <div className="mt-4 flex items-center gap-3">
+              <LanguageSelect className="min-h-12 flex-1 border border-white/15 px-4 text-white" />
+              <a href={telHref(STORE_FALLBACK.phone)} className="flex min-h-12 flex-1 items-center justify-center bg-[#e3262e] px-4 text-sm font-semibold text-white">Đặt bàn ngay</a>
+            </div>
+          </nav>
         </div>
       )}
     </header>

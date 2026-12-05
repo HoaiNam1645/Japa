@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { api } from './api'
+import type { StoreOpenHours } from './openingHours'
 
 // =====================================================================
 // Types (khớp với GET /api/store)
@@ -19,7 +20,7 @@ export interface StoreSettings {
   address: string | null
   lat:     number | null
   lng:     number | null
-  openHours:     unknown
+  openHours:     StoreOpenHours
   isOpen:        boolean
   closedMessage: string | null
   /** Hình thức nhận hàng đang mở (ít nhất 1 cái true). */

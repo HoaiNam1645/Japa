@@ -8,6 +8,7 @@ import { useStoreSettings } from '@/lib/storeApi'
 import type { MenuItem } from '@/types'
 import { PlusIcon, FlameIcon, LeafIcon } from './Icons'
 import NormalizedDishImage from './NormalizedDishImage'
+import WagyuText from './WagyuText'
 
 export default function MenuItemCard({ item }: { item: MenuItem }) {
   const { addItem } = useCart()
@@ -131,7 +132,7 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
         <div className="flex items-start gap-3">
           <span className="mt-[13px] h-px w-5 shrink-0 bg-gold/65" />
           <h3 className="font-display text-xl font-semibold leading-tight text-parchment">
-            {item.name}
+            <WagyuText text={item.name} />
             {item.tag && (
               <span className="ml-2 text-xs font-normal text-parchment/45">· {item.tag}</span>
             )}

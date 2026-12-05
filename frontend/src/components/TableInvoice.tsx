@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { openTableSession, type TableOrderSession } from '@/lib/tableOrders'
 import { formatCurrency } from '@/lib/currency'
+import WagyuText from './WagyuText'
 
 export default function TableInvoice({ token, sessionId }: { token: string; sessionId: string }) {
   const [session, setSession] = useState<TableOrderSession | null>(null)
@@ -34,7 +35,7 @@ export default function TableInvoice({ token, sessionId }: { token: string; sess
 
         <table className="mt-6 w-full border-collapse text-sm">
           <thead><tr className="border-b border-neutral-900 text-left"><th className="py-3">Món</th><th className="py-3 text-center">SL</th><th className="py-3 text-right">Đơn giá</th><th className="py-3 text-right">Thành tiền</th></tr></thead>
-          <tbody>{session.items.map(item => <tr key={item.id} className="border-b border-neutral-200 align-top"><td className="py-3 pr-3"><div className="font-semibold">{item.name}</div>{Array.isArray(item.options) && item.options.length > 0 && <div className="mt-1 text-xs text-neutral-500">{item.options.map(option => typeof option === 'object' && option && 'label' in option ? String(option.label) : '').filter(Boolean).join(', ')}</div>}</td><td className="py-3 text-center">{item.quantity}</td><td className="py-3 text-right">{formatCurrency(item.unitPrice, session.currency, 'vi')}</td><td className="py-3 text-right font-medium">{formatCurrency(item.lineTotal, session.currency, 'vi')}</td></tr>)}</tbody>
+          <tbody>{session.items.map(item => <tr key={item.id} className="border-b border-neutral-200 align-top"><td className="py-3 pr-3"><div className="font-semibold"><WagyuText text={item.name} /></div>{Array.isArray(item.options) && item.options.length > 0 && <div className="mt-1 text-xs text-neutral-500">{item.options.map(option => typeof option === 'object' && option && 'label' in option ? String(option.label) : '').filter(Boolean).join(', ')}</div>}</td><td className="py-3 text-center">{item.quantity}</td><td className="py-3 text-right">{formatCurrency(item.unitPrice, session.currency, 'vi')}</td><td className="py-3 text-right font-medium">{formatCurrency(item.lineTotal, session.currency, 'vi')}</td></tr>)}</tbody>
         </table>
 
         <div className="ml-auto mt-6 max-w-xs space-y-2"><div className="flex justify-between"><span>Tạm tính</span><span>{formatCurrency(session.subtotal, session.currency, 'vi')}</span></div><div className="flex justify-between border-t-2 border-neutral-900 pt-3 text-xl font-bold"><span>TỔNG</span><span>{formatCurrency(session.total, session.currency, 'vi')}</span></div></div>
