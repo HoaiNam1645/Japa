@@ -1,5 +1,7 @@
 'use client'
 
+import '@/lib/storageMigration'
+
 import {
   createContext,
   useCallback,
@@ -81,7 +83,7 @@ const CartContext = createContext<CartContextType | null>(null)
 // Local storage helpers — chỉ dùng khi user CHƯA login
 // =====================================================================
 
-const LS_KEY = 'sgw-cart-v1'
+const LS_KEY = 'japa-cart-v1'
 
 function readLocalCart(): CartItem[] {
   if (typeof window === 'undefined') return []

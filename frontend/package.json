@@ -1,17 +1,17 @@
 {
-  "name": "next-tailwind-basic",
+  "name": "japa-frontend",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 5175",
+    "dev": "next dev -p 5176",
     "build": "next build",
-    "start": "next start -p 5175",
+    "start": "next start -p 5176",
     "lint": "eslint",
     "assets:appetizers": "node scripts/build-appetizer-assets.mjs"
   },
   "dependencies": {
     "leaflet": "^1.9.4",
-    "next": "16.2.4",
+    "next": "16.5.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "socket.io-client": "^4.8.3"
@@ -23,8 +23,11 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.4",
+    "eslint-config-next": "16.5.0",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "overrides": {
+    "ws": "8.23.1"
   }
 }

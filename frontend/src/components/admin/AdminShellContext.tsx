@@ -10,7 +10,7 @@ interface ShellState {
 }
 
 const ShellContext = createContext<ShellState | null>(null)
-const STORAGE_KEY = 'sgw-admin-sidebar-collapsed'
+const STORAGE_KEY = 'japa-admin-sidebar-collapsed'
 
 export function AdminShellProvider({ children }: { children: React.ReactNode }) {
   const [collapsed, setCollapsed] = useState(false)

@@ -28,7 +28,7 @@ export async function geocodeAddress(
         signal,
         headers: {
           'Accept':     'application/json',
-          'User-Agent': 'SaiGonWok/1.0 (contact@saigonwok.de)',
+          'User-Agent': 'JAPA-Restaurant/1.0 (https://japa.vn)',
         },
       },
     )

@@ -21,7 +21,7 @@ interface PdfPage {
 }
 
 const PDF_PAGES: PdfPage[] = [
-  { number: 1, categoryIds: [], src: '/japa-menu-cover.jpg', width: 1414, height: 2000 },
+  { number: 1, categoryIds: [], src: '/japa-menu-cover-2026.jpg', width: 1414, height: 2000 },
   { number: 3, categoryIds: ['japa-pdf-khai-vi'] },
   { number: 4, categoryIds: ['japa-pdf-sashimi'] },
   { number: 5, categoryIds: ['japa-pdf-sashimi'] },

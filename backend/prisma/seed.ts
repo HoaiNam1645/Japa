@@ -25,51 +25,32 @@ import bcrypt from 'bcryptjs'
 // CHÚ Ý: side-effect import — tất cả file route được load → registry đầy đủ.
 import '../src/routes'
 import { syncPermissionsFromRegistry } from '../src/lib/permissionSync'
-import { MENU } from './menuData'
 
 const prisma = new PrismaClient()
-
-// =====================================================================
-// Constants
-// =====================================================================
-
-// Default password cho admin + staff seed. Hash runtime bằng bcrypt cost 12 (khớp
-// register handler). ĐỔI sau khi seed lần đầu trên production:
-//   npm run set-password -- <email> <newPassword>
-const SEED_PASSWORD = 'admin123'
-
-const IMG = (id: string) =>
-  `https://images.unsplash.com/${id}?w=800&auto=format&fit=crop&q=75`
 
 // =====================================================================
 // Users
 // =====================================================================
 
 async function seedUsers() {
-  const passwordHash = await bcrypt.hash(SEED_PASSWORD, 12)
+  // No hard-coded accounts: the first admin is created only when SEED_ADMIN_EMAIL
+  // and SEED_ADMIN_PASSWORD are provided (never a default password on production).
+  const email    = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase()
+  const password = process.env.SEED_ADMIN_PASSWORD
+  if (!email || !password) {
+    console.log('  · users: skipped (set SEED_ADMIN_EMAIL + SEED_ADMIN_PASSWORD to create the first admin)')
+    return
+  }
+  if (password.length < 12) throw new Error('SEED_ADMIN_PASSWORD must be at least 12 characters')
 
   await prisma.user.upsert({
-    where:  { email: 'admin@saigonwok.local' },
-    update: {},  // tồn tại → giữ nguyên (đặc biệt: password đã đổi nếu user đổi)
+    where:  { email },
+    update: {},  // exists → keep as is (never overwrite a changed password)
     create: {
-      email:           'admin@saigonwok.local',
-      phone:           '+4971112345678',
-      passwordHash,
-      fullName:        'Super Admin',
+      email,
+      passwordHash:    await bcrypt.hash(password, 12),
+      fullName:        'JAPA Admin',
       role:            'admin',
-      emailVerifiedAt: new Date(),
-    },
-  })
-
-  await prisma.user.upsert({
-    where:  { email: 'staff1@saigonwok.local' },
-    update: {},
-    create: {
-      email:           'staff1@saigonwok.local',
-      phone:           '+4971112345679',
-      passwordHash,
-      fullName:        'Nhân viên 1',
-      role:            'staff',
       emailVerifiedAt: new Date(),
     },
   })
@@ -95,118 +76,30 @@ async function seedStoreSettings() {
     update: {},   // tồn tại → giữ admin's edits
     create: {
       id:                 1,
-      name:               'Sài Gòn Wok',
-      hotline:            '+49 711 241567',
-      email:              'contact@saigonwok.de',
-      address:            'Kanalstraße 10, 70182 Stuttgart',
-      lat:                48.7843,
-      lng:                9.1928,
+      name:               'JAPA Restaurant',
+      hotline:            '035 775 2290',
+      email:              null,
+      address:            '187 Đường 30/4, Hòa Cường, Đà Nẵng',
+      lat:                16.0398085,
+      lng:                108.2154939,
       openHoursJson:      openHours,
-      paypalEmail:        'pay@saigonwok.de',
-      paypalMeLink:       'https://paypal.me/saigonwok',
+      paypalEmail:        null,
+      paypalMeLink:       null,
       bankQrImageUrl:     null,
-      bankAccountName:    'Vu Thi Nguyet Anh',
-      bankAccountNo:      'DE03 6035 0130 0001 1585 66',
-      bankName:           'Sparkasse',
+      bankAccountName:    null,
+      bankAccountNo:      null,
+      bankName:           null,
       deliveryRadiusKm:   15,
       deliveryBaseFee:    0,
-      deliveryPerKm:      2,
-      freeShipThreshold:  25,
+      deliveryPerKm:      0,
+      freeShipThreshold:  0,
       kitchenPrepMinutes: 25,
       routingProvider:    'osrm',
-      defaultCurrency:    'EUR',
+      defaultCurrency:    'VND',
     },
   })
 }
 
-// =====================================================================
-// Menu — categories + dishes + dish_options + dish_option_values
-// =====================================================================
-
-// Menu data tách ra prisma/menuData.ts — dùng chung với scripts/replaceMenu.ts.
-
-async function seedMenu() {
-  let catCount  = 0
-  let dishCount = 0
-  let optCount  = 0
-
-  for (const cat of MENU) {
-    // Category — upsert by slug
-    const upCat = await prisma.category.upsert({
-      where:  { slug: cat.slug },
-      update: { nameVi: cat.nameVi, nameEn: cat.nameEn, displayOrder: cat.displayOrder },
-      create: {
-        slug:         cat.slug,
-        nameVi:       cat.nameVi,
-        nameEn:       cat.nameEn,
-        displayOrder: cat.displayOrder,
-      },
-    })
-    catCount++
-
-    for (let i = 0; i < cat.dishes.length; i++) {
-      const d = cat.dishes[i]
-
-      // Dish — upsert by slug
-      const upDish = await prisma.dish.upsert({
-        where:  { slug: d.slug },
-        update: {
-          categoryId:    upCat.id,
-          nameVi:        d.nameVi,
-          descriptionVi: d.descriptionVi,
-          price:         d.price,
-          imageUrl:      d.imageUrl,
-          isFeatured:    d.isFeatured ?? false,
-          displayOrder:  i + 1,
-        },
-        create: {
-          categoryId:    upCat.id,
-          slug:          d.slug,
-          nameVi:        d.nameVi,
-          descriptionVi: d.descriptionVi,
-          price:         d.price,
-          imageUrl:      d.imageUrl,
-          isFeatured:    d.isFeatured ?? false,
-          displayOrder:  i + 1,
-        },
-      })
-      dishCount++
-
-      // Dish options + values — không có unique key tự nhiên cho options nên
-      // chiến lược "skip if exists" để idempotent + giữ admin's modifications.
-      if (d.variants?.length) {
-        const existing = await prisma.dishOption.count({ where: { dishId: upDish.id } })
-        if (existing === 0) {
-          const opt = await prisma.dishOption.create({
-            data: {
-              dishId:       upDish.id,
-              nameVi:       'Auswahl',
-              nameEn:       'Selection',
-              type:         'single',
-              isRequired:   true,
-              displayOrder: 1,
-            },
-          })
-          optCount++
-          for (let j = 0; j < d.variants.length; j++) {
-            const v = d.variants[j]
-            await prisma.dishOptionValue.create({
-              data: {
-                dishOptionId: opt.id,
-                labelVi:      v.label,
-                labelEn:      v.labelEn,
-                priceDelta:   v.priceDelta,
-                displayOrder: j + 1,
-              },
-            })
-          }
-        }
-      }
-    }
-  }
-
-  return { catCount, dishCount, optCount }
-}
 
 // =====================================================================
 // Roles + permissions (RBAC)
@@ -325,8 +218,7 @@ async function main() {
   await seedStoreSettings()
   console.log('  ✓ store_settings')
 
-  const { catCount, dishCount, optCount } = await seedMenu()
-  console.log(`  ✓ menu — ${catCount} categories, ${dishCount} dishes, ${optCount} new options`)
+  // Menu is NOT seeded: JAPA's menu is managed in Admin / scripts/importJapaPdfMenu.ts.
 
   await seedRolesAndPermissions()
 

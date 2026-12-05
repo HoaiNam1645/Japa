@@ -429,7 +429,7 @@ const ru: Dict = {
   "email.account_reactivated.heading": "Ваш аккаунт снова активен",
   "email.account_reactivated.body": "Дорогой {{name}}, ваша учетная запись JAPA Restaurant была повторно активирована. Вы можете снова войти в систему и разместить заказы.",
   "email.signature": "С уважением,\nВаша команда JAPA Restaurant",
-  "email.footer.address": "Сай Гон Вок · Каналштрассе 10, 70182 Штутгарт",
+  "email.footer.address": "JAPA Restaurant",
   "dish.featured_limit_reached": "Вы можете использовать максимум блюд {{limit}}. Пожалуйста, сначала отключите другое блюдо.",
 }
 
@@ -550,7 +550,7 @@ const zh: Dict = {
   "email.account_reactivated.heading": "您的帐户已再次激活",
   "email.account_reactivated.body": "尊敬的{{name}}，您的JAPA Restaurant帐户已重新激活。您可以重新登录并下订单。",
   "email.signature": "最好的问候，\n您的 JAPA Restaurant 团队",
-  "email.footer.address": "西贡锅·Kanalstraße 10, 70182 斯图加特",
+  "email.footer.address": "JAPA Restaurant",
   "dish.featured_limit_reached": "您最多可以推荐 {{limit}} 菜肴。请先取消其他菜肴的特色。",
 }
 

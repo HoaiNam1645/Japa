@@ -7,7 +7,7 @@
  *    không lưu LS — dùng 1 lần để submit order rồi vứt.
  */
 
-const PREFIX = 'sgw-guest-token:'
+const PREFIX = 'japa-guest-token:'
 
 export function saveOrderToken(orderCode: string, token: string): void {
   if (typeof window === 'undefined') return

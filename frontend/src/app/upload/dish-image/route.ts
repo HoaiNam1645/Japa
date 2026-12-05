@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { hasRole } from '@/lib/serverAuth'
 import { randomUUID } from 'node:crypto'
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -6,7 +7,7 @@ import path from 'node:path'
 // Upload ảnh MÓN ĂN từ admin UI → ghi public/dishes/<rand>.<ext>, trả {url:"/dishes/…"}.
 // Chạy trên frontend (next start) — không nằm dưới /api (nginx route /api về backend).
 // CHỈ ADMIN: route handler không giữ JWT secret nên xác thực bằng cách forward cookie
-// sang backend GET /auth/me (localhost:4000) và yêu cầu role=admin.
+// sang backend GET /auth/me (JAPA backend) và yêu cầu role=admin.
 // Serve lại file: GET /dishes/[filename] (next start không serve file public thêm lúc runtime).
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -18,23 +19,7 @@ const EXT_BY_TYPE: Record<string, string> = {
   'image/webp': 'webp',
 }
 
-const BACKEND_URL = process.env.BACKEND_INTERNAL_URL ?? 'http://127.0.0.1:4000'
-
-async function isAdmin(req: Request): Promise<boolean> {
-  const cookie = req.headers.get('cookie')
-  if (!cookie) return false
-  try {
-    const res = await fetch(`${BACKEND_URL}/api/auth/me`, {
-      headers: { cookie },
-      cache:   'no-store',
-    })
-    if (!res.ok) return false
-    const data = (await res.json()) as { user?: { role?: string } }
-    return data.user?.role === 'admin'
-  } catch {
-    return false
-  }
-}
+const isAdmin = (req: Request) => hasRole(req, ['admin'])
 
 export async function POST(req: Request) {
   if (!(await isAdmin(req))) {

@@ -29,7 +29,7 @@ export function transporter(): Transporter {
 }
 
 const fromAddress =
-  env.MAIL_FROM_ADDRESS ?? env.MAIL_USERNAME ?? 'no-reply@saigonwok.local'
+  env.MAIL_FROM_ADDRESS ?? env.MAIL_USERNAME ?? 'no-reply@japa.vn'
 const fromHeader  = `"${env.MAIL_FROM_NAME}" <${fromAddress}>`
 
 export interface SendMailInput {

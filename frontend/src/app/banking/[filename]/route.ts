@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
+import { hasRole } from '@/lib/serverAuth'
 
 // Serve ảnh chứng từ CK từ public/banking/ qua route handler (đọc disk lúc request).
 // Lý do: `next start` (production) KHÔNG serve file thêm vào public/ lúc runtime —
 // chỉ file có sẵn lúc build. Route handler chạy động nên phục vụ được file upload mới.
-// URL công khai vẫn là /banking/<file> (khớp giá trị đã lưu ở Order.paymentProofUrl).
+// Chỉ admin/staff xem được (ảnh chứng từ của các đơn cũ — upload mới đã bị gỡ).
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
@@ -19,9 +20,13 @@ const TYPE_BY_EXT: Record<string, string> = {
 }
 
 export async function GET(
-  _req: Request,
+  req: Request,
   { params }: { params: Promise<{ filename: string }> },
 ) {
+  if (!(await hasRole(req, ['admin', 'staff']))) {
+    return new NextResponse('Unauthorized', { status: 401 })
+  }
+
   const { filename } = await params
 
   // Chống path traversal — chỉ cho tên file an toàn (khớp tên do upload handler sinh).
@@ -40,7 +45,7 @@ export async function GET(
       status: 200,
       headers: {
         'Content-Type':  type,
-        'Cache-Control': 'public, max-age=604800, immutable',
+        'Cache-Control': 'private, no-store',
       },
     })
   } catch {

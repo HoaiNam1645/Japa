@@ -3,7 +3,7 @@
 
 export const OTP_COOLDOWN_SECONDS = 60
 
-const key = (email: string, purpose: string) => `sgw-otp-sent:${email}:${purpose}`
+const key = (email: string, purpose: string) => `japa-otp-sent:${email}:${purpose}`
 
 export function markOtpSent(email: string, purpose: string): void {
   if (typeof window === 'undefined') return

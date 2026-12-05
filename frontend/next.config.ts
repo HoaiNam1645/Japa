@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV !== 'production'
 
 const nextConfig: NextConfig = {
+  // Không lộ "X-Powered-By: Next.js".
+  poweredByHeader: false,
   async rewrites() {
     if (!isDev) return []
     return [

@@ -1,5 +1,7 @@
 'use client'
 
+import '@/lib/storageMigration'
+
 import {
   createContext,
   useCallback,
@@ -17,7 +19,7 @@ import {
   type TKey,
 } from './dictionary'
 
-const STORAGE_KEY = 'sgw-locale'
+const STORAGE_KEY = 'japa-locale'
 
 interface I18nContextValue {
   locale: Locale

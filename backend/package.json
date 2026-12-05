@@ -1,8 +1,8 @@
 {
-  "name": "saigon-wok-backend",
+  "name": "japa-backend",
   "version": "0.1.0",
   "private": true,
-  "description": "Sai Gon Wok — Express + Prisma backend",
+  "description": "JAPA Restaurant — Express + Prisma backend",
   "main": "dist/server.js",
   "scripts": {
     "dev": "nodemon",

@@ -1,5 +1,7 @@
 'use client'
 
+import '@/lib/storageMigration'
+
 import {
   createContext,
   useCallback,
@@ -25,7 +27,7 @@ interface AuthState {
 }
 
 const AuthContext = createContext<AuthState | null>(null)
-const STORAGE_KEY = 'sgw-auth-user'
+const STORAGE_KEY = 'japa-auth-user'
 
 function readSnapshot(): AuthUser | null {
   if (typeof window === 'undefined') return null

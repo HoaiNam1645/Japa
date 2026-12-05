@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { hasRole } from '@/lib/serverAuth'
 import { randomUUID } from 'node:crypto'
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -17,24 +18,7 @@ const EXT_BY_TYPE: Record<string, { ext: string; kind: 'image' | 'video' }> = {
   'video/quicktime': { ext: 'mov', kind: 'video' },
 }
 
-const BACKEND_URL = process.env.BACKEND_INTERNAL_URL ?? 'http://127.0.0.1:4000'
-
-async function isAdmin(req: Request): Promise<boolean> {
-  if (process.env.NODE_ENV === 'development') return true
-  const cookie = req.headers.get('cookie')
-  if (!cookie) return false
-  try {
-    const response = await fetch(`${BACKEND_URL}/api/auth/me`, {
-      headers: { cookie },
-      cache: 'no-store',
-    })
-    if (!response.ok) return false
-    const data = (await response.json()) as { user?: { role?: string } }
-    return data.user?.role === 'admin'
-  } catch {
-    return false
-  }
-}
+const isAdmin = (req: Request) => hasRole(req, ['admin'])
 
 export async function POST(req: Request) {
   if (!(await isAdmin(req))) return NextResponse.json({ error: 'FORBIDDEN' }, { status: 403 })

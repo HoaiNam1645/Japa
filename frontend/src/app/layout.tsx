@@ -4,7 +4,7 @@ import './globals.css'
 import { CartProvider } from '@/context/CartContext'
 import { AuthProvider } from '@/context/AuthContext'
 import { I18nProvider } from '@/i18n/I18nContext'
-import { menuCategories, restaurantInfo } from '@/data/menu'
+import { restaurantInfo } from '@/data/menu'
 import { STORE_FALLBACK } from '@/config/store'
 import CartDrawer from '@/components/CartDrawer'
 
@@ -45,11 +45,15 @@ export const metadata: Metadata = {
     template: '%s | JAPA Restaurant',
   },
   description:
-    'JAPA Restaurant in Da Nang — japanische Esskultur, moderne Gastfreundschaft und sorgfältig zubereitete Gerichte.',
+    'JAPA Restaurant Đà Nẵng — nhà hàng Nhật tại 187 Đường 30/4, Hòa Cường: sushi, sashimi, wagyu và các món Nhật được chế biến tỉ mỉ. Đặt món online tại japa.vn.',
   keywords: [
     'JAPA Restaurant',
     'Japanese restaurant Da Nang',
+    'nhà hàng Nhật Đà Nẵng',
     'nha hang Nhat Da Nang',
+    'sushi Đà Nẵng',
+    'sashimi Đà Nẵng',
+    'wagyu Đà Nẵng',
     'Japanese dining',
     '日本料理',
   ],
@@ -58,22 +62,22 @@ export const metadata: Metadata = {
   publisher: 'JAPA Restaurant',
   formatDetection: { telephone: true, email: true, address: true },
   metadataBase: new URL(STORE_FALLBACK.url),
-  // Canonical — "ép" URL chính thức cho SEO (site chạy trên nhiều domain/IP,
-  // Google chỉ index saigonwok.com)
+  // Canonical — URL chính thức cho SEO là https://japa.vn
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
-    locale: 'de_DE',
+    locale: 'vi_VN',
+    alternateLocale: ['en_US'],
     url: STORE_FALLBACK.url,
     siteName: 'JAPA Restaurant',
     title: 'JAPA Restaurant Da Nang — Japanese Dining',
     description:
-      'Japanische Esskultur, moderne Gastfreundschaft und sorgfältig zubereitete Gerichte im Herzen von Da Nang.',
+      'Nhà hàng Nhật giữa lòng Đà Nẵng — sushi, sashimi, wagyu và ẩm thực Nhật được chế biến tỉ mỉ.',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'JAPA Restaurant Da Nang',
-    description: 'Japanese dining, crafted with balance and precision.',
+    description: 'Nhà hàng Nhật giữa lòng Đà Nẵng — sushi, sashimi, wagyu.',
   },
   robots: {
     index: true,
@@ -103,24 +107,8 @@ const restaurantJsonLd = {
   servesCuisine: STORE_FALLBACK.cuisines,
   priceRange:    STORE_FALLBACK.priceRange,
   url:           STORE_FALLBACK.url,
-  hasMenu: {
-    '@type': 'Menu',
-    name: 'JAPA Restaurant Menu',
-    hasMenuSection: menuCategories.map((cat) => ({
-      '@type': 'MenuSection',
-      name: cat.name,
-      hasMenuItem: cat.items.map((item) => ({
-        '@type': 'MenuItem',
-        name: item.name,
-        description: item.description,
-        offers: {
-          '@type': 'Offer',
-          price: item.price ?? item.variants?.[0]?.price,
-          priceCurrency: 'VND',
-        },
-      })),
-    })),
-  },
+  telephone:     '+84357752290',
+  hasMenu:       new URL('/menu', STORE_FALLBACK.url).toString(),
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

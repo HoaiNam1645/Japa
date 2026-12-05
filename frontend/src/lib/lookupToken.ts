@@ -4,8 +4,8 @@
  * Token hết hạn → BE trả 401/403 → page tự clear + bắt OTP lại.
  */
 
-const KEY       = 'sgw-lookup-token'
-const EMAIL_KEY = 'sgw-lookup-email'
+const KEY       = 'japa-lookup-token'
+const EMAIL_KEY = 'japa-lookup-email'
 
 export function saveLookupSession(email: string, token: string) {
   if (typeof window === 'undefined') return
