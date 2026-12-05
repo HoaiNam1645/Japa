@@ -49,6 +49,19 @@ function writeSnapshot(user: AuthUser | null): void {
   }
 }
 
+// Set by the backend next to the httpOnly auth cookies (see backend lib/cookies.ts).
+const SESSION_HINT_COOKIE = 'japa_session'
+
+function hasSessionHint(): boolean {
+  if (typeof document === 'undefined') return false
+  return document.cookie.split(';').some(c => c.trim().startsWith(`${SESSION_HINT_COOKIE}=`))
+}
+
+function clearSessionHint(): void {
+  if (typeof document === 'undefined') return
+  document.cookie = `${SESSION_HINT_COOKIE}=; Max-Age=0; Path=/; SameSite=Lax`
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   // Lazy init — chạy SYNCHRONOUSLY ngay render đầu tiên. Trên client, đọc localStorage
   // và trả snapshot luôn → user state ĐÚNG từ render đầu, không có "stuck loading".
@@ -62,6 +75,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const refresh = useCallback(async () => {
+    // Anonymous visitor (no session hint cookie, no cached user) → nothing to
+    // validate: skip /auth/me so the console stays free of 401s.
+    if (!hasSessionHint() && !readSnapshot()) {
+      setUser(null)
+      return
+    }
     // api() tự refresh access token nếu 401 → chỉ cần gọi /auth/me 1 lần.
     // Nếu vẫn 401 sau auto-refresh → refresh_token cũng hết → clear user state.
     try {
@@ -69,6 +88,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(res.user)
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) {
+        clearSessionHint()
         setUser(null)
       }
       // Lỗi network/khác — giữ snapshot
